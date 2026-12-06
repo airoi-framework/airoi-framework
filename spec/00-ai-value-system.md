@@ -47,7 +47,7 @@ The AVS makes one claim that shapes the entire framework: **most AI initiatives 
 
 ### 1.3 Evidence base
 
-AIROI's design rests on a small number of empirical claims. They are listed here with their public evidence (state: November 2026) so that practitioners can defend them — and so that they can be dropped if the evidence turns. Most sources are large surveys by consultancies and analysts in which organizations rate themselves; they show correlation, not causation.
+AIROI's design rests on a small number of empirical claims. They are listed here with their public evidence (state: December 2026) so that practitioners can defend them — and so that they can be dropped if the evidence turns. Most sources are large surveys by consultancies and analysts in which organizations rate themselves; they show correlation, not causation.
 
 | Claim the framework relies on | Evidence | Status |
 |---|---|---|
@@ -56,7 +56,13 @@ AIROI's design rests on a small number of empirical claims. They are listed here
 | Realization is rarely measured (leak #4) | ~12 % of organizations consistently measure AI value against cost; those reporting proven ROI do so four times as often (KPMG 2026); ~35 % of finance leaders can confidently gauge AI ROI (Protiviti 2026) | supported |
 | Measurement contracts correlate with realized value (Acceptance Cards) | as above; high performers define measurement about twice as often (McKinsey 2026) | supported (correlation) |
 | Productivity gains are real but uneven, sometimes negative (D4 sizing) | from about −19 % (experienced developers, randomized trial; METR 2025) to +15–50 % in narrow tasks; firm-level effects typically single-digit; no measurable wage or hours effect in Danish administrative data (Stanford AI Index 2026; NBER w33777) | supported — hence ranges incl. null and negative |
-| Bounded autonomy is where agents work (D4 §3, D5 action axis) | >40 % of agentic AI projects expected to be cancelled by end of 2027 for cost, unclear value, or weak risk control (Gartner 2025); working deployments are overwhelmingly human-approved | supported (forecast + survey) |
+| Bounded autonomy is where agents work (D4 §3, D5 action axis) | >40 % of agentic AI projects expected to be cancelled by end of 2027 for cost, unclear value, or weak risk control (Gartner 2025, reaffirmed unchanged October 2026); fewer than 10 % of agentic AI deployments deliver robust return in a review of nearly 1,000 case studies (Gartner 2026); working deployments are overwhelmingly human-approved | supported (forecast + survey) |
+| Stopping rules correlate with realized value (Acceptance Card kill criteria) | 31 % of CIOs have rules for when a pilot does not go to production and 17 % for ending low-value production AI; both groups are 2.3–2.6× more likely to be top performers (Gartner 2026; survey of 2,002 CIOs, correlation) | supported (survey, correlation) |
+| Agentic cost per outcome is set at run time, not by price lists (D4 §5, RF-58) | inference cost per agentic workflow forecast to rise more than fivefold through 2028; reasoning models consume 5–30× the tokens of basic chatbots; AI costs described as "probabilistic and determined at run time" (Gartner 2026) | forecast — Grade C; used for the sizing rule, not as a number |
+| Headcount reduction is not evidence of return (D4 §5, RF-49) | ~80 % of organizations piloting or deploying autonomous capabilities report workforce reductions, at nearly equal rates whether their AI returns are higher or modest to negative (Gartner 2026; survey of 350 executives at organizations with ≥ $1 bn revenue, correlation) | supported (survey, correlation) |
+| Agents need governance below action authority, and inventories must include unsanctioned agents (ACM D7 scoping, AI Register) | baseline controls even for read-only agents — scoped data access, authentication, usage logging (Gartner, May 2026); a central agent inventory covering sanctioned and shadow AI (Gartner, April 2026); 54 % of organizations have no defined approach to limiting agent access or rely on human access rights (Gartner 2026; survey of 297 security leaders) | supported (analyst guidance + survey) |
+| Agents need data meaning, not only data provenance (D4 `data_requirement`, ACM DATA_STEWARDSHIP) | missing semantics makes agents inaccurate and wastes spending (Gartner, May 2026); an enterprise context layer combining semantics, operational state, and provenance (Gartner, November 2026) | supported as heuristic (analyst position) |
+| Role redesign for work with agents correlates with value (D5 Part 5) | 4 % of CIOs have a plan to redesign roles for people working with agents; they are 2.4× more likely to be top performers (Gartner 2026; survey of 2,002 CIOs, correlation) | supported (survey, correlation) |
 
 The widely repeated claim that "95 % of generative-AI pilots fail" is **not** used: its method and success definition are too narrow to carry weight.
 
@@ -68,7 +74,9 @@ The widely repeated claim that "95 % of generative-AI pilots fail" is **not** us
 4. Tiers deliver distinct, increasing return-confidence (Spec 07).
 5. Ambition-match thresholds and the WIP limit (D4 §4, RF-40) — heuristics consistent with practice, not derived rules.
 
-Sources: McKinsey, *The State of AI* (2025, 2026); BCG, *Are You Generating Value from AI? The Widening Gap* (2025) and *AI at Work* (2026); KPMG AI Quarterly Pulse (Q3 2026); Protiviti finance-leader survey (2026); Stanford HAI, *AI Index 2026*, ch. 4; METR, *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity* (2025); NBER Working Paper 33777; Google Cloud, *DORA State of AI-assisted Software Development* (2025); Gartner press release on agentic AI project cancellations (June 2025).
+Sources: McKinsey, *The State of AI* (2025, 2026); BCG, *Are You Generating Value from AI? The Widening Gap* (2025) and *AI at Work* (2026); KPMG AI Quarterly Pulse (Q3 2026); Protiviti finance-leader survey (2026); Stanford HAI, *AI Index 2026*, ch. 4; METR, *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity* (2025); NBER Working Paper 33777; Google Cloud, *DORA State of AI-assisted Software Development* (2025); Gartner public press releases and articles (no paid research): agentic AI project cancellations (June 2025; reaffirmed on the *Gartner Hype Cycle* page, 1 Oct 2026); *Six steps to manage AI agent sprawl* (28 Apr 2026); *Autonomous business and AI layoffs may create budget room but do not deliver returns* (5 May 2026); *Lack of semantics causes inaccurate AI agents and wasted spending* (11 May 2026); *Applying uniform governance across AI agents will lead to enterprise AI agent failure* (26 May 2026); *Top five actions for CISOs to take by end of 2026* (30 Sep 2026); *Survey finds only 13 % of CIOs say their enterprise has realized significant or transformational value from AI* (19 Oct 2026); *Agentic AI's next hurdle is cost* (26 Oct 2026); *AI context platforms and the agentic AI value gap* (23 Nov 2026).
+
+Analyst forecasts phrased as "up to" or "more than" are not evidence for Potential; where they inform a rule, the rule carries at most Grade C.
 
 ---
 
@@ -288,7 +296,7 @@ The loop is what makes the framework a *system* rather than a checklist: the sam
 | 07 | Adoption | tiers as return-confidence levels, client commitments, quality gates |
 | 08 | Glossary | canonical definitions |
 
-Documents 01–08 are planned; this document is the root they attach to.
+Documents 01–08 elaborate this one; this document is the root they attach to.
 
 ---
 

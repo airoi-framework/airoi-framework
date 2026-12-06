@@ -305,7 +305,7 @@ Odhad: kroky 1–4 = jeden sústredený blok; krok 5 je gro práce.
 4. ~~**Threat/security modul**~~ — **vyriešené (v0.11)**: bezpečnosť AI, ktorá koná, nesie ACM D7 (identita, ohraničenie akcií, sledovateľnosť) a RF-43…RF-47; OWASP Top 10 for LLM / Agentic Applications (2026) a MITRE ATLAS sú referencované externé katalógy, AIROI ich nešpecifikuje znova.
 5. **Opportunity pool štruktúra** — formát definovať v D4; seed data ostávajú mimo frameworku.
 6. ~~**Return measurement v Recalibrate**~~ — **vyriešené (v0.9, EP-01/E2)**: Acceptance Cards definujú metriku, zmeranú baseline, kill criteria a review interval per opportunity už pri Decide; Recalibrate číta karty a audituje AI Register.
-7. **Cost estimation model** — čiastočne vyriešené (v0.11): ranges, cost per outcome, náklad zmeny (RF-55), re-estimate pri každom review. Zostáva: štruktúra DEV/OPS modelu per rung.
+7. **Cost estimation model** — čiastočne vyriešené (v0.11, v0.12): ranges, cost per outcome, náklad zmeny (RF-55), re-estimate pri každom review; pri agentoch cost per outcome ako rozdelenie za behu a strop `cost_ceiling` s otestovaným automatickým zastavením (RF-58). Zostáva: štruktúra DEV/OPS modelu per rung.
 8. **AI co-analyst live asistencia** — pravidlá použitia sú v Spec 02 §1 (súhlas, P5, dôvernosť prepisov); konkrétne funkcie (follow-up hinty, live heat mapa) zatiaľ mimo spec.
 9. **Interviewee-mapping** — PCF oblasť × sektor → typické roly na interview; formalizovať v D3.
 10. **Mapping na NIST AI RMF / ISO 42001 / EU AI Act** — crosswalk tabuľky ako appendix po v1.0.

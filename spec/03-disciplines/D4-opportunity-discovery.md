@@ -38,7 +38,7 @@ A curated catalog of AI opportunity patterns from prior engagements and public e
 | `action_level` | typical action level X0–X3 (§3) and the tools/systems the pattern needs to touch (`tool_reach`) |
 | `ambition_class` | which Ambition Vector profile it suits (Sustain-safe / Scale / Shift) |
 | `complexity` | implementation tier (light / moderate / heavy) |
-| `data_requirement` | what data must exist and at what quality |
+| `data_requirement` | what data must exist and at what quality; for A3+ and X2+ opportunities also its **meaning** — agreed definitions of the business terms the AI relies on, current operational state, and provenance, each with an owner |
 | `regulatory_sensitivity` | none / moderate / high (privacy, sectoral, AI-regulation exposure) |
 | `evidence` | realization track record: where the pattern worked or failed, with measured outcomes |
 
@@ -97,10 +97,11 @@ The co-analyst drafts rough sizing per candidate — value range, complexity, da
 Sizing follows the **unit-economics discipline**:
 
 - **Cost per outcome** — the cost of one unit of result (a resolved case, a produced document), never the technical cost of a call. Ranges.
+- **Run-time cost of agents** — for `agent` archetypes and X2+ opportunities, cost per outcome is a distribution set at run time, not a price list: sizing states an expected and a tail token volume per outcome, and the Acceptance Card carries a `cost_ceiling` per outcome and per period with a tested automatic stop (Spec 06 §2.10). Falling unit prices do not imply falling cost per outcome. An agentic opportunity sized on list price × expected calls is flagged (RF-58).
 - **Quality × cost × latency triangle** — each candidate declares which corner is fixed and which two trade off.
 - **Cascade pattern** — where volume × price bites, sizing assumes a cheap path for common cases with escalation to a costlier path for the remainder; designed at sizing time, not discovered in production.
 - **`value_class`** — each candidate is classed `efficiency` (saves) / `revenue` (earns) / `risk` (protects). The Decision Report shows the portfolio mix; a single-class portfolio is a signal for the Sponsor (RF-39).
-- **Productivity evidence rule** — self-reported time savings are not evidence for Potential. Without a measured baseline in the target process, a productivity estimate carries at most Grade C (RF-49). Default ranges include null and negative outcomes: published measurements span from a slowdown (about −19 % for experienced developers in a randomized trial) to gains of roughly +15–50 % in narrow tasks, while firm-level effects are typically single-digit (see Spec 00 §1.3). Freed time is not value until its redeployment is named.
+- **Productivity evidence rule** — self-reported time savings are not evidence for Potential. Without a measured baseline in the target process, a productivity estimate carries at most Grade C (RF-49). Default ranges include null and negative outcomes: published measurements span from a slowdown (about −19 % for experienced developers in a randomized trial) to gains of roughly +15–50 % in narrow tasks, while firm-level effects are typically single-digit (see Spec 00 §1.3). Freed time is not value until its redeployment is named. Headcount reduction is a budget effect, not evidence of Potential: an `efficiency` case resting on workforce reduction still needs the measured outcome metric of its Acceptance Card (RF-49).
 - **Cost of change** — sizing covers the cost of *changing the work*, not only build and operate: workflow redesign, training and enablement, owner and expert time, and transition (double running). Process redesign is the strongest observed differentiator of organizations that realize value; a cost estimate without it understates cost and overstates return (RF-55).
 
 ### 6. Shortlisting
@@ -122,7 +123,7 @@ Candidates are ranked by the multiplication logic — Potential × this candidat
 3. No stakes, action-level, and oversight classification, no shortlist entry (RF-32); oversight mode must satisfy the proportionality rule (RF-31); for X2+ candidates, stakes follow the worst plausible action.
 4. Fit judgment is not optional and is made per candidate; parked items are recorded with reasons.
 5. Sizing in ranges with grades — never two-decimal ROI arithmetic; cost per outcome, not cost per call.
-6. Every shortlisted item names its data requirement, its regulatory sensitivity, and its value class.
+6. Every shortlisted item names its data requirement (including data meaning for A3+ and X2+), its regulatory sensitivity, and its value class.
 
 ## Anti-patterns
 

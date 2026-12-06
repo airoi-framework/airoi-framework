@@ -104,24 +104,26 @@ One card per approved opportunity, written at Synthesis and agreed at Decide. **
 | `kill_criteria` | the condition under which the opportunity is stopped or rolled back |
 | `review_interval` | when Recalibrate measures |
 | `reeval_trigger` | events that force a re-run of the eval before they reach production — at minimum any change of model, model version, or (X2+) `tool_reach` |
-| `cost_of_change` | ranged estimate of redesign, enablement, owner time, and transition cost (RF-55); re-estimated with cost per outcome at each review |
+| `cost_of_change` | ranged estimate of redesign of work and roles, enablement, owner time, and transition cost (RF-55); re-estimated with cost per outcome at each review |
+| `cost_ceiling` | `agent` archetypes and X2+ only: the maximum cost per outcome and per period, set from the expected and tail token volume in sizing, with an automatic stop that has been tested (RF-58); falling unit prices do not lower it by themselves |
 
 Rules: the baseline is measured before deployment; kill criteria are agreed at Decide while heads are cool — not after a year of sunk cost. For S1+ stakes, the preferred `eval_method` is a **reference case set** (real cases with expected outputs), built cheaply during the Field Sessions from the Process Experts' own examples. Cards appear in the Decision Report appendix and travel into the AI Register.
 
 ### 2.11 AI Register
 
-The handover inventory of approved AI, delivered to the Sponsor at Decide and **kept by the client** from then on. One row per approved opportunity:
+The handover inventory of AI in scope, delivered to the Sponsor at Decide and **kept by the client** from then on. One row per approved opportunity, and one per agent found in scope that is not an approved opportunity — sanctioned or not:
 
 | Field | Content |
 |---|---|
-| `opportunity` | reference to the shortlist entry and its Acceptance Card |
+| `opportunity` | reference to the shortlist entry and its Acceptance Card; for an agent found in scope, a description of what it does |
+| `sanction` | `approved` (passed Decide) / `sanctioned` (in use with organizational approval, not assessed here) / `unsanctioned` (shadow AI found in scope); a non-approved entry carries a decision: assess through the gates, contain, or retire |
 | `stakes` / `action_level` / `oversight_mode` | S0–S3 / X0–X3 / O1–O4 as approved (with any recorded Sponsor exceptions) |
 | `ai_act_class` / `ai_act_role` | where the EU AI Act applies (D4 §3) |
 | `owner` | the named realization owner |
 | `adaptation_rung` | A0–A5 as approved |
 | `model` | model, vendor, and version in production |
 | `vendor_retirement_date` | the vendor's announced deprecation or retirement date for that version ("none announced" is a valid, dated entry) |
-| `agent_identity` | X2+ only: the agent's own identity, `tool_reach` with permissions, log owner, and stop mechanism |
+| `agent_identity` | agents only: X2+ — the agent's own identity, `tool_reach` with permissions, log owner, and stop mechanism; X0/X1 — owner, scoped data access, and usage logging |
 | `review_date` | when the entry is next reviewed — never later than `vendor_retirement_date` |
 | `retirement_criterion` | the condition under which the system is retired |
 

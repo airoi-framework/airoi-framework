@@ -10,14 +10,14 @@ Canonical definitions. Where a term is specified in depth elsewhere, the entry c
 | Term | Definition |
 |---|---|
 | **Absorption Rules** | Roadmap constraints derived from flow states: WIP limit (concurrent opportunities ≤ F3/F4 owners), the underwater rule (F1 teams get flow recovery first), and the stakes–flow rule (S2+ needs F3+). (D3, D5) |
-| **Acceptance Card** | Per-opportunity measurement contract agreed at Decide: outcome metric, measured baseline, ranged target, eval method, quality bar, kill criteria, review interval. No measurement, no approval. (Spec 06 §2.10, D5) |
+| **Acceptance Card** | Per-opportunity measurement contract agreed at Decide: outcome metric, measured baseline, ranged target, eval method, quality bar, kill criteria, review interval; for agents and X2+ opportunities also a cost ceiling. No measurement, no approval. (Spec 06 §2.10, D5) |
 | **Action Levels (X0–X3)** | What an AI is permitted to do in systems: Inform / Draft / Act with approval / Act within bounds. Orthogonal to the Adaptation Ladder; X2+ carries ACM prerequisites (D5–D7 ≥ 2) and stakes classified on the worst plausible action. (D4 §3, D5) |
 | **Adaptation Ladder** | Implementation postures A0–A5 (No AI / Use / Instruct / Ground / Specialize / Own) ordered by depth of capability ownership, each with ACM prerequisites and a lock-in profile. Says nothing about what the AI may do — see Action Levels. (D5) |
 | **Agent** | An opportunity archetype in which AI takes multi-step actions in systems through tools (action level X2+). (D4) |
 | **Agency & Control (ACM D7)** | The ACM domain for AI that acts: agent identity & privilege, action bounds & interruption, action traceability. N/A only when nothing in scope acts. (ACM) |
 | **AI Act class / role** | Per-opportunity EU AI Act classification (prohibited / high-risk Annex III / high-risk Annex I / transparency Art. 50 / minimal) and the organization's role (provider / deployer). Recorded separately from stakes. (D4 §3) |
 | **AI Co-analyst** | The AI tooling actor: parallel research, prefill, mechanical drafting, consistency checks. A formal lane in the process, defined by capability, never by product. (Spec 00, 02; P7) |
-| **AI Register** | The client-kept inventory of approved AI handed over at Decide: stakes, action level, oversight mode, owner, rung, model/vendor/version with vendor retirement date, agent identity (X2+), review date, retirement criterion per entry. Carries the sunset discipline and the model-change rule. (Spec 06 §2.11) |
+| **AI Register** | The client-kept inventory of approved AI — and of every other agent found in scope, sanctioned or not — handed over at Decide: stakes, action level, oversight mode, owner, rung, model/vendor/version with vendor retirement date, agent identity (X2+), review date, retirement criterion per entry. Carries the sunset discipline and the model-change rule. (Spec 06 §2.11) |
 | **AI Value Chain** | Seven looped activities converting signals into realized return: Sense → Align → Assess → Shape → Decide → Realize → Recalibrate. Closes at realized return, not at the report. (Spec 00 §3) |
 | **AI Value System (AVS)** | The framework's top-level model: signals & demand in, realized return out; contains principles, governance, the value chain, disciplines, and the Recalibration Loop. (Spec 00 §1) |
 | **Ambition** | Where the organization wants change, expressed as the Ambition Vector — a distribution, not a magnitude. Enters Fit through the ambition match of each opportunity. (Spec 00 §4, D2) |
@@ -29,7 +29,8 @@ Canonical definitions. Where a term is specified in depth elsewhere, the entry c
 | **Capacity** | How much of a given change the organization can absorb: ACM prerequisites for the opportunity's rung and action level, data readiness for its data requirement, owner flow state, change leadership. Measured by D3, judged per opportunity in D4. |
 | **Cost of change** | The cost of changing the work — redesign, enablement, owner time, transition — estimated alongside build and operate. (D4 §5, D5) |
 | **Climb on evidence** | The Adaptation Ladder rule: recommend a higher rung only when a lower rung demonstrably fails the quality bar per eval — never for technological appeal. (D5) |
-| **Cost per outcome** | Unit-economics measure: the cost of one unit of result, never the technical cost of a call. (D4 §5) |
+| **Cost ceiling** | Acceptance Card field for `agent` archetypes and X2+ opportunities: the maximum cost per outcome and per period, with a tested automatic stop. (Spec 06 §2.10, RF-58) |
+| **Cost per outcome** | Unit-economics measure: the cost of one unit of result, never the technical cost of a call; for agents a run-time distribution (expected and tail), not a price list. (D4 §5) |
 | **Culture texture** | A qualitative Field Session probe of information flow (bad news, cross-team learning, blame) used as a realization-risk signal. (D3) |
 | **Decision Report** | The return case: gradient-structured document ending in decisions, owners, and horizons — never in a score. (Spec 06 §2.6) |
 | **Decision Session** | Stage 3: pre-read, discussion, decisions, sign-off. (Spec 02) |
