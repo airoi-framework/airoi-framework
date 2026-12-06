@@ -59,7 +59,7 @@ Between an organization's AI ambition and a realized return, value leaks at four
 | [spec/02-lifecycle.md](spec/02-lifecycle.md) | **Spec 02 — Lifecycle** — stages, actors, quality gates, feedback loops, refusal conditions |
 | [spec/03-disciplines/](spec/03-disciplines/) | **Spec 03 — Disciplines D1–D5** — Evidence & Hypotheses · Ambition Calibration · Capability Assessment · Opportunity Discovery · Decision Enablement |
 | [spec/04-data-standard.md](spec/04-data-standard.md) | **Spec 04 — Data Standard** — JSON envelope, field types, Evidence Grades, rationale contract, margin notes, un-bias enforcement |
-| [spec/05-red-flag-catalog.md](spec/05-red-flag-catalog.md) | **Spec 05 — Red-Flag Catalog** — 57 declarative cross-check rules (RF-01…RF-57) |
+| [spec/05-red-flag-catalog.md](spec/05-red-flag-catalog.md) | **Spec 05 — Red-Flag Catalog** — 58 declarative cross-check rules (RF-01…RF-58) |
 | [spec/06-artifacts.md](spec/06-artifacts.md) | **Spec 06 — Artifacts** — artifact register, definitions, quality criteria, minimum sets per tier |
 | [spec/07-adoption.md](spec/07-adoption.md) | **Spec 07 — Adoption** — tiers as return-confidence, client commitments, conformance rules |
 | [spec/08-glossary.md](spec/08-glossary.md) | **Spec 08 — Glossary** — canonical definitions |

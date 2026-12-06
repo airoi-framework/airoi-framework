@@ -28,7 +28,7 @@ AI RMF 1.0 predates AI that *acts*. Domain D7 (Agency & Control) is therefore gr
 
 The L0 / N/A / skip distinction is load-bearing (see D3): a missing capacity, an out-of-scope capacity, and an unassessed capacity are three different facts.
 
-**D7 scoping.** Domain D7 (Agency & Control) is rated N/A as a whole only when no opportunity in scope — deployed or candidate — has an action level of X2 or higher (D4 §3). Once any such opportunity exists, D7 must be assessed; an N/A on D7 next to an X2+ opportunity is itself a finding (RF-43).
+**D7 scoping.** Domain D7 (Agency & Control) is rated N/A as a whole only when no AI agent is in scope — deployed or candidate, sanctioned or not. Read-only and drafting agents (X0/X1, D4 §3) still need scoped data access, an owner, and usage logging: where agents act only at X0/X1, AGENT_IDENTITY and ACTION_TRACEABILITY are assessed and ACTION_BOUNDS may be N/A. Once any opportunity has an action level of X2 or higher, the whole of D7 must be assessed; an N/A on D7 next to an X2+ opportunity is itself a finding (RF-43).
 
 ## 2. Domains
 
@@ -127,8 +127,8 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | Level | Statement |
 |---|---|
 | **L1 Emerging** | Data quality is discovered at the point of failure; no named stewards exist. |
-| **L2 Established** | Critical data sets have named stewards, measured quality, and known lineage. |
-| **L3 Embedded** | Quality management is preventive: measured continuously, improved at the source, and trusted by AI consumers. |
+| **L2 Established** | Critical data sets have named stewards, measured quality, and known lineage; the business terms AI relies on have agreed definitions with an owner. |
+| **L3 Embedded** | Quality management is preventive: measured continuously, improved at the source, and trusted by AI consumers; business definitions, current operational state, and provenance are maintained as governed context that AI consumers use. |
 
 #### DATA_PROTECTION · Protection & privacy
 
@@ -222,7 +222,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 
 ### D7 — Agency & Control
 
-Rated only where AI acts in systems (action level X2+, D4 §3); otherwise N/A as a whole (§1).
+Rated wherever AI agents are in scope (§1): in full at action level X2+ (D4 §3); AGENT_IDENTITY and ACTION_TRACEABILITY only where agents read or draft (X0/X1); otherwise N/A as a whole.
 
 #### AGENT_IDENTITY · Agent identity & privilege
 
@@ -238,7 +238,7 @@ Rated only where AI acts in systems (action level X2+, D4 §3); otherwise N/A as
 |---|---|
 | **L1 Emerging** | What an agent may do is defined by its access, not by a decision; there is no tested way to stop it mid-task. |
 | **L2 Established** | Allowed tools and actions are enumerated per agent; irreversible actions require human approval; tripwires and a kill switch exist and have been tested. |
-| **L3 Embedded** | Bounds are enforced technically, not by instruction; tripwires are exercised; autonomy is widened only on eval evidence and narrowed after incidents. |
+| **L3 Embedded** | Bounds are enforced technically, not by instruction; agents that execute code or tools run in an isolated environment; tripwires are exercised; autonomy is widened only on eval evidence and narrowed after incidents. |
 
 #### ACTION_TRACEABILITY · Action traceability
 

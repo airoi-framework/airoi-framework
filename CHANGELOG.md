@@ -2,6 +2,48 @@
 
 All notable changes to the AIROI Framework blueprint and specification.
 
+## v0.12 — Run-time agent cost, stopping-rule evidence, agent governance
+
+Six additions where AIROI was silent or weaker than public analyst
+positions (Gartner press releases and articles, April–November 2026).
+Structure and vocabulary unchanged; no proprietary analyst material is
+included (ATTRIBUTIONS). Analyst forecasts inform rules at most as
+Grade C.
+
+- **Run-time cost of agents** — for `agent` archetypes and X2+
+  opportunities cost per outcome is sized as a run-time distribution
+  (expected and tail token volume), not list price × calls; new
+  Acceptance Card field `cost_ceiling` (per outcome and per period,
+  tested automatic stop); new rule **RF-58 List-price agent sizing**.
+  (D4 §5, D5 Part 2–3, Spec 06 §2.10, Spec 05)
+- **Evidence for kill criteria** — new Spec 00 §1.3 row: stopping rules
+  for pilots and low-value production AI correlate with top performance
+  (survey, correlation); bounded-autonomy row refreshed (cancellation
+  forecast reaffirmed October 2026; fewer than 10 % of agentic
+  deployments with robust return).
+- **Headcount reduction is not return** — an `efficiency` case resting
+  on workforce reduction still needs its measured outcome metric;
+  RF-49 extended. (D4 §5, Spec 05)
+- **Agents below X2 and unsanctioned agents** — D7 is N/A only when no
+  agent is in scope; X0/X1 agents are assessed on AGENT_IDENTITY and
+  ACTION_TRACEABILITY and need an owner, scoped data access and usage
+  logging (RF-45 extended); the AI Register lists every agent found in
+  scope with a `sanction` status; ACTION_BOUNDS L3 requires isolated
+  execution for agents that run code or tools. (ACM §1 and D7, Spec 06
+  §2.11, D5 Part 5, capacity-assessment instrument)
+- **Data meaning** — `data_requirement` for A3+ and X2+ opportunities
+  includes agreed business definitions, current operational state and
+  provenance, each with an owner; DATA_STEWARDSHIP L2/L3 revised.
+  (D4, ACM D3, capacity-assessment instrument)
+- **Role redesign** — the realization handoff for X2+ opportunities
+  names which roles change, who supervises the agent, and what the
+  freed capacity does; `cost_of_change` covers redesign of roles.
+  (D5 Part 5, Spec 06 §2.10)
+- **Housekeeping** — Spec 00 §1.3 state moved to December 2026 with
+  dated Gartner sources; stale "Documents 01–08 are planned" in Spec 00
+  §8 corrected; Red-Flag Catalog version 4 (58 rules); README and
+  glossary updated.
+
 ## v0.11 — Tiers renamed: Pulse / Case / Launch; research-based revision
 
 ### Research-based revision (2026-11)

@@ -1,6 +1,6 @@
 # AIROI Specification 05 — Red-Flag Catalog
 
-> **Status:** Draft · **Spec version:** 0.2 · **Catalog version:** 3 (57 rules) · **Framework:** AIROI
+> **Status:** Draft · **Spec version:** 0.2 · **Catalog version:** 4 (58 rules) · **Framework:** AIROI
 > **License:** CC-BY-SA 4.0 — see [LICENSE.md](../LICENSE.md) · Attributions: [ATTRIBUTIONS.md](../ATTRIBUTIONS.md)
 
 ---
@@ -85,17 +85,17 @@ Severity semantics: a 🚩 rule that ships unresolved and unflagged makes the re
 | RF-41 | **Underwater assignment** | new opportunity assigned to a team in flow state F1 | 🚩 | first roadmap item for that team is flow recovery itself |
 | RF-42 | **Stakes–flow mismatch** | S2+ opportunity carried by a team below F3 | 🚩 | reassign, delay, or reduce stakes exposure |
 
-## 5. Agency, regulation & lifecycle rules (Decide-stage rules — v0.11)
+## 5. Agency, regulation & lifecycle rules (Decide-stage rules — v0.11, v0.12)
 
 | id | name | trigger | sev | action |
 |---|---|---|---|---|
 | RF-43 | **Agent above control capacity** | opportunity at action level X2+ while ACM D5, D6, or D7 < 2 — or D7 rated N/A | 🚩 | drop to X1 (AI drafts, human executes) or put the missing control capacity into the first horizon |
 | RF-44 | **Autonomy above evidence** | X3 proposed without eval evidence from operation at X2 meeting the Acceptance Card quality bar | 🚩 | start at X2; widen autonomy when controls and evidence earn it |
-| RF-45 | **Unbounded agent** | X2+ opportunity or register entry without own agent identity, least-privilege `tool_reach`, named log owner, or tested stop mechanism | 🚩 | define all four before approval; an agent nobody can identify or stop is not approvable |
+| RF-45 | **Unbounded agent** | X2+ opportunity or register entry without own agent identity, least-privilege `tool_reach`, named log owner, or tested stop mechanism — or an X0/X1 agent without an owner, scoped data access, or usage logging | 🚩 | define all four (X2+) or all three (X0/X1) before approval or rollout; an agent nobody can identify, scope, or stop is not approvable |
 | RF-46 | **Untrusted input steers actions** | X2+ agent processes external or untrusted content (mail, web, uploaded documents, other agents) and can take consequential actions without per-action approval | 🚩 | isolate untrusted input from action authority, or require approval for consequential actions (goal hijack / prompt injection — see OWASP Agentic Top 10) |
 | RF-47 | **Under-classified action** | `irreversible` action reaching customers, money, or persons classified below S2 — or X2+ stakes classified on intended output rather than worst plausible action | 🚩 | reclassify stakes on the worst plausible action; re-run the proportionality gate |
 | RF-48 | **Portfolio–vector mismatch** | shortlist mix across Sustain / Scale / Shift classes departs strongly from the validated Ambition Vector (e.g. majority Shift-class in a Sustain-dominant organization) | ⚠ | surface to the Sponsor: either the vector or the portfolio is wrong |
-| RF-49 | **Self-reported savings as Potential** | productivity Potential sized on self-reported time savings, or graded above C without a measured process baseline | ⚠ | downgrade to Grade C; plan baseline measurement; name where freed time is redeployed |
+| RF-49 | **Self-reported savings as Potential** | productivity Potential sized on self-reported time savings, or graded above C without a measured process baseline — or an `efficiency` case resting on headcount reduction without the measured outcome metric of its Acceptance Card | ⚠ | downgrade to Grade C; plan baseline measurement; name where freed time is redeployed; headcount reduction is a budget effect, not evidence of Potential |
 | RF-50 | **Prohibited practice** | `ai_act_class` = `prohibited` | 🚩 | reject; no Sponsor exception exists |
 | RF-51 | **High-risk under loose oversight** | `ai_act_class` = `high_risk_*` with oversight O3/O4, without named competent oversight persons, or without deployer obligations (Art. 26) and, where required, a fundamental-rights impact assessment (Art. 27) on the roadmap | 🚩 | tighten to O1/O2, name the oversight persons, plan Art. 26/27 work; refer to legal review |
 | RF-52 | **Unclassified under AI Act** | EU AI Act applies and a shortlisted opportunity lacks `ai_act_class` or `ai_act_role` | 🚩 | classify before approval; stakes do not substitute for regulatory class |
@@ -104,6 +104,7 @@ Severity semantics: a 🚩 rule that ships unresolved and unflagged makes the re
 | RF-55 | **Change-blind cost** | cost estimate covers build/operate only — no workflow redesign, enablement, owner time, or transition cost | ⚠ | add the cost of change; it usually dominates and decides realization |
 | RF-56 | **Register entry without model lifecycle** | AI Register entry without model, vendor, version, or vendor retirement date | ⚠ | complete the entry; set the review date no later than the vendor retirement date |
 | RF-57 | **Unverified AI-sourced evidence** | Grade A/B claim whose source was found or drafted by the co-analyst and not opened and checked by a human | 🚩 | verify the source or downgrade to C; fabricated citations are a known failure mode |
+| RF-58 | **List-price agent sizing** | `agent` archetype or X2+ opportunity sized on list price × expected calls — no expected and tail token volume per outcome, or no `cost_ceiling` with a tested automatic stop on its Acceptance Card | 🚩 | size cost per outcome as a run-time distribution (expected and tail); set the ceiling per outcome and per period and test the stop before approval |
 
 ## 6. Catalog governance
 
