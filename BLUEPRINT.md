@@ -1,6 +1,6 @@
 # AIROI Framework — Blueprint (podklad pre tvorbu frameworku)
 
-> **Verzia:** 0.4 · **Jazyk podkladu:** slovenčina (kanonická špecifikácia frameworku bude v angličtine, viď sekcia 8)
+> **Verzia:** 0.5 (framework v0.13) · **Jazyk podkladu:** slovenčina (kanonická špecifikácia frameworku bude v angličtine, viď sekcia 8)
 > **Status:** založený dokument — z tohto podkladu sa píše framework. Nie je to framework samotný.
 
 ---
@@ -70,8 +70,9 @@ Tri vrstvy, každá s iným režimom. Autoritatívne detaily v [ATTRIBUTIONS.md]
 | Psychological safety | pravidlá formulácie otázok (pozitívny reframe bez straty analytickej hodnoty) |
 | Form data standard | JSON envelope, enum-keyed schéma, rationale kontrakt, margin notes |
 | Advisor ∥ co-analyst pattern | paralelné draftovanie return case, operačné pravidlá co-analysta (dôvernosť, overenie zdrojov, provenance, priznanie) |
-| Decision mechaniky | Adaptation Ladder A0–A5, os akcie X0–X3, Stakes × Oversight s pravidlom proporcionality, Acceptance Cards, AI Register |
-| AIROI Capacity Model | 7 domén (vrátane D7 Agency & Control), 22 sub-kapacít |
+| Realize & Recalibrate protokol | brány po rozhodnutí, Return Record, strop grade podľa spôsobu pripísania účinku, verdikty, aritmetika rekalibrácie (Spec 09) |
+| Decision mechaniky | stupne záväzku K0–K3, Adaptation Ladder A0–A5, os akcie X0–X3, Stakes × Oversight s pravidlom proporcionality, Acceptance Cards, AI Register |
+| AIROI Capacity Model | 7 domén (vrátane C7 Agency & Control), 22 sub-kapacít |
 | Process deep-dive instrument | maturity dimenzie + technology deep-dive + pain points + motivations |
 | Adoption tiers | odstupňovanie return-confidence engagementu |
 
@@ -84,7 +85,7 @@ Tri vrstvy, každá s iným režimom. Autoritatívne detaily v [ATTRIBUTIONS.md]
 - **APQC PCF** — procesná taxonómia. Framework odkazuje na PCF ID-čka, nikdy neredistribuuje obsah PCF. Practitioner si PCF obstará priamo od APQC.
 - **Run/Grow/Transform klasifikácia investičného zámeru** — všeobecne rozšírený koncept IT portfólio managementu; Ambition Vector je ním konceptuálne inšpirovaný, osi a kalibračná metóda sú vlastné IP.
 - **NIST AI RMF + AI 600-1, ISO/IEC 42001/42005/42006, EN 18286, EU AI Act** — referenčné compliance / target-state rámce. AI Act trieda a rola sa evidujú per príležitosť (D4 §3); detailný crosswalk po v1.0.
-- **OWASP Top 10 for LLM / Agentic Applications (2026), MITRE ATLAS** — referencované bezpečnostné katalógy pre AI, ktorá koná (ACM D7, RF-45/46).
+- **OWASP Top 10 for LLM / Agentic Applications (2026), MITRE ATLAS** — referencované bezpečnostné katalógy pre AI, ktorá koná (ACM C7, RF-45/46).
 
 ### Červené čiary
 
@@ -131,6 +132,8 @@ Kľúčový ťah metodiky: **reťazec nie je uzavretý decision reportom, ale re
 ```
 Return(o) = Potential(o) × Fit(o)      kde Fit(o) = Match(o, Ambícia) × Kapacita(o)
 ```
+
+Potential je **čistý**: prínos mínus vybudovanie, prevádzka, dohľad a zmena práce, vždy ako rozsah. Hotovosť, uvoľnená kapacita a odvrátená strata sa vykazujú oddelene a nesčítavajú sa. Pri Decide sa neschvaľuje projekt, ale **najbližší stupeň** (K0 Park, K1 Prove, K2 Pilot, K3 Operate) s rozpočtom a dátumom brány.
 
 Return sa posudzuje **per príležitosť**. Ambition Vector je rozdelenie (kam chce organizácia zmenu), nie veľkosť — nenásobí sa; vstupuje cez zhodu triedy príležitosti s vektorom (strong / partial / none) a ako tvar portfólia. Kapacita sa posudzuje pre to, čo konkrétna príležitosť potrebuje (ACM predpoklady pre rung a úroveň akcie, dáta, flow vlastníka, change leadership), nie z priemeru organizácie.
 
@@ -187,7 +190,7 @@ Po každej session: anonymný feedback formulár (engagement steering + signál 
 |---|---|---|---|---|
 | D1 | **Evidence & Hypotheses** | pre-engagement research z verejných zdrojov | paralelné research streams (finančný / strategický / technologicko-bolestný / stakeholder), evidence grades, time-boxovaná syntéza, falzifikovateľné hypotézy | presnosť vstupov — kvalitná evidencia znižuje neistotu P aj F odhadov |
 | D2 | **Ambition Calibration** | Ambition Vector: koľko zmeny organizácia chce a unesie | osi **Sustain / Scale / Shift** (100 bodov), sektorové baselines, evidence tiers, prepojené slidery vo workshop instrumente, defense rules podľa grade, Realism Rules | kalibruje **Fit** (zložku Ambícia) |
-| D3 | **Capability Assessment** | zrelosť organizácie (AI praktiky) aj konkrétnych procesov | AIROI Capacity Model (7 domén, 22 sub-kapacít, L0–L3 + N/A; D7 len pre AI, ktorá koná) + process deep-dive (maturity dimenzie, technology, pain points, motivations) na PCF-ukotvených procesoch | meria **Fit** (zložku Kapacita) a lokalizuje, kde sa skrýva P |
+| D3 | **Capability Assessment** | zrelosť organizácie (AI praktiky) aj konkrétnych procesov | AIROI Capacity Model (7 domén, 22 sub-kapacít, L0–L3 + N/A; C7 len pre AI, ktorá koná) + process deep-dive (maturity dimenzie, technology, pain points, motivations) na PCF-ukotvených procesoch | meria **Fit** (zložku Kapacita) a lokalizuje, kde sa skrýva P |
 | D4 | **Opportunity Discovery** | AI príležitosti naviazané na procesnú bolesť | matching proti opportunity poolu; každá príležitosť → konkrétna bolesť → konkrétny krok procesu → konkrétny vlastník | tvaruje **Potential** — hodnotu s vlastníkom a adresou |
 | D5 | **Decision Enablement** | konzistencia, syntéza a rozhodnutie | Red-Flag Catalog (cross-checks), advisor ∥ co-analyst paralelné draftovanie, gradient štruktúra reportu (pre-read → findings → support → appendix), Adaptation Ladder A0–A5 + os akcie X0–X3, decide gates (proporcionalita, Acceptance Card, absorpcia, AI Act) | chráni R pred nekonzistenciou (leak #3) a pripravuje Realize (leak #4) |
 
@@ -290,7 +293,9 @@ Poradie písania framework dokumentov. Kanonický jazyk: **angličtina** (`spec/
 | 7 | `spec/06-artifacts.md` | artefakty, šablóny, minimálne sety per tier, report gradient | 02, 03 | M |
 | 8 | `spec/07-adoption.md` | tiers ako return-confidence, čo klient commituje, quality gates per tier | 02, 06 | S |
 | 9 | `spec/08-glossary.md` | slovník pojmov | všetko | S |
-| 10 | `reference-implementations/` | instrumenty (3 formuláre) s AIROI vokabulárom a vlastným vizuálom | 04 | M |
+| 9a | `spec/09-realize-and-recalibrate.md` | brány po rozhodnutí, Return Record, rekalibrácia (v0.13) | 00, 05, 06 | M |
+| 9b | `catalog/`, `schema/`, `tools/`, `examples/`, `GUIDE.md` | strojovo čitateľné pravidlá, kontrola, vzorový prípad, návod (v0.13) | 04, 05 | M |
+| 10 | `reference-implementations/` | instrumenty (3 formuláre a Decision Workbench) s AIROI vokabulárom a vlastným vizuálom | 04 | M |
 | 11 | `translations/sk/` | slovenský derivát | v1.0 spec | M |
 
 Odhad: kroky 1–4 = jeden sústredený blok; krok 5 je gro práce.
@@ -302,14 +307,16 @@ Odhad: kroky 1–4 = jeden sústredený blok; krok 5 je gro práce.
 1. ~~**Definitívne meno**~~ — **vyriešené (v0.10)**: AIROI je definitívne meno frameworku.
 2. ~~**Pomenovanie tiers**~~ — **vyriešené (v0.11)**: Pulse / Case / Launch — mená hovoria, čo si klient kupuje (pulz → return case → štart realizácie).
 3. ~~**Náhrada maturity modelu**~~ — **vyriešené (v0.8)**: AIROI Capacity Model (ACM) — originálny 6-doménový model ukotvený v NIST AI RMF — nahradil adaptovaný assessment. Spec: `spec/03-disciplines/ACM-capacity-model.md`.
-4. ~~**Threat/security modul**~~ — **vyriešené (v0.11)**: bezpečnosť AI, ktorá koná, nesie ACM D7 (identita, ohraničenie akcií, sledovateľnosť) a RF-43…RF-47; OWASP Top 10 for LLM / Agentic Applications (2026) a MITRE ATLAS sú referencované externé katalógy, AIROI ich nešpecifikuje znova.
+4. ~~**Threat/security modul**~~ — **vyriešené (v0.11)**: bezpečnosť AI, ktorá koná, nesie ACM C7 (identita, ohraničenie akcií, sledovateľnosť) a RF-43…RF-47; OWASP Top 10 for LLM / Agentic Applications (2026) a MITRE ATLAS sú referencované externé katalógy, AIROI ich nešpecifikuje znova.
 5. **Opportunity pool štruktúra** — formát definovať v D4; seed data ostávajú mimo frameworku.
-6. ~~**Return measurement v Recalibrate**~~ — **vyriešené (v0.9, EP-01/E2)**: Acceptance Cards definujú metriku, zmeranú baseline, kill criteria a review interval per opportunity už pri Decide; Recalibrate číta karty a audituje AI Register.
-7. **Cost estimation model** — čiastočne vyriešené (v0.11, v0.12): ranges, cost per outcome, náklad zmeny (RF-55), re-estimate pri každom review; pri agentoch cost per outcome ako rozdelenie za behu a strop `cost_ceiling` s otestovaným automatickým zastavením (RF-58). Zostáva: štruktúra DEV/OPS modelu per rung.
+6. ~~**Return measurement v Recalibrate**~~ — **vyriešené (v0.9, EP-01/E2)**: Acceptance Cards definujú metriku, zmeranú baseline, kill criteria a review interval per opportunity už pri Decide; Recalibrate číta karty a audituje AI Register. Protokol merania a pripísania účinku: Spec 09 (v0.13).
+7. **Cost estimation model** — čiastočne vyriešené (v0.11, v0.12): ranges, cost per outcome, náklad zmeny (RF-55), re-estimate pri každom review; pri agentoch cost per outcome ako rozdelenie za behu a strop `cost_ceiling` s otestovaným automatickým zastavením (RF-58). Od v0.13 štyri povinné zložky nákladu a čistý Potential. Zostáva: referenčné rozsahy per rung, na tie treba dáta z reálnych engagementov.
 8. **AI co-analyst live asistencia** — pravidlá použitia sú v Spec 02 §1 (súhlas, P5, dôvernosť prepisov); konkrétne funkcie (follow-up hinty, live heat mapa) zatiaľ mimo spec.
 9. **Interviewee-mapping** — PCF oblasť × sektor → typické roly na interview; formalizovať v D3.
 10. **Mapping na NIST AI RMF / ISO 42001 / EU AI Act** — crosswalk tabuľky ako appendix po v1.0.
-11. **Publikačná identita** — pred prepnutím na public zvážiť, pod akou identitou (osobný vs. organizačný účet) framework publikovať.
+11. **NIST SI RMF 2.0** — nástupca AI RMF 1.0 je v prvom verejnom drafte (SP 2400-101, pripomienky do 8. 2. 2027). Po finálnej verzii skontrolovať crosswalk ACM.
+12. **Overenie konštánt v praxi** — prahy pravidiel, floory, stropy tierov a váha priorov sú hypotézy autorov. v1.0 potrebuje aspoň jeden reálny delivery cyklus s vyplneným Return Recordom.
+13. **Publikačná identita** — pred prepnutím na public zvážiť, pod akou identitou (osobný vs. organizačný účet) framework publikovať.
 
 ---
 

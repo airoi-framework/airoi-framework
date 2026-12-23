@@ -1,0 +1,1160 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/airoi-framework/airoi-framework/schema/engagement.schema.json",
+ "title": "AIROI engagement file (Spec 04 \u00a710)",
+ "type": "object",
+ "required": [
+  "_meta",
+  "opportunities"
+ ],
+ "properties": {
+  "_meta": {
+   "type": "object",
+   "required": [
+    "schema_version",
+    "engagement"
+   ],
+   "properties": {
+    "schema_version": {
+     "type": "integer"
+    },
+    "engagement": {
+     "type": "string"
+    },
+    "instrument": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "prefill",
+      "answers",
+      null
+     ]
+    },
+    "stage": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tier": {
+     "enum": [
+      "pulse",
+      "case",
+      "launch",
+      null
+     ]
+    },
+    "as_of": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "currency": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "horizon_months": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "materiality": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "engagement_cost": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "generated": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note_to_authors": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "fields": {
+   "type": "object"
+  },
+  "processes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "taxonomy": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "fields": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "owners": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "flow_state": {
+      "enum": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       null
+      ]
+     },
+     "flow_evidence": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "hypotheses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "statement",
+     "grade"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "grade": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "X",
+       null
+      ]
+     },
+     "source_by": {
+      "enum": [
+       "advisor",
+       "co_analyst",
+       null
+      ]
+     },
+     "human_verified": {
+      "type": "boolean"
+     },
+     "outcome": {
+      "enum": [
+       "confirmed",
+       "corrected",
+       "killed",
+       "open",
+       null
+      ]
+     }
+    }
+   }
+  },
+  "opportunities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "decision"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "process": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "pain": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "archetype": {
+      "enum": [
+       "automation",
+       "augmentation",
+       "analytics",
+       "generation",
+       "agent",
+       "none",
+       null
+      ]
+     },
+     "ambition_class": {
+      "enum": [
+       "sustain",
+       "scale",
+       "shift",
+       null
+      ]
+     },
+     "ambition_match": {
+      "enum": [
+       "strong",
+       "partial",
+       "none",
+       null
+      ]
+     },
+     "capacity_grade": {
+      "enum": [
+       "sufficient",
+       "gap_closable",
+       "insufficient",
+       null
+      ]
+     },
+     "adaptation_rung": {
+      "enum": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       null
+      ]
+     },
+     "lower_rung_eval": {
+      "enum": [
+       "not_run",
+       "fails_bar",
+       "meets_bar",
+       null
+      ]
+     },
+     "action_level": {
+      "enum": [
+       "X0",
+       "X1",
+       "X2",
+       "X3",
+       null
+      ]
+     },
+     "action_reversibility": {
+      "enum": [
+       "reversible",
+       "compensable",
+       "irreversible",
+       null
+      ]
+     },
+     "action_reaches": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "customers",
+        "money",
+        "persons"
+       ]
+      }
+     },
+     "tool_reach": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "untrusted_input": {
+      "type": "boolean"
+     },
+     "input_isolated": {
+      "type": "boolean"
+     },
+     "stakes": {
+      "enum": [
+       "S0",
+       "S1",
+       "S2",
+       "S3",
+       null
+      ]
+     },
+     "stakes_basis": {
+      "enum": [
+       "intended_output",
+       "worst_plausible_action",
+       null
+      ]
+     },
+     "oversight_mode": {
+      "enum": [
+       "O1",
+       "O2",
+       "O3",
+       "O4",
+       null
+      ]
+     },
+     "sponsor_exception": {
+      "type": "object",
+      "required": [
+       "by",
+       "reason"
+      ],
+      "properties": {
+       "by": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "reason": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "date": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       }
+      }
+     },
+     "ai_act_class": {
+      "enum": [
+       "prohibited",
+       "high_risk_annex_iii",
+       "high_risk_annex_i",
+       "transparency_art50",
+       "minimal",
+       "not_applicable",
+       null
+      ]
+     },
+     "ai_act_role": {
+      "enum": [
+       "provider",
+       "deployer",
+       "both",
+       "not_applicable",
+       null
+      ]
+     },
+     "high_risk_plan": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "oversight_persons": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "art26_planned": {
+        "type": "boolean"
+       },
+       "fria": {
+        "enum": [
+         "planned",
+         "done",
+         "not_required",
+         null
+        ]
+       }
+      }
+     },
+     "value_class": {
+      "enum": [
+       "efficiency",
+       "revenue",
+       "risk",
+       null
+      ]
+     },
+     "return_form": {
+      "enum": [
+       "cash",
+       "capacity",
+       "avoided_loss",
+       null
+      ]
+     },
+     "redeployment": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "headcount_based": {
+      "type": "boolean"
+     },
+     "flow_recovery": {
+      "type": "boolean"
+     },
+     "data_requirement": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "statement": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "met": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     },
+     "benefit": {
+      "type": "object",
+      "required": [
+       "low",
+       "high"
+      ],
+      "properties": {
+       "low": {
+        "type": "number"
+       },
+       "high": {
+        "type": "number"
+       },
+       "grade": {
+        "enum": [
+         "A",
+         "B",
+         "C",
+         "X",
+         null
+        ]
+       },
+       "basis": {
+        "enum": [
+         "measured_baseline",
+         "reference_class",
+         "expert_estimate",
+         "self_reported",
+         "vendor_claim",
+         null
+        ]
+       },
+       "logic": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "cost": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "build": {
+        "type": "object",
+        "required": [
+         "low",
+         "high"
+        ],
+        "properties": {
+         "low": {
+          "type": "number"
+         },
+         "high": {
+          "type": "number"
+         }
+        }
+       },
+       "run": {
+        "type": "object",
+        "required": [
+         "low",
+         "high"
+        ],
+        "properties": {
+         "low": {
+          "type": "number"
+         },
+         "high": {
+          "type": "number"
+         }
+        }
+       },
+       "oversight": {
+        "type": "object",
+        "required": [
+         "low",
+         "high"
+        ],
+        "properties": {
+         "low": {
+          "type": "number"
+         },
+         "high": {
+          "type": "number"
+         }
+        }
+       },
+       "change": {
+        "type": "object",
+        "required": [
+         "low",
+         "high"
+        ],
+        "properties": {
+         "low": {
+          "type": "number"
+         },
+         "high": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     },
+     "run_cost": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "expected_tokens_per_outcome": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "tail_tokens_per_outcome": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     "oversight_load": {
+      "type": "object",
+      "required": [
+       "items_per_month",
+       "minutes_per_item",
+       "hours_available_per_month"
+      ],
+      "properties": {
+       "items_per_month": {
+        "type": "number"
+       },
+       "minutes_per_item": {
+        "type": "number"
+       },
+       "hours_available_per_month": {
+        "type": "number"
+       }
+      }
+     },
+     "decision": {
+      "enum": [
+       "proceed",
+       "park",
+       "reject"
+      ]
+     },
+     "commitment": {
+      "enum": [
+       "K0",
+       "K1",
+       "K2",
+       "K3",
+       null
+      ]
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "horizon": {
+      "enum": [
+       "0-3",
+       "3-6",
+       "6-12",
+       null
+      ]
+     },
+     "stage_budget": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "next_gate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "pilot": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "result": {
+        "enum": [
+         "target_reached",
+         "below_target",
+         null
+        ]
+       },
+       "detail": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "agent": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "identity": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "log_owner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "stop_tested": {
+        "type": "boolean"
+       },
+       "data_access_scoped": {
+        "type": "boolean"
+       },
+       "usage_logged": {
+        "type": "boolean"
+       }
+      }
+     },
+     "card": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "success_metric": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "metric_type": {
+        "enum": [
+         "outcome",
+         "activity",
+         null
+        ]
+       },
+       "baseline": {
+        "type": "object",
+        "required": [],
+        "properties": {
+         "value": {},
+         "unit": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "status": {
+          "enum": [
+           "measured",
+           "planned",
+           "estimated",
+           null
+          ]
+         },
+         "measured_on": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         }
+        }
+       },
+       "target": {
+        "type": "object",
+        "required": [
+         "low",
+         "high"
+        ],
+        "properties": {
+         "low": {
+          "type": "number"
+         },
+         "high": {
+          "type": "number"
+         }
+        }
+       },
+       "eval_method": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "quality_bar": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "eval_result": {
+        "type": "object",
+        "required": [],
+        "properties": {
+         "status": {
+          "enum": [
+           "not_run",
+           "meets_bar",
+           "fails_bar",
+           null
+          ]
+         },
+         "at_action_level": {
+          "enum": [
+           "X0",
+           "X1",
+           "X2",
+           "X3",
+           null
+          ]
+         },
+         "source": {
+          "enum": [
+           "reference_set",
+           "operation",
+           null
+          ]
+         },
+         "detail": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       },
+       "kill_criteria": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "review_interval_months": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "attribution_method": {
+        "enum": [
+         "randomized",
+         "comparison_group",
+         "trend_adjusted",
+         "before_after",
+         "self_reported",
+         null
+        ]
+       },
+       "attribution_note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "measurement_owner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "reeval_trigger": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "cost_ceiling": {
+        "type": "object",
+        "required": [],
+        "properties": {
+         "per_outcome": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "per_period": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "stop_tested": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "register": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "opportunity": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sanction": {
+      "enum": [
+       "approved",
+       "sanctioned",
+       "unsanctioned",
+       null
+      ]
+     },
+     "decision": {
+      "enum": [
+       "assess",
+       "contain",
+       "retire",
+       null
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "stakes": {
+      "enum": [
+       "S0",
+       "S1",
+       "S2",
+       "S3",
+       null
+      ]
+     },
+     "action_level": {
+      "enum": [
+       "X0",
+       "X1",
+       "X2",
+       "X3",
+       null
+      ]
+     },
+     "oversight_mode": {
+      "enum": [
+       "O1",
+       "O2",
+       "O3",
+       "O4",
+       null
+      ]
+     },
+     "adaptation_rung": {
+      "enum": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       null
+      ]
+     },
+     "ai_act_class": {
+      "enum": [
+       "prohibited",
+       "high_risk_annex_iii",
+       "high_risk_annex_i",
+       "transparency_art50",
+       "minimal",
+       "not_applicable",
+       null
+      ]
+     },
+     "ai_act_role": {
+      "enum": [
+       "provider",
+       "deployer",
+       "both",
+       "not_applicable",
+       null
+      ]
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "vendor": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "model_version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_eval_version": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "vendor_retirement_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "agent_identity": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "review_date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "retirement_criterion": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "returns": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "opportunity",
+     "reviewed_on",
+     "attribution_method",
+     "realized_benefit",
+     "actual_cost",
+     "grade",
+     "verdict"
+    ],
+    "properties": {
+     "opportunity": {
+      "type": "string"
+     },
+     "reviewed_on": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "months_in_effect": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "metric_value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "attribution_method": {
+      "enum": [
+       "randomized",
+       "comparison_group",
+       "trend_adjusted",
+       "before_after",
+       "self_reported",
+       null
+      ]
+     },
+     "realized_benefit": {
+      "type": "number"
+     },
+     "actual_cost": {
+      "type": "number"
+     },
+     "grade": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "X",
+       null
+      ]
+     },
+     "redeployed": {
+      "type": "boolean"
+     },
+     "kill_criterion_met": {
+      "type": "boolean"
+     },
+     "verdict": {
+      "enum": [
+       "scale",
+       "continue",
+       "fix",
+       "stop",
+       null
+      ]
+     },
+     "cause": {
+      "enum": [
+       "potential",
+       "match",
+       "capacity",
+       "execution",
+       "external",
+       "measurement",
+       null
+      ]
+     },
+     "lesson": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "flag_log": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "ref"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^RF"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "mattered": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

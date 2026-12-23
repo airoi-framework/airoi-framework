@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Deep-Dive — AIROI Instrument</title>
+<style>
+  :root {
+    --ink: #1c1917; --muted: #78716c; --line: #e7e5e4; --paper: #fafaf9; --card: #ffffff;
+    --accent: #4f46e5; --accent-soft: #eef2ff; --accent-deep: #3730a3;
+    --l0: #d6d3d1; --l1: #a5b4fc; --l2: #6366f1; --l3: #312e81; --na: #e7e5e4;
+    --ok: #059669; --warn: #d97706;
+    --grade-a: #166534; --grade-b: #1d4ed8; --grade-c: #b45309; --grade-x: #57534e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 22px; display: flex; align-items: center; gap: 14px; }
+  .topbar .brand { font-weight: 700; color: var(--accent-deep); font-size: 1rem; }
+  .topbar .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+  .topbar .spacer { flex: 1; }
+  .mode-pill { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: 0.78rem; }
+  .mode-pill button { border: none; background: transparent; padding: 6px 14px; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .mode-pill button.on { background: var(--accent); color: #fff; }
+  .tb-btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .tb-btn:hover { border-color: var(--accent); }
+  .wrap { display: grid; grid-template-columns: 230px 1fr; max-width: 1180px; margin: 0 auto; gap: 28px; padding: 26px 22px 120px; }
+  nav.rail { position: sticky; top: 66px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  nav.rail a { text-decoration: none; color: var(--muted); font-size: 0.84rem; padding: 7px 12px; border-left: 3px solid transparent; border-radius: 0 8px 8px 0; }
+  nav.rail a:hover { color: var(--ink); background: var(--accent-soft); }
+  nav.rail a.here { color: var(--accent-deep); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  main { min-width: 0; }
+  section.block { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-bottom: 22px; scroll-margin-top: 78px; }
+  section.block > h2 { font-size: 1.15rem; margin-bottom: 4px; color: var(--accent-deep); }
+  .dom-tag { font-family: ui-monospace, monospace; background: var(--accent-soft); color: var(--accent-deep); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; vertical-align: middle; }
+  section.block > p.lead { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+  .q { margin-bottom: 24px; }
+  .q > label.head { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+  .code-chip { font-family: ui-monospace, monospace; font-size: 0.68rem; background: var(--accent-soft); color: var(--accent-deep); border-radius: 4px; padding: 1px 6px; margin-right: 7px; vertical-align: middle; }
+  input[type=text] { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { width: 100%; min-height: 70px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; resize: vertical; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; }
+  .opt { border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 0.86rem; background: var(--card); }
+  .opt:hover { border-color: var(--accent); }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.multi.sel { border-color: var(--ok); background: #ecfdf5; }
+  .opt b { display: block; font-size: 0.87rem; }
+  /* capacity statement cards */
+  .cap-grid { display: grid; gap: 8px; }
+  .cap-card { display: flex; gap: 11px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; cursor: pointer; background: var(--card); }
+  .cap-card:hover { border-color: var(--accent); }
+  .cap-card.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .cap-card.na { border-style: dashed; opacity: 0.85; }
+  .cap-card.na .cap-text { color: var(--muted); font-style: italic; }
+  .cap-badge { flex-shrink: 0; font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.7rem; color: #fff; border-radius: 5px; padding: 3px 7px; margin-top: 2px; }
+  .cap-badge.b0 { background: var(--l0); color: #44403c; }
+  .cap-badge.b1 { background: var(--l1); color: #1e1b4b; }
+  .cap-badge.b2 { background: var(--l2); }
+  .cap-badge.b3 { background: var(--l3); }
+  .cap-badge.bna { background: var(--na); color: #57534e; border: 1px dashed #a8a29e; }
+  .cap-text { font-size: 0.86rem; }
+  /* advisor artifacts */
+  .prefill-note { display: none; margin-top: 7px; background: #fffbeb; border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; padding: 7px 11px; font-size: 0.8rem; color: #713f12; }
+  .prefill-note[contenteditable] { outline: none; }
+  .grade-chip { display: none; font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.68rem; border-radius: 4px; padding: 1px 7px; margin-left: 7px; color: #fff; }
+  .grade-chip.g-A { background: var(--grade-a); } .grade-chip.g-B { background: var(--grade-b); }
+  .grade-chip.g-C { background: var(--grade-c); } .grade-chip.g-X { background: var(--grade-x); }
+  body.advisor .prefill-note.filled { display: block; }
+  body.advisor .grade-chip.filled { display: inline-block; }
+  body:not(.advisor) #flagsBox { display: none; }  /* flags are for the advisor, not the room (P6) */
+  .margin-note { display: none; margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .margin-note label { font-size: 0.78rem; font-weight: 700; color: var(--warn); display: block; margin-bottom: 5px; }
+  body.advisor .margin-note { display: block; }
+  .adv-banner { display: none; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-deep); border-radius: 10px; padding: 9px 14px; font-size: 0.82rem; margin-bottom: 18px; }
+  body.advisor .adv-banner { display: block; }
+  /* results */
+  .verdict { text-align: center; padding: 14px 0 6px; }
+  .verdict .headline { font-size: 2rem; font-weight: 800; color: var(--accent-deep); }
+  .verdict .sub { color: var(--muted); font-size: 0.95rem; }
+  .dom-bars { margin: 18px 0; }
+  .dom-row { display: grid; grid-template-columns: 210px 1fr 64px; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .dom-row .lbl { font-size: 0.87rem; font-weight: 600; }
+  .dom-row .lbl small { color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+  .dom-row .track { background: var(--line); border-radius: 6px; height: 20px; overflow: hidden; }
+  .dom-row .fill { height: 100%; display: flex; align-items: center; padding-left: 9px; color: #fff; font-size: 0.75rem; font-weight: 700; transition: width 0.25s; }
+  .dom-row .val { font-weight: 700; text-align: right; font-size: 0.95rem; }
+  .flags { border-radius: 10px; padding: 14px 18px; margin: 16px 0; font-size: 0.87rem; }
+  .flags.some { background: #fffbeb; border-left: 4px solid var(--warn); }
+  .flags.none { background: #ecfdf5; border-left: 4px solid var(--ok); }
+  .flags ul { margin-left: 18px; }
+  .flags li { margin: 5px 0; }
+  .rf-id { font-family: ui-monospace, monospace; font-size: 0.72rem; background: var(--line); border-radius: 4px; padding: 0 5px; margin-right: 5px; }
+  .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+  .actions button { border: 1px solid var(--line); background: var(--card); border-radius: 9px; padding: 9px 16px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  .actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  footer.colophon { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 30px 0 50px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.rail { display: none; } }
+  @media print { .topbar, nav.rail, .actions { display: none !important; } section.block { break-inside: avoid; border: none; } }
+  .opt, .cap-card { font: inherit; text-align: left; color: inherit; width: 100%; }
+  .opt:focus-visible, .cap-card:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .proc-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .proc-bar button { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 0.85rem; }
+  .proc-bar button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .missing { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AIROI · Process Deep-Dive<small data-t="sub"></small></div>
+  <div class="spacer"></div>
+  <div class="mode-pill"><button id="mR" class="on" data-t="respondent"></button><button id="mA" data-t="advisor"></button></div>
+  <button class="tb-btn" id="imp" data-t="import"></button><input type="file" id="file" accept=".json" hidden>
+  <button class="tb-btn" id="langBtn"></button>
+  <button class="tb-btn" id="reset" data-t="reset"></button>
+</header>
+<div class="wrap">
+<nav class="rail" id="rail"></nav>
+<main>
+  <div class="adv-banner" data-t="banner"></div>
+  <div class="proc-bar" id="procs"></div>
+  <div id="form"></div>
+  <section class="block" id="s-results">
+    <h2 data-t="results"></h2><p class="lead" data-t="resultsLead"></p>
+    <div class="dom-bars" id="bars"></div>
+    <div id="must"></div>
+    <div id="flagsBox" class="flags none"></div>
+    <div class="actions">
+      <button class="primary" id="expJson" data-t="expJson"></button><button id="expMd" data-t="expMd"></button><button id="print" data-t="print"></button>
+    </div>
+  </section>
+  <footer class="colophon">AIROI Framework reference implementation · Spec 03/PDM, Spec 04, Spec 05 · CC-BY-SA 4.0</footer>
+</main>
+</div>
+<script>
+"use strict";
+/* AIROI rule engine — evaluates the Red-Flag Catalog (Spec 05) and the Decide
+   gates (Spec 03/D5 Part 3) over an engagement file (Spec 04 §10).
+   Pure functions, no dependencies. The Decision Workbench embeds this file
+   verbatim (tools/build.mjs). CC-BY-SA 4.0 */
+
+const ACM_DOMAINS = {
+  C1: ["VALUE_OWNERSHIP", "POLICY_GUARDRAILS", "STRATEGY_LINKAGE", "CHANGE_LEADERSHIP"],
+  C2: ["LITERACY_SKILLS", "ADOPTION_INCENTIVES", "SAFE_USE_CULTURE"],
+  C3: ["DATA_ACCESS", "DATA_STEWARDSHIP", "DATA_PROTECTION"],
+  C4: ["DEV_PRACTICE", "DEPLOYMENT_RELEASE", "PROCESS_INTEGRATION"],
+  C5: ["RISK_IDENTIFICATION", "VALIDATION_TESTING", "TRANSPARENCY_RECOURSE"],
+  C6: ["MONITORING_INCIDENTS", "THIRD_PARTIES", "CONTINUOUS_LEARNING"],
+  C7: ["AGENT_IDENTITY", "ACTION_BOUNDS", "ACTION_TRACEABILITY"]
+};
+const RUNG_PREREQ = {
+  A0: {}, A1: { C2: 1 }, A2: { C2: 1, C4: 1 }, A3: { C3: 2, C4: 2 },
+  A4: { C3: 2, C4: 3, C5: 2 }, A5: { C3: 3, C4: 3, C6: 2 }
+};
+const ACTION_PREREQ = { X0: {}, X1: {}, X2: { C5: 2, C6: 2, C7: 2 }, X3: { C5: 2, C6: 2, C7: 2 } };
+const TIER_CEILING = { pulse: 1, case: 2, launch: 2 };
+const ATTRIBUTION_CEILING = { randomized: "A", comparison_group: "B", trend_adjusted: "B", before_after: "C", self_reported: "X" };
+const AXES = ["sustain", "scale", "shift"];
+const COSTS = ["build", "run", "oversight", "change"];
+
+/* ── reading ─────────────────────────────────────────────── */
+const num = (v, prefix = "") => {
+  if (v === undefined || v === null || v === "") return null;
+  const n = Number(String(v).replace(new RegExp("^" + prefix), ""));
+  return Number.isFinite(n) ? n : null;
+};
+const rank = (v, p) => (typeof v === "string" && v.startsWith(p) ? num(v, p) : null);
+const val = (fields, code) => { const f = (fields || {})[code]; return f ? (f.values !== undefined ? f.values : f.value) : undefined; };
+const list = v => (Array.isArray(v) ? v : []);
+const level = (fields, code) => {
+  const v = val(fields, code);
+  return v === undefined || v === null || v === "" ? { kind: "skip" } : v === "na" ? { kind: "na" } : { kind: "level", n: num(v) };
+};
+const low = (fields, code, max) => { const l = level(fields, code); return l.kind === "level" && l.n <= max; };
+
+function capacity(fields) {
+  const out = {};
+  for (const [id, subs] of Object.entries(ACM_DOMAINS)) {
+    const ls = subs.map(code => ({ code, ...level(fields, code) }));
+    const rated = ls.filter(l => l.kind === "level");
+    out[id] = {
+      avg: rated.length ? rated.reduce((a, l) => a + l.n, 0) / rated.length : null,
+      min: rated.length ? Math.min(...rated.map(l => l.n)) : null,
+      max: rated.length ? Math.max(...rated.map(l => l.n)) : null,
+      skipped: ls.filter(l => l.kind === "skip").map(l => l.code),
+      na: ls.filter(l => l.kind === "na").map(l => l.code),
+      levels: ls
+    };
+  }
+  return out;
+}
+
+/* A prerequisite "domain ≥ n" holds only if the average reaches n, nothing in
+   the domain is unassessed, and no sub-capacity sits below the floor:
+   n − 1 in general, n for C7 (a missing stop mechanism is not averaged away). */
+function prerequisite(cap, id, n) {
+  const d = cap[id], gaps = [];
+  if (!d || d.avg === null) return [`${id} not rated (needs ≥ ${n})`];
+  if (d.avg < n) gaps.push(`${id} average ${d.avg.toFixed(2)} (needs ≥ ${n})`);
+  const floor = id === "C7" ? n : n - 1;
+  d.levels.forEach(l => {
+    if (l.kind === "level" && l.n < floor) gaps.push(`${l.code} at L${l.n} (floor L${floor})`);
+    if (l.kind === "skip") gaps.push(`${l.code} not assessed`);
+    if (l.kind === "na" && id === "C7") gaps.push(`${l.code} rated N/A`);
+  });
+  return gaps;
+}
+const holds = (cap, id, n) => prerequisite(cap, id, n).length === 0;
+const gapsFor = (cap, req) => Object.entries(req || {}).flatMap(([id, n]) => prerequisite(cap, id, n));
+
+/* ── judging one opportunity ─────────────────────────────── */
+const stageOf = o => (o.decision === "proceed" ? rank(o.commitment, "K") ?? 0 : 0);
+
+function netPotential(o) {
+  const b = o.benefit, c = o.cost || {};
+  const missing = COSTS.filter(k => !c[k] || num(c[k].low) === null || num(c[k].high) === null);
+  if (!b || num(b.low) === null || num(b.high) === null) return { low: null, high: null, missing };
+  const sum = side => COSTS.reduce((a, k) => a + (missing.includes(k) ? 0 : num(c[k][side])), 0);
+  return { low: b.low - sum("high"), high: b.high - sum("low"), missing };
+}
+function ambitionMatch(vector, cls) {
+  const p = vector ? num(vector[cls]) : null;
+  return p === null ? null : p >= 25 ? "strong" : p >= 10 ? "partial" : "none";
+}
+function judge(o, ctx) {
+  const match = ambitionMatch(ctx.vector, o.ambition_class);
+  const gaps = [...gapsFor(ctx.cap, RUNG_PREREQ[o.adaptation_rung]), ...gapsFor(ctx.cap, ACTION_PREREQ[o.action_level])];
+  if (o.data_requirement && o.data_requirement.met === false) gaps.push("data requirement not met");
+  const owner = ctx.owners[o.owner];
+  if (owner && owner.flow_state === "F1") gaps.push("owner under water (F1)");
+  let grade = o.capacity_grade || (gaps.length ? "gap_closable" : "sufficient");
+  if (grade === "sufficient" && gaps.length) grade = "gap_closable";
+  const fit = !match ? null
+    : match === "none" || grade === "insufficient" ? "none"
+    : match === "strong" && grade === "sufficient" ? "high"
+    : match === "partial" && grade === "gap_closable" ? "low" : "medium";
+  return { match, capacity_grade: grade, gaps, fit, net: netPotential(o), stage: stageOf(o) };
+}
+
+/* Ranking (D4 §6): Fit class first, then the conservative end of net Potential. */
+const FIT_ORDER = { high: 0, medium: 1, low: 2, none: 3 };
+function rankOpportunities(eng) {
+  const ctx = context(eng);
+  return ctx.opps.map(o => ({ id: o.id, title: o.title, decision: o.decision, ...judge(o, ctx) }))
+    .sort((a, b) => (FIT_ORDER[a.fit] ?? 4) - (FIT_ORDER[b.fit] ?? 4) || (b.net.low ?? -Infinity) - (a.net.low ?? -Infinity));
+}
+
+/* Highest commitment stage whose entry conditions hold, and what blocks the next. */
+function commitment(o, ctx) {
+  const j = judge(o, ctx), c = o.card || {}, s = rank(o.stakes, "S"), x = rank(o.action_level, "X");
+  const ev = c.eval_result || {}, need = [[], [], [], []];
+  if (!o.owner) need[1].push("no named owner");
+  if (!o.process || !o.pain) need[1].push("no process or pain anchor");
+  if (s === null || x === null || !o.oversight_mode) need[1].push("stakes, action level, or oversight unclassified");
+  if (!cardComplete(o)) need[1].push("Acceptance Card incomplete");
+  if (o.ai_act_class === "prohibited") need[1].push("prohibited practice");
+  if (j.fit === "none") need[1].push("no Fit");
+  if ((c.baseline || {}).status !== "measured") need[2].push("baseline not measured");
+  if (ev.status !== "meets_bar") need[2].push("quality bar not met on reference cases");
+  if (j.gaps.length) need[2].push(...j.gaps);
+  if (x >= 2 && !agentBounded(o)) need[2].push("agent not bounded (identity, reach, log owner, tested stop)");
+  if ((o.pilot || {}).result !== "target_reached") need[3].push("no pilot result at or above the low end of the target");
+  if (j.net.low === null || j.net.missing.length || j.net.low <= 0) need[3].push("net Potential range still includes zero or is incomplete");
+  let reach = 0;
+  while (reach < 3 && !need[reach + 1].length) reach++;
+  const ceiling = TIER_CEILING[ctx.tier] ?? 2;
+  if (reach > ceiling && !o.pilot) reach = ceiling;
+  return { highest: reach, blocks: reach < 3 ? need[reach + 1] : [], need };
+}
+const cardComplete = o => { const c = o.card; return !!(c && c.success_metric && c.eval_method && c.quality_bar && c.kill_criteria); };
+const agentBounded = o => { const a = o.agent || {}; return !!(a.identity && list(o.tool_reach).length && a.log_owner && a.stop_tested); };
+
+/* ── evaluation ──────────────────────────────────────────── */
+function context(eng) {
+  const fields = eng.fields || {}, v = fields.AMBITION_VECTOR;
+  const frames = list(val(fields, "REGULATORY_FRAMES"));
+  return {
+    eng, fields, meta: eng._meta || {}, tier: (eng._meta || {}).tier || "case",
+    asOf: (eng._meta || {}).as_of || "", vector: v && num(v.sustain) !== null ? v : null,
+    cap: capacity(fields), frames, aiAct: frames.some(f => f.startsWith("eu_ai_act")),
+    owners: Object.fromEntries(list(eng.owners).map(o => [o.id, o])),
+    opps: list(eng.opportunities), processes: list(eng.processes),
+    register: list(eng.register), returns: list(eng.returns)
+  };
+}
+
+function evaluate(eng) {
+  const x = context(eng), hits = [], { fields: f, cap, vector: v } = x;
+  const hit = (id, ref, msg, severity) => hits.push({ id, ref: ref || "engagement", msg, ...(severity ? { severity } : {}) });
+  const avg = id => cap[id].avg;
+
+  /* 1 · ambition */
+  if (v) {
+    const shift = v.shift, change = v.scale + v.shift;
+    if (shift > 30 && num(val(f, "UNCERTAINTY_TOLERANCE")) !== null && num(val(f, "UNCERTAINTY_TOLERANCE")) <= 2) hit("RF-01", "", `Shift ${shift}, uncertainty tolerance ${val(f, "UNCERTAINTY_TOLERANCE")}/5`);
+    if (shift > 30 && val(f, "LEADERSHIP_ALIGNMENT") === "contested") hit("RF-02", "", `Shift ${shift} under contested leadership`);
+    if (shift > 30 && val(f, "CHANGE_MOMENTUM") === "stable") hit("RF-03", "", `Shift ${shift} in a self-declared stable situation`);
+    const acm = avg("C1") !== null || avg("C3") !== null;
+    if (change > 60 && (acm ? (avg("C1") !== null && avg("C1") < 1) || (avg("C3") !== null && avg("C3") < 1) : num(val(f, "DATA_MATURITY")) !== null && num(val(f, "DATA_MATURITY")) <= 2)) hit("RF-04", "", `Scale + Shift ${change} on weak foundations`);
+    if (shift > 30 && val(f, "RESULT_HORIZON") === "1-3m") hit("RF-05", "", `Shift ${shift}, results expected within a quarter`);
+    if (shift > 30 && val(f, "LAST_INITIATIVE_LESSON") === "learning") hit("RF-06", "", "last major initiative under-delivered");
+    if (change > 60 && val(f, "INVESTMENT_RANGE") === "minimal") hit("RF-07", "", `Scale + Shift ${change}, minimal investment`);
+    if (change > 60 && val(f, "INVESTMENT_POSTURE") === "protect") hit("RF-08", "", `Scale + Shift ${change}, protect-the-base posture`);
+    if (list(val(f, "OPPORTUNITIES_AT_STAKE")).includes("reinvention") && shift < 15) hit("RF-09", "", `reinvention at stake, Shift ${shift}`);
+  }
+
+  /* 2 · capability */
+  const rated = Object.entries(cap).filter(([, d]) => d.avg !== null), avgs = rated.map(([, d]) => d.avg);
+  const all = Object.values(cap).flatMap(d => d.levels);
+  if (rated.length) {
+    const mean = avgs.reduce((a, b) => a + b, 0) / avgs.length;
+    if (avg("C4") !== null && avg("C1") !== null && avg("C4") >= 2 && avg("C4") - avg("C1") >= 1) hit("RF-10", "", `C4 ${avg("C4").toFixed(2)} vs C1 ${avg("C1").toFixed(2)}`);
+    if (avg("C4") !== null && avg("C4") >= 2 && low(f, "VALIDATION_TESTING", 1)) hit("RF-11", "", `C4 ${avg("C4").toFixed(2)}, VALIDATION_TESTING at or below L1`);
+    if (low(f, "DATA_PROTECTION", 1) && x.frames.includes("privacy")) hit("RF-12", "", "DATA_PROTECTION at or below L1");
+    if ((low(f, "TRANSPARENCY_RECOURSE", 1) || low(f, "RISK_IDENTIFICATION", 1)) && (x.frames.includes("eu_ai_act_high_risk") || x.frames.includes("ai_regulation_other"))) hit("RF-13", "", "C5 weak under high-risk AI obligations");
+    if (avg("C6") !== null && avg("C6") < 1.5 && val(f, "AI_FOOTPRINT") === "organization_wide") hit("RF-14", "", `C6 ${avg("C6").toFixed(2)} with organization-wide AI`);
+    if (avgs.length >= 4 && avgs.reduce((a, b) => a + (b - mean) ** 2, 0) / avgs.length > 0.6) hit("RF-15", "", "domain averages far apart");
+    if (avgs.length >= 4 && mean < 0.8) hit("RF-16", "", `overall ${mean.toFixed(2)}`);
+    if (mean >= 2 && val(f, "AI_FOOTPRINT") === "none") hit("RF-17", "", `overall ${mean.toFixed(2)}, no sanctioned AI in use`);
+    rated.forEach(([id, d]) => { if (d.min === 0 && d.max === 3) hit("RF-18", id, "L3 next to L0"); });
+    const skips = all.filter(l => l.kind === "skip").length, nas = all.filter(l => l.kind === "na").length;
+    if (skips / all.length > 0.3) hit("RF-19", "", `${skips} of ${all.length} skipped`);
+    if (nas / all.length > 0.25) hit("RF-20", "", `${nas} of ${all.length} N/A`);
+    if (low(f, "LITERACY_SKILLS", 1) && x.aiAct) hit("RF-53", "", "LITERACY_SKILLS at or below L1");
+  }
+
+  /* 3 · processes */
+  x.processes.forEach(p => {
+    const g = p.fields || {}, pains = list(val(g, "PAIN_AREAS")), mot = list(val(g, "MOTIVATIONS")), ref = p.id;
+    if (pains.length >= 7) hit("RF-21", ref, `${pains.length} pain areas selected`);
+    if (pains.length && !mot.length) hit("RF-22", ref, "pains without motivations");
+    if (mot.length && !pains.length) hit("RF-23", ref, "motivations without pains");
+    if (mot.includes("add_ai") && low(g, "DATA_QUALITY", 1)) hit("RF-24", ref, "AI wanted, data quality at or below L1");
+    if (mot.includes("automate") && low(g, "PROC_STANDARDIZATION", 1)) hit("RF-25", ref, "automation wanted, standardization at or below L1");
+    if (pains.includes("compliance") && !list(val(g, "METRICS_TRACKED")).includes("compliance")) hit("RF-26", ref, "compliance hurts but is not measured");
+    if (val(g, "CRITICALITY") === "critical" && val(g, "KEY_PERSON") === "one") hit("RF-27", ref, "one person can run a critical process");
+    if (val(g, "CRITICALITY") === "critical" && val(g, "SYSTEM_LIFECYCLE") === "end_of_life") hit("RF-28", ref, "critical process on an end-of-life system");
+    if (num(val(g, "AUTOMATION_LEVEL")) >= 3 && low(g, "PROC_METRICS", 1)) hit("RF-29", ref, "automated, not measured");
+    if (num(val(g, "SYSTEM_COUNT")) >= 3 && val(g, "INTEGRATION") === "rekeying") hit("RF-30", ref, "three or more systems joined by re-keying");
+  });
+
+  /* 4 · opportunities */
+  const go = x.opps.filter(o => o.decision === "proceed");
+  x.opps.forEach(o => { if (o.ai_act_class === "prohibited" && o.decision !== "reject") hit("RF-50", o.id, "prohibited practice still on the table"); });
+  go.forEach(o => {
+    const k = stageOf(o), s = rank(o.stakes, "S"), a = rank(o.action_level, "X"), m = rank(o.oversight_mode, "O"), r = rank(o.adaptation_rung, "A");
+    const c = o.card || {}, b = o.benefit || {}, base = c.baseline || {}, ev = c.eval_result || {}, owner = x.owners[o.owner], net = netPotential(o);
+    const atGate = k >= 2 ? undefined : "scope";
+    const missing = [["stakes", s], ["action_level", a], ["oversight_mode", m]].filter(([, q]) => q === null).map(([q]) => q);
+    if (missing.length) hit("RF-32", o.id, `missing ${missing.join(", ")}`);
+    else {
+      const c6 = holds(cap, "C6", 2), exc = !!o.sponsor_exception;
+      if (!exc && ((s === 1 && m === 4) || (s === 2 && (m === 4 || (m === 3 && !c6))) || (s === 3 && m >= 3))) hit("RF-31", o.id, `${o.stakes} under ${o.oversight_mode}`);
+      if ((a === 2 && m !== 2) || (a === 3 && m < 3) || (a === 3 && s === 3)) hit("RF-31", o.id, `${o.action_level} does not cohere with ${o.oversight_mode} at ${o.stakes}`);
+      if (s >= 1 && m >= 3 && k >= 2 && !c6) hit("RF-33", o.id, `${o.oversight_mode} without C6 at 2`);
+    }
+    if (k >= 1 && !cardComplete(o)) hit("RF-34", o.id, "Acceptance Card missing or incomplete");
+    if (k >= 2 && base.status !== "measured") hit("RF-35", o.id, `baseline ${base.status || "missing"}`);
+    if (c.metric_type === "activity") hit("RF-36", o.id, `"${c.success_metric}" measures usage`);
+    const rg = gapsFor(cap, RUNG_PREREQ[o.adaptation_rung]);
+    if (k >= 1 && rg.length) hit("RF-37", o.id, `${o.adaptation_rung}: ${rg.join("; ")}`, atGate);
+    if (r >= 3 && k >= 2 && o.lower_rung_eval !== "fails_bar") hit("RF-38", o.id, `${o.adaptation_rung} chosen, lower rung: ${o.lower_rung_eval || "not_run"}`);
+    if (k >= 1 && owner && owner.flow_state === "F1" && !o.flow_recovery) hit("RF-41", o.id, `${owner.name} is at F1`);
+    if (k >= 2 && s >= 2 && owner && ["F1", "F2"].includes(owner.flow_state)) hit("RF-42", o.id, `${o.stakes} carried at ${owner.flow_state}`);
+    if (a >= 2) {
+      const ag = gapsFor(cap, ACTION_PREREQ[o.action_level]);
+      if (k >= 1 && ag.length) hit("RF-43", o.id, `${o.action_level}: ${ag.join("; ")}`, atGate);
+      if (k >= 2 && !agentBounded(o)) hit("RF-45", o.id, "identity, tool reach, log owner, or tested stop missing");
+    } else if (k >= 2 && o.archetype === "agent" && !(o.owner && (o.agent || {}).data_access_scoped && (o.agent || {}).usage_logged)) hit("RF-45", o.id, "read-only agent without scoped access or usage logging");
+    if (a === 3 && k >= 2 && !(ev.status === "meets_bar" && ev.at_action_level === "X2" && ev.source === "operation")) hit("RF-44", o.id, "no evidence from operation at X2");
+    if (a === 3 && o.untrusted_input && !o.input_isolated) hit("RF-46", o.id, "untrusted input reaches an agent that acts without approval");
+    if (o.action_reversibility === "irreversible" && list(o.action_reaches).length && s !== null && s < 2) hit("RF-47", o.id, `irreversible action on ${o.action_reaches.join(", ")} at ${o.stakes}`);
+    else if (a >= 2 && o.stakes_basis !== "worst_plausible_action") hit("RF-47", o.id, "stakes not classified on the worst plausible action");
+    const strong = ["A", "B"].includes(b.grade);
+    if (strong && b.basis === "self_reported") hit("RF-49", o.id, `self-reported benefit at Grade ${b.grade}`);
+    else if (strong && o.value_class === "efficiency" && base.status !== "measured") hit("RF-49", o.id, `Grade ${b.grade} without a measured baseline`);
+    else if (o.headcount_based && !(c.metric_type === "outcome" && base.status === "measured")) hit("RF-49", o.id, "case rests on headcount reduction");
+    if (String(o.ai_act_class || "").startsWith("high_risk")) {
+      const h = o.high_risk_plan || {};
+      if (m >= 3 || !list(h.oversight_persons).length || !h.art26_planned || !h.fria) hit("RF-51", o.id, "high-risk system without O1/O2, named oversight persons, or Art. 26/27 plan");
+    }
+    if (x.aiAct && (!o.ai_act_class || !o.ai_act_role)) hit("RF-52", o.id, "AI Act class or role missing");
+    if (k >= 1 && net.missing.length) hit("RF-55", o.id, `no estimate for ${net.missing.join(", ")}`);
+    if (k >= 1 && (o.archetype === "agent" || a >= 2)) {
+      const t = o.run_cost || {}, cc = c.cost_ceiling || {};
+      const lacks = [];
+      if (!t.expected_tokens_per_outcome || !t.tail_tokens_per_outcome) lacks.push("token range per outcome");
+      if (!cc.per_outcome || !cc.per_period) lacks.push("cost ceiling");
+      if (k >= 2 && !cc.stop_tested) lacks.push("tested automatic stop");
+      if (lacks.length) hit("RF-58", o.id, `missing ${lacks.join(", ")}`);
+    }
+    if (net.high !== null && num(x.meta.materiality) !== null && net.high < x.meta.materiality) hit("RF-59", o.id, `net high end ${Math.round(net.high)} below materiality ${x.meta.materiality}`);
+    if (k >= 1) {
+      const why = [];   /* baseline, prerequisites, card, and agent bounds have their own rules */
+      if (!o.owner) why.push("no named owner");
+      if (!o.process || !o.pain) why.push("no process or pain anchor");
+      if (judge(o, x).fit === "none") why.push("no Fit");
+      if (k >= 2 && ev.status !== "meets_bar") why.push("quality bar not met on reference cases");
+      if (k >= 2 && (o.data_requirement || {}).met === false) why.push("data requirement not met");
+      if (k >= 3) why.push(...commitment(o, x).need[3]);
+      if (k > (TIER_CEILING[x.tier] ?? 2) && !o.pilot) why.push(`above the ${x.tier} tier ceiling`);
+      if (num(o.stage_budget) === null) why.push("no stage budget");
+      if (!o.next_gate) why.push("no next-gate date");
+      if (why.length) hit("RF-60", o.id, `${o.commitment}: ${why.join("; ")}`);
+    }
+    if (k >= 2 && (m === 1 || m === 2)) {
+      const l = o.oversight_load, h = l ? l.items_per_month * l.minutes_per_item / 60 : null;
+      if (!l) hit("RF-61", o.id, "review load never estimated");
+      else if (h > l.hours_available_per_month) hit("RF-61", o.id, `${h.toFixed(0)} h of review needed, ${l.hours_available_per_month} h available`);
+    }
+    if (k >= 1 && o.return_form === "capacity" && !o.redeployment) hit("RF-62", o.id, "freed capacity without a named use");
+  });
+
+  /* 5 · portfolio and roadmap */
+  if (go.length >= 3) {
+    const vc = new Set(go.map(o => o.value_class));
+    if (vc.size === 1) hit("RF-39", "", `all ${go.length} are ${[...vc][0]}`);
+    if (v) AXES.forEach(ax => {
+      const share = go.filter(o => o.ambition_class === ax).length / go.length;
+      if (share > 0.5 && v[ax] < 25) hit("RF-48", "", `${Math.round(share * 100)} % of the shortlist is ${ax}, vector gives it ${v[ax]}`);
+      if (share === 0 && v[ax] >= 50) hit("RF-48", "", `nothing on the shortlist is ${ax}, vector gives it ${v[ax]}`);
+    });
+  }
+  const slots = {};
+  go.filter(o => stageOf(o) >= 1 && x.owners[o.owner]).forEach(o => { (slots[`${o.owner}|${o.horizon}`] ||= []).push(o); });
+  Object.entries(slots).forEach(([key, os]) => {
+    const [oid, hz] = key.split("|"), w = x.owners[oid];
+    if (os.length > 1) hit("RF-40", oid, `${w.name} carries ${os.length} opportunities in ${hz} (${os.map(o => o.id).join(", ")})`);
+    else if (w.flow_state === "F2" && !(rank(os[0].stakes, "S") <= 1 && rank(os[0].action_level, "X") <= 1 && rank(os[0].adaptation_rung, "A") <= 2)) hit("RF-40", oid, `${w.name} is at F2 and ${os[0].id} is not a quick win`);
+  });
+
+  /* 6 · evidence, register, returns */
+  list(eng.hypotheses).forEach(h => { if (["A", "B"].includes(h.grade) && h.source_by === "co_analyst" && !h.human_verified) hit("RF-57", h.id, `Grade ${h.grade}, source not opened by a human`); });
+  x.register.forEach(e => {
+    const lacks = ["model", "vendor", "model_version", "vendor_retirement_date"].filter(q => !e[q]);
+    if (lacks.length) hit("RF-56", e.id, `missing ${lacks.join(", ")}`);
+    const ret = /^\d{4}/.test(e.vendor_retirement_date || "") ? e.vendor_retirement_date : null;
+    if (ret && e.review_date && e.review_date > ret) hit("RF-56", e.id, "review date after vendor retirement");
+    if ((e.last_eval_version && e.model_version !== e.last_eval_version) || (ret && x.asOf && ret < x.asOf)) hit("RF-54", e.id, `running ${e.model_version}, evaluated ${e.last_eval_version || "never"}`);
+  });
+  const G = ["A", "B", "C", "X"];
+  x.returns.forEach(r => {
+    const cl = ATTRIBUTION_CEILING[r.attribution_method] || "X";
+    if (G.indexOf(r.grade) < G.indexOf(cl)) hit("RF-63", r.opportunity, `Grade ${r.grade} by ${r.attribution_method || "no method"} (ceiling ${cl})`);
+    if (r.kill_criterion_met && !["stop", "fix"].includes(r.verdict)) hit("RF-64", r.opportunity, `kill criterion met, verdict ${r.verdict || "missing"}`);
+  });
+  go.filter(o => stageOf(o) >= 1 && o.next_gate && x.asOf && o.next_gate < x.asOf).forEach(o => {
+    if (!x.returns.some(r => r.opportunity === o.id && r.reviewed_on >= o.next_gate)) hit("RF-64", o.id, `gate ${o.next_gate} passed without a Return Record`);
+  });
+  x.register.filter(e => e.review_date && x.asOf && e.review_date < x.asOf).forEach(e => hit("RF-64", e.id, `review date ${e.review_date} passed`));
+
+  return hits.sort((p, q) => p.id.localeCompare(q.id) || p.ref.localeCompare(q.ref));
+}
+
+/* Decide-ready: every critical hit is resolved or explicitly carried (D5 rule 1). */
+function verdict(eng, catalog) {
+  const sev = Object.fromEntries(catalog.rules.map(r => [r.id, r.severity]));
+  const fixed = catalog.rules.filter(r => r.carry === false).map(r => r.id);   /* legal limits: a note does not clear them */
+  const log = list(eng.flag_log);
+  const hits = evaluate(eng).map(h => ({ ...h, severity: h.severity || sev[h.id], carried: fixed.includes(h.id) ? null : (log.find(l => l.id === h.id && l.ref === h.ref) || {}).note || null }));
+  const open = hits.filter(h => h.severity === "critical" && !h.carried);
+  return { hits, open, ready: open.length === 0 };
+}
+
+/* Portfolio totals per return form. Forms are never added together. */
+function portfolio(eng) {
+  const t = { committed: 0 };
+  list(eng.opportunities).filter(o => stageOf(o) >= 1).forEach(o => {
+    const n = netPotential(o), form = o.return_form || "unspecified";
+    t.committed += num(o.stage_budget) || 0;
+    if (n.low === null) return;
+    const idle = form === "capacity" && !o.redeployment;
+    const b = t[form] ||= { low: 0, high: 0, count: 0 };
+    b.count++; b.low += idle ? n.low - num(o.benefit.low) : n.low; b.high += idle ? n.high - num(o.benefit.high) : n.high;
+  });
+  return t;
+}
+
+/* ── Recalibrate (Spec 09) ───────────────────────────────── */
+function returnSummary(eng) {
+  const opp = Object.fromEntries(list(eng.opportunities).map(o => [o.id, o]));
+  const latest = {};
+  list(eng.returns).forEach(r => { if (!latest[r.opportunity] || latest[r.opportunity].reviewed_on < r.reviewed_on) latest[r.opportunity] = r; });
+  const months = num((eng._meta || {}).horizon_months) || 12;
+  const rows = Object.values(latest).map(r => {
+    const o = opp[r.opportunity] || {}, net = netPotential(o), frac = Math.min(1, (num(r.months_in_effect) || 0) / months);
+    const realized = (num(r.realized_benefit) || 0) - (num(r.actual_cost) || 0);
+    const b = o.benefit || {};
+    const expected = b.low === undefined ? null : { low: b.low * frac, high: b.high * frac };
+    const counted = r.grade !== "X" && !(o.return_form === "capacity" && !(r.redeployed || o.redeployment));
+    return { opportunity: r.opportunity, form: o.return_form, benefit: num(r.realized_benefit) || 0, cost: num(r.actual_cost) || 0, realized, counted, grade: r.grade, verdict: r.verdict, cause: r.cause || null, expected, predicted_net: net,
+      in_range: expected && frac > 0 ? (r.realized_benefit < expected.low ? "below" : r.realized_benefit > expected.high ? "above" : "within") : "n/a" };
+  });
+  const forms = {};
+  rows.forEach(r => { const g = forms[r.form] ||= { benefit: 0, cost: 0 }; g.benefit += r.counted ? r.benefit : 0; g.cost += r.cost; });
+  const fee = num((eng._meta || {}).engagement_cost) || 0;
+  const cost = rows.reduce((a, r) => a + r.cost, 0);
+  const cash = (forms.cash || { benefit: 0 }).benefit;
+  return { rows, forms, engagement_cost: fee, total_cost: cost + fee, cash_position: cash - cost - fee };
+}
+
+/* Shrinkage: the prior counts as `k` engagements, so one client cannot move a baseline far. */
+function shrinkBaseline(prior, vectors, k = 5) {
+  const n = vectors.length, raw = AXES.map(a => (k * prior[a] + vectors.reduce((s, v) => s + v[a], 0)) / (k + n));
+  const out = raw.map(Math.floor);
+  raw.map((r, i) => [r - out[i], i]).sort((p, q) => q[0] - p[0]).slice(0, 100 - out.reduce((a, b) => a + b, 0)).forEach(([, i]) => out[i]++);
+  return Object.fromEntries(AXES.map((a, i) => [a, out[i]]));
+}
+const GRADE_TARGET = { A: 0.9, B: 0.7, C: 0.5 };
+function calibrate(engs) {
+  const g = {}, rf = {}, range = { below: 0, within: 0, above: 0 }, causes = {};
+  engs.forEach(e => {
+    list(e.hypotheses).forEach(h => { if (["confirmed", "corrected", "killed"].includes(h.outcome) && GRADE_TARGET[h.grade]) { const q = g[h.grade] ||= { n: 0, confirmed: 0 }; q.n++; if (h.outcome === "confirmed") q.confirmed++; } });
+    list(e.flag_log).forEach(l => { if (typeof l.mattered === "boolean") { const q = rf[l.id] ||= { n: 0, mattered: 0 }; q.n++; if (l.mattered) q.mattered++; } });
+    returnSummary(e).rows.forEach(r => { if (range[r.in_range] !== undefined) range[r.in_range]++; if (r.cause) causes[r.cause] = (causes[r.cause] || 0) + 1; });
+  });
+  return { engagements: engs.length, grades: g, rules: rf, range, causes };
+}
+
+const PDM = {"version":"0.1","note":"Source of truth for spec/03-disciplines/PDM-process-model.md and process-deep-dive.html. Run `node tools/build.mjs` after editing.","context":[{"code":"PROCESS_NAME","type":"text","en":"Process","sk":"Proces"},{"code":"TAXONOMY_ID","type":"text","en":"Taxonomy anchor (e.g. APQC PCF ID)","sk":"Kotva v taxonómii (napr. APQC PCF ID)"},{"code":"PROCESS_EXPERT","type":"text","en":"Process Expert","sk":"Procesný expert"},{"code":"VOLUME","type":"text","en":"Volume per month and hours spent","sk":"Objem za mesiac a strávené hodiny"},{"code":"CRITICALITY","type":"single","en":"What happens when this process stops for a day?","sk":"Čo sa stane, keď proces deň stojí?","options":[["critical","The business stops or breaks an obligation","Firma stojí alebo poruší povinnosť"],["important","Customers or colleagues notice","Všimnú si to zákazníci alebo kolegovia"],["supporting","It can wait","Počká to"]]},{"code":"KEY_PERSON","type":"single","en":"How many people could run it tomorrow without help?","sk":"Koľko ľudí by ho zajtra zvládlo bez pomoci?","options":[["one","One","Jeden"],["few","Two or three","Dvaja či traja"],["team","The whole team","Celý tím"]]}],"maturity":[{"code":"PROC_DESIGN","en":"Process design","sk":"Návrh procesu","asks":"does \"as designed\" match \"as run\"","levels":[{"en":"Everyone does it their own way; the steps are in people's heads.","sk":"Každý to robí po svojom; kroky majú ľudia v hlave."},{"en":"A description exists, but daily work differs from it in known places.","sk":"Opis existuje, no denná práca sa od neho na známych miestach líši."},{"en":"The description matches how the work is done, exceptions included.","sk":"Opis zodpovedá tomu, ako sa pracuje, vrátane výnimiek."},{"en":"The description is updated with every change and new people work from it.","sk":"Opis sa aktualizuje pri každej zmene a noví ľudia podľa neho pracujú."}]},{"code":"PROC_OWNERSHIP","en":"Ownership","sk":"Vlastníctvo","asks":"is there one accountable owner with a mandate","levels":[{"en":"When something goes wrong between steps, nobody is responsible.","sk":"Keď sa niečo pokazí medzi krokmi, nikto za to nezodpovedá."},{"en":"People know whom to ask, but that person cannot change the process.","sk":"Ľudia vedia, koho sa pýtať, no ten človek proces zmeniť nemôže."},{"en":"One named owner may change the process and answers for its results.","sk":"Jeden menovaný vlastník smie proces meniť a zodpovedá za výsledky."},{"en":"The owner reviews results on a rhythm and changes follow from it.","sk":"Vlastník výsledky pravidelne vyhodnocuje a vyplývajú z toho zmeny."}]},{"code":"PROC_STANDARDIZATION","en":"Standardization","sk":"Štandardizácia","asks":"is it done the same way everywhere","levels":[{"en":"Two people given the same case would handle it differently.","sk":"Dvaja ľudia by ten istý prípad riešili rôzne."},{"en":"Common cases go one way; teams or sites have their own variants.","sk":"Bežné prípady idú rovnako; tímy či pobočky majú vlastné varianty."},{"en":"One way of working; variants are listed and have a reason.","sk":"Jeden spôsob práce; varianty sú vypísané a majú dôvod."},{"en":"Variants are actively reduced and new ones need approval.","sk":"Varianty sa cielene znižujú a nové treba schváliť."}]},{"code":"PROC_PEOPLE","en":"People & capability","sk":"Ľudia a schopnosti","asks":"skills, training, key-person risk","levels":[{"en":"The process depends on what one or two people know.","sk":"Proces stojí na tom, čo vedia jeden či dvaja ľudia."},{"en":"Newcomers learn by watching; it takes months.","sk":"Noví sa učia pozeraním; trvá to mesiace."},{"en":"Training exists and at least two people can cover each step.","sk":"Existuje zaškolenie a každý krok vedia zastať aspoň dvaja."},{"en":"Skills are planned ahead and people rotate through the steps.","sk":"Zručnosti sa plánujú vopred a ľudia sa v krokoch striedajú."}]},{"code":"PROC_METRICS","en":"Metrics","sk":"Metriky","asks":"what is measured, and does it drive decisions","levels":[{"en":"Nobody could say today how long it takes or how often it fails.","sk":"Nikto dnes nevie povedať, ako dlho trvá ani ako často zlyhá."},{"en":"Some numbers exist and are collected when someone asks.","sk":"Nejaké čísla sú a zbierajú sa, keď si ich niekto vypýta."},{"en":"Time, volume, and quality are measured regularly and shared with the team.","sk":"Čas, objem a kvalita sa merajú pravidelne a tím ich vidí."},{"en":"Decisions about the process are made from its numbers.","sk":"O procese sa rozhoduje podľa jeho čísel."}]},{"code":"PROC_IMPROVEMENT","en":"Continuous improvement","sk":"Priebežné zlepšovanie","asks":"systematic or crisis-driven","levels":[{"en":"The process changes only when something breaks.","sk":"Proces sa mení, len keď sa niečo pokazí."},{"en":"Ideas are raised; some are carried out when there is time.","sk":"Nápady padajú; niektoré sa urobia, keď je čas."},{"en":"Improvements are collected, chosen, and finished every quarter.","sk":"Zlepšenia sa zbierajú, vyberajú a dokončujú každý štvrťrok."},{"en":"The effect of each change is measured, and what did not help is undone.","sk":"Účinok každej zmeny sa meria a čo nepomohlo, sa vráti späť."}]}],"technology":[{"code":"AUTOMATION_LEVEL","type":"single","en":"How is the work done today?","sk":"Ako sa práca robí dnes?","options":[["0","By hand or on paper","Ručne alebo na papieri"],["1","By hand in digital tools (mail, spreadsheets)","Ručne v digitálnych nástrojoch (mail, tabuľky)"],["2","A system supports the steps","Kroky podporuje systém"],["3","Systems pass the work on by themselves","Systémy si prácu odovzdávajú samy"],["4","It runs without people except for exceptions","Beží bez ľudí okrem výnimiek"]]},{"code":"SYSTEM_COUNT","type":"single","en":"How many systems does one case touch?","sk":"Koľkých systémov sa dotkne jeden prípad?","options":[["1","One","Jeden"],["2","Two","Dva"],["3","Three or four","Tri až štyri"],["5","Five or more","Päť a viac"]]},{"code":"INTEGRATION","type":"single","en":"How does information get from one system to the next?","sk":"Ako sa informácia dostane z jedného systému do druhého?","options":[["rekeying","Someone types it again","Niekto ju prepíše"],["file","Files are exported and imported","Exportujú a importujú sa súbory"],["api","Systems exchange it directly","Systémy si ju vymieňajú priamo"],["event","Every change is passed on immediately","Každá zmena sa odovzdá okamžite"]]},{"code":"SYSTEM_LIFECYCLE","type":"single","en":"State of the main system","sk":"Stav hlavného systému","options":[["supported","Supported and maintained","Podporovaný a udržiavaný"],["aging","Aging, changes are slow","Starne, zmeny sú pomalé"],["end_of_life","No longer supported","Už bez podpory"]]},{"code":"DATA_QUALITY","en":"Data quality in this process","sk":"Kvalita dát v tomto procese","asks":"can the records be trusted for a decision","levels":[{"en":"Key information is missing or lives in mail and notes.","sk":"Kľúčové informácie chýbajú alebo sú v mailoch a poznámkach."},{"en":"Records exist; people check them against another source before using them.","sk":"Záznamy sú; ľudia ich pred použitím overujú inde."},{"en":"Records are complete enough to decide from, and terms mean the same to everyone.","sk":"Záznamy stačia na rozhodnutie a pojmy znamenajú pre všetkých to isté."},{"en":"Errors are caught at entry and quality is measured.","sk":"Chyby sa zachytia pri zadaní a kvalita sa meria."}]},{"code":"AI_IN_USE","type":"multi","en":"AI used in this process today, officially or not","sk":"AI, ktorá sa v procese dnes používa, oficiálne či nie","options":[["automation","Automation","Automatizácia"],["augmentation","Assistance","Asistencia"],["analytics","Analytics","Analytika"],["generation","Generation","Generovanie"],["agent","Agents acting in systems","Agenti konajúci v systémoch"],["personal","Personal tools","Osobné nástroje"],["none","None","Žiadna"]]}],"pain":[{"code":"PAIN_AREAS","type":"multi","en":"Where is the biggest room for improvement?","sk":"Kde je najväčší priestor na zlepšenie?","options":[["slow","Waiting and lead time","Čakanie a dĺžka"],["manual_work","Manual work","Ručná práca"],["errors","Errors","Chyby"],["rework","Rework","Prerábanie"],["handoffs","Handoffs between teams","Odovzdávanie medzi tímami"],["expert_dependency","Dependence on experts","Závislosť od expertov"],["information","Finding information","Hľadanie informácií"],["cost","Cost","Náklady"],["compliance","Compliance","Súlad s pravidlami"],["customer","Customer experience","Zákaznícka skúsenosť"],["downtime","Outages and stops","Výpadky a prestoje"],["tools","Tools that get in the way","Nástroje, ktoré prekážajú"]]},{"code":"PAIN_RANKED","type":"text","en":"Top three, ranked by the expert","sk":"Prvé tri v poradí podľa experta"},{"code":"PAIN_STORY","type":"text","en":"Tell us about the last time it went wrong","sk":"Porozprávajte o poslednom prípade, keď sa to nepodarilo"},{"code":"MOTIVATIONS","type":"multi","en":"What should be better a year from now?","sk":"Čo má byť o rok lepšie?","options":[["speed","Speed","Rýchlosť"],["cost","Cost","Náklady"],["quality","Quality","Kvalita"],["free_experts","Free the experts' time","Uvoľniť čas expertov"],["reliability","Reliability","Spoľahlivosť"],["scale","Handle more volume","Zvládnuť väčší objem"],["automate","Automate","Automatizovať"],["add_ai","Use AI","Použiť AI"],["compliance","Safer compliance","Istejší súlad"]]},{"code":"METRICS_TRACKED","type":"multi","en":"What is measured today?","sk":"Čo sa dnes meria?","options":[["time","Time","Čas"],["cost","Cost","Náklady"],["quality","Quality and errors","Kvalita a chyby"],["volume","Volume","Objem"],["compliance","Compliance","Súlad"],["satisfaction","Satisfaction","Spokojnosť"],["none","Nothing","Nič"]]},{"code":"BASELINE_METRIC","type":"text","en":"The one number that would prove it got better, and its value today","sk":"Jedno číslo, ktoré by dokázalo zlepšenie, a jeho dnešná hodnota"},{"code":"REFERENCE_CASES","type":"text","en":"Where can we get 40–60 real cases with known outcomes?","sk":"Odkiaľ získame 40 – 60 skutočných prípadov so známym výsledkom?"}],"flow":[{"code":"FLOW_CADENCE","type":"text","en":"Last change to how this team works, and when it took effect","sk":"Posledná zmena v práci tímu a kedy začala platiť"},{"code":"FLOW_LEADTIME","type":"text","en":"How long it took from decision to effect","sk":"Ako dlho trvala od rozhodnutia po účinok"},{"code":"FLOW_FAILURE","type":"text","en":"What happened after the last failure","sk":"Čo sa dialo po poslednom zlyhaní"},{"code":"FLOW_UNPLANNED","type":"text","en":"Share of last week that was unplanned work","sk":"Podiel neplánovanej práce za posledný týždeň"}]};
+const CATALOG = [{"id":"RF-01","name":"Ambition × uncertainty mismatch","stage":"align","severity":"critical","trigger":"Shift > 30 while tolerance for uncertainty is low","action":"validate readiness to operate under uncertainty; apply Realism Rule (move Shift → Scale) if unresolved","test":"Shift > 30 and `UNCERTAINTY_TOLERANCE` ≤ 2"},{"id":"RF-02","name":"Ambition × leadership split","stage":"align","severity":"critical","trigger":"high Shift while leadership direction is actively contested","action":"clarify agenda ownership; polarization itself is a finding — do not average it away","test":"Shift > 30 and `LEADERSHIP_ALIGNMENT` = `contested`"},{"id":"RF-03","name":"Ambition × momentum mismatch","stage":"align","severity":"critical","trigger":"high Shift in a self-declared stable, no-pressure situation","action":"interrogate the rationale; ambition without pressure rarely gets funded","test":"Shift > 30 and `CHANGE_MOMENTUM` = `stable`"},{"id":"RF-04","name":"Ambition × capacity mismatch","stage":"align","severity":"critical","trigger":"Scale + Shift high while foundational capability (data readiness, governance) is low","action":"foundation-first sequencing; re-cut the roadmap","test":"Scale + Shift > 60 and (C1 \u003c 1.0 or C3 \u003c 1.0; without ACM data, `DATA_MATURITY` ≤ 2)"},{"id":"RF-05","name":"Horizon mismatch","stage":"align","severity":"critical","trigger":"high Shift with expectation of measurable results within a quarter","action":"reset expectations or reduce Shift; structural change has structural timelines","test":"Shift > 30 and `RESULT_HORIZON` = `1-3m`"},{"id":"RF-06","name":"Track-record mismatch","stage":"align","severity":"advisory","trigger":"high Shift while the last major change initiative visibly under-delivered","action":"strengthen delivery capability before structural ambition","test":"Shift > 30 and `LAST_INITIATIVE_LESSON` = `learning`"},{"id":"RF-07","name":"Investment × ambition mismatch","stage":"align","severity":"critical","trigger":"combined change ambition high while investment willingness is minimal","action":"one of the two is wrong — resolve before Decide","test":"Scale + Shift > 60 and `INVESTMENT_RANGE` = `minimal`"},{"id":"RF-08","name":"Posture × ambition mismatch","stage":"align","severity":"critical","trigger":"protect-the-base budget posture with high Scale/Shift ambition","action":"reconcile posture and ambition with the Sponsor","test":"Scale + Shift > 60 and `INVESTMENT_POSTURE` = `protect`"},{"id":"RF-09","name":"Existential signal without Shift","stage":"align","severity":"advisory","trigger":"leadership flags existential/strategic threat while Shift is low","action":"probe: threat unowned, or threat overstated?","test":"`OPPORTUNITIES_AT_STAKE` includes `reinvention` and Shift \u003c 15"},{"id":"RF-10","name":"Governance gap","stage":"assess","severity":"critical","trigger":"implementation/deployment maturity substantially ahead of governance maturity","action":"shipping without policy — governance catch-up enters the roadmap's first horizon","test":"C4 ≥ 2.0 and C4 − C1 ≥ 1.0"},{"id":"RF-11","name":"Deploy without verification","stage":"assess","severity":"critical","trigger":"implementation maturity substantially ahead of verification/testing maturity","action":"untested production AI — verification enters the first horizon","test":"C4 ≥ 2.0 and `VALIDATION_TESTING` ≤ L1"},{"id":"RF-12","name":"Privacy gap under privacy regime","stage":"assess","severity":"critical","trigger":"privacy maturity low while privacy regulation applies","action":"compliance risk — legal exposure precedes any new AI initiative","test":"`DATA_PROTECTION` ≤ L1 and `REGULATORY_FRAMES` includes `privacy`"},{"id":"RF-13","name":"Responsibility gap under high-risk AI regulation","stage":"assess","severity":"critical","trigger":"Trust & Control (ACM C5) low while high-risk AI obligations apply (`REGULATORY_FRAMES` includes `eu_ai_act_high_risk` or equivalent AI-specific regulation)","action":"same treatment as RF-12. Obligations that reach almost every EU organization (Art. 4 literacy, Art. 50 transparency) do not trigger RF-13 — see RF-53","test":"`TRANSPARENCY_RECOURSE` or `RISK_IDENTIFICATION` ≤ L1 and `REGULATORY_FRAMES` includes `eu_ai_act_high_risk` or `ai_regulation_other`"},{"id":"RF-14","name":"Operations gap at scale","stage":"assess","severity":"critical","trigger":"operations maturity low while AI is already deployed organization-wide","action":"incident exposure — operational controls before expansion","test":"C6 \u003c 1.5 and `AI_FOOTPRINT` = `organization_wide`"},{"id":"RF-15","name":"Lopsided maturity","stage":"assess","severity":"advisory","trigger":"high variance across maturity domains","action":"roadmap must coordinate progression, not only fix the weakest domain","test":"variance of domain averages > 0.6, at least 4 domains rated"},{"id":"RF-16","name":"Foundational maturity","stage":"assess","severity":"advisory","trigger":"overall maturity very low across most domains","action":"a strategic program is needed, not point fixes — reflect in tier/scope conversation","test":"overall average \u003c 0.8, at least 4 domains rated"},{"id":"RF-17","name":"Inconsistent self-image","stage":"assess","severity":"advisory","trigger":"high self-assessed maturity while no *sanctioned* AI is in production use","action":"validate answers; instrument may have measured aspiration. Do not read \"no sanctioned AI\" as \"no AI\": personal (shadow) AI use is near-universal — probe it as a separate signal (ADOPTION_INCENTIVES L1)","test":"overall average ≥ 2.0 and `AI_FOOTPRINT` = `none`"},{"id":"RF-18","name":"Cherry-picked maturity","stage":"assess","severity":"advisory","trigger":"top-level maturity coexisting with \"not in place\" within one domain","action":"interrelated sub-practices rarely span L3 and L0 — validate both ends","test":"L3 and L0 within one domain"},{"id":"RF-19","name":"Incomplete assessment","stage":"assess","severity":"advisory","trigger":"large share of sub-practices left unassessed","action":"complete or explicitly scope-limit before the results carry weight","test":"more than 30 % of sub-capacities skipped"},{"id":"RF-20","name":"Scope misfit","stage":"assess","severity":"scope","trigger":"large share of sub-practices marked not-applicable","action":"verify the instrument fits the organization; consider a scoped subset","test":"more than 25 % of sub-capacities N/A"},{"id":"RF-21","name":"Distress signal","stage":"field","severity":"advisory","trigger":"very many pain points selected at once","action":"prioritize top 3 before proceeding — \"solve everything\" paralyzes shaping","test":"`PAIN_AREAS` has 7 or more entries"},{"id":"RF-22","name":"Pain without vision","stage":"field","severity":"critical","trigger":"pains recorded, no motivations","action":"articulate the to-be picture before opportunities — pain alone doesn't fund change","test":"`PAIN_AREAS` not empty and `MOTIVATIONS` empty"},{"id":"RF-23","name":"Vision without pain","stage":"field","severity":"advisory","trigger":"motivations recorded, no concrete pains","action":"generic motivation won't survive prioritization — anchor in stories","test":"`MOTIVATIONS` not empty and `PAIN_AREAS` empty"},{"id":"RF-24","name":"AI motivation × data reality","stage":"field","severity":"critical","trigger":"\"add AI\" motivation while assessed data quality is poor","action":"data foundation precedes AI — sequence accordingly","test":"`MOTIVATIONS` includes `add_ai` and `DATA_QUALITY` ≤ L1"},{"id":"RF-25","name":"Automation × standardization","stage":"field","severity":"critical","trigger":"\"automate\" motivation while process standardization is low","action":"automating chaos yields faster chaos — standardize first","test":"`MOTIVATIONS` includes `automate` and `PROC_STANDARDIZATION` ≤ L1"},{"id":"RF-26","name":"Compliance blind spot","stage":"field","severity":"advisory","trigger":"compliance named as pain while no compliance metric is tracked","action":"measurement gap — cheap fix, high signal","test":"`PAIN_AREAS` includes `compliance` and `METRICS_TRACKED` lacks `compliance`"},{"id":"RF-27","name":"Single-point dependency","stage":"field","severity":"critical","trigger":"business-critical process executable by one person","action":"key-person risk enters the risk register regardless of AI plans","test":"`CRITICALITY` = `critical` and `KEY_PERSON` = `one`"},{"id":"RF-28","name":"End-of-life foundation","stage":"field","severity":"critical","trigger":"critical process runs on an unsupported/end-of-life system","action":"continuity risk precedes enhancement investment","test":"`CRITICALITY` = `critical` and `SYSTEM_LIFECYCLE` = `end_of_life`"},{"id":"RF-29","name":"Automated but unmeasured","stage":"field","severity":"advisory","trigger":"high automation with no performance metrics","action":"invisible degradation — instrument the process","test":"`AUTOMATION_LEVEL` ≥ 3 and `PROC_METRICS` ≤ L1"},{"id":"RF-30","name":"Fragmented integration","stage":"field","severity":"critical","trigger":"many systems in one process integrated by manual re-keying","action":"highest-leverage improvement area; often beats any AI candidate","test":"`SYSTEM_COUNT` ≥ 3 and `INTEGRATION` = `rekeying`"},{"id":"RF-31","name":"Stakes–oversight mismatch","stage":"decide","severity":"critical","trigger":"oversight mode below the proportionality rule for the stakes, or an action level and oversight mode that do not cohere (D4 §3)","action":"tighten oversight or record a formal Sponsor exception in the report","test":"S1 at O4; S2 at O4, or at O3 unless C6 holds at 2; S3 at O3/O4; X2 at any mode but O2; X3 at O1/O2; S3 at X3. A recorded Sponsor exception clears the stakes part, never the coherence part"},{"id":"RF-32","name":"Unclassified stakes","stage":"decide","severity":"critical","trigger":"shortlisted opportunity without `stakes`, `action_level`, or `oversight_mode`","action":"classify before the opportunity may enter the approval list","test":"any of the three attributes missing on an opportunity with `decision` = `proceed`"},{"id":"RF-33","name":"Autonomy without monitoring","stage":"decide","severity":"critical","trigger":"S1+ opportunity at O3/O4 while operations capacity (ACM C6) does not hold at 2","action":"either build monitoring capacity first or tighten the mode; S0 opportunities are exempt — their failures are, by definition, instantly correctable nuisances","test":"stakes ≥ S1, mode O3/O4, K2+, and C6 does not hold at 2"},{"id":"RF-34","name":"Approval without acceptance card","stage":"decide","severity":"critical","trigger":"opportunity committed to K1 or beyond without an Acceptance Card","action":"no measurement, no approval — write the card or park the opportunity","test":"K1+ and no `card`, or a card without metric, eval method, quality bar, or kill criteria"},{"id":"RF-35","name":"Deployment without baseline","stage":"decide","severity":"critical","trigger":"opportunity committed to K2 or beyond whose baseline is not measured","action":"hold at K1 until the baseline is measured; an unproven baseline makes the return unprovable","test":"K2+ and `card.baseline.status` ≠ `measured`"},{"id":"RF-36","name":"Activity metric as success","stage":"decide","severity":"advisory","trigger":"Acceptance Card success metric measures usage, not outcome","action":"rewrite the metric as an outcome (time, cost, quality, revenue, risk)","test":"`card.metric_type` = `activity`"},{"id":"RF-37","name":"Rung above capacity","stage":"decide","severity":"critical","trigger":"Adaptation Ladder rung above the organization's ACM prerequisites","action":"at K2+ drop to the highest supported rung or close the capability gap first; at K1 the gap is recorded as a condition of the next gate","test":"a rung prerequisite does not hold; critical at K2+, a next-gate condition at K1"},{"id":"RF-38","name":"Rung above evidence","stage":"decide","severity":"advisory","trigger":"rung A3 or higher committed to K2+ without eval evidence that a lower rung fails the bar","action":"use K1 to run the lower rung on the same reference case set; climb on evidence, not appeal","test":"rung ≥ A3, K2+, and `lower_rung_eval` ≠ `fails_bar`"},{"id":"RF-39","name":"Single-class portfolio","stage":"decide","severity":"scope","trigger":"all shortlisted opportunities share one value class","action":"surface the mix to the Sponsor — a one-sided portfolio is a strategic signal, not necessarily an error","test":"3 or more proceeding opportunities, all of one `value_class`"},{"id":"RF-40","name":"Roadmap overcommitment","stage":"decide","severity":"critical","trigger":"an owner carries more than one opportunity in the same horizon, or an F2 owner carries anything other than a quick win (S0/S1, X0/X1, rung ≤ A2)","action":"sequence, don't shrink — respect the WIP limit","test":"counted per owner and horizon over K1+ opportunities"},{"id":"RF-41","name":"Underwater assignment","stage":"decide","severity":"critical","trigger":"new opportunity assigned to a team in flow state F1","action":"first roadmap item for that team is flow recovery itself","test":"owner `flow_state` = `F1` on a K1+ opportunity other than flow recovery"},{"id":"RF-42","name":"Stakes–flow mismatch","stage":"decide","severity":"critical","trigger":"S2+ opportunity at K2+ carried by a team below F3","action":"reassign, delay, or reduce stakes exposure","test":"stakes ≥ S2, K2+, owner `flow_state` F1/F2"},{"id":"RF-43","name":"Agent above control capacity","stage":"decide","severity":"critical","trigger":"opportunity at action level X2+ while the ACM C5, C6, or C7 prerequisite does not hold (level, floor, or assessment; Spec 03/ACM §5) — including C7 rated N/A","action":"drop to X1 (AI drafts, human executes) or put the missing control capacity into the first horizon; at K1 the gap is recorded as a condition of the next gate","test":"X2+ and C5, C6 or C7 does not hold at 2; critical at K2+, a next-gate condition at K1"},{"id":"RF-44","name":"Autonomy above evidence","stage":"decide","severity":"critical","trigger":"X3 committed to K2+ without eval evidence from operation at X2 meeting the Acceptance Card quality bar","action":"start at X2; widen autonomy when controls and evidence earn it","test":"X3, K2+, and no eval result `meets_bar` obtained in operation at X2"},{"id":"RF-45","name":"Unbounded agent","stage":"decide","severity":"critical","trigger":"X2+ opportunity or register entry without own agent identity, least-privilege `tool_reach`, named log owner, or tested stop mechanism — or an X0/X1 agent without an owner, scoped data access, or usage logging","action":"define all four (X2+) or all three (X0/X1) before approval or rollout; an agent nobody can identify, scope, or stop is not approvable","test":"K2+: X2+ without all of `agent.identity`, `tool_reach`, `agent.log_owner`, `agent.stop_tested`; X0/X1 of archetype `agent` without owner, `agent.data_access_scoped`, `agent.usage_logged`"},{"id":"RF-46","name":"Untrusted input steers actions","stage":"decide","severity":"critical","trigger":"X2+ agent processes external or untrusted content (mail, web, uploaded documents, other agents) and can take consequential actions without per-action approval","action":"isolate untrusted input from action authority, or require approval for consequential actions (goal hijack / prompt injection — see OWASP Agentic Top 10)","test":"X3 with `untrusted_input` and not `input_isolated`"},{"id":"RF-47","name":"Under-classified action","stage":"decide","severity":"critical","trigger":"`irreversible` action reaching customers, money, or persons classified below S2 — or X2+ stakes classified on intended output rather than worst plausible action","action":"reclassify stakes on the worst plausible action; re-run the proportionality gate","test":"`irreversible` and `action_reaches` not empty and stakes below S2; or X2+ with `stakes_basis` ≠ `worst_plausible_action`"},{"id":"RF-48","name":"Portfolio–vector mismatch","stage":"decide","severity":"advisory","trigger":"shortlist mix across Sustain / Scale / Shift classes departs strongly from the validated Ambition Vector (e.g. majority Shift-class in a Sustain-dominant organization)","action":"surface to the Sponsor: either the vector or the portfolio is wrong","test":"3 or more proceeding opportunities, and more than half in a class holding under 25 points — or none in a class holding 50 or more"},{"id":"RF-49","name":"Self-reported savings as Potential","stage":"decide","severity":"advisory","trigger":"productivity Potential sized on self-reported time savings, or graded above C without a measured process baseline — or an `efficiency` case resting on headcount reduction without the measured outcome metric of its Acceptance Card","action":"downgrade to Grade C; plan baseline measurement; name where freed time is redeployed; headcount reduction is a budget effect, not evidence of Potential","test":"`benefit.grade` A/B with `benefit.basis` = `self_reported`, or `value_class` = `efficiency` graded A/B without a measured baseline; or `headcount_based` without a measured outcome metric"},{"id":"RF-50","name":"Prohibited practice","stage":"decide","severity":"critical","trigger":"`ai_act_class` = `prohibited`","action":"reject; no Sponsor exception exists","test":"as stated, unless `decision` = `reject`","carry":false},{"id":"RF-51","name":"High-risk under loose oversight","stage":"decide","severity":"critical","trigger":"`ai_act_class` = `high_risk_*` with oversight O3/O4, without named competent oversight persons, or without deployer obligations (Art. 26) and, where required, a fundamental-rights impact assessment (Art. 27) on the roadmap","action":"tighten to O1/O2, name the oversight persons, plan Art. 26/27 work; refer to legal review","test":"high-risk class with O3/O4, or without `high_risk_plan` naming oversight persons, Art. 26 work, and the Art. 27 status","carry":false},{"id":"RF-52","name":"Unclassified under AI Act","stage":"decide","severity":"critical","trigger":"EU AI Act applies and a shortlisted opportunity lacks `ai_act_class` or `ai_act_role`","action":"classify before approval; stakes do not substitute for regulatory class","test":"`REGULATORY_FRAMES` includes an EU AI Act key and `ai_act_class` or `ai_act_role` is missing on a proceeding opportunity","carry":false},{"id":"RF-53","name":"AI literacy gap","stage":"decide","severity":"advisory","trigger":"`REGULATORY_FRAMES` includes an EU AI Act key while LITERACY_SKILLS ≤ L1","action":"AI literacy measures (Art. 4, in force since 2 Feb 2025) enter the first horizon","test":"`LITERACY_SKILLS` ≤ L1 and `REGULATORY_FRAMES` includes an EU AI Act key"},{"id":"RF-54","name":"Model change without re-eval","stage":"decide","severity":"critical","trigger":"model or model version of a register entry changed (or vendor retirement date passed) without re-running the reference case set","action":"re-run the eval before the change reaches production; record the result in the register","test":"register `model_version` ≠ `last_eval_version`, or `vendor_retirement_date` before the file date"},{"id":"RF-55","name":"Incomplete cost","stage":"decide","severity":"critical","trigger":"net Potential computed without one of its four cost components: build, run, oversight, change","action":"complete the estimate; a missing component is not a zero. Cost of change usually dominates and decides realization","test":"any of `cost.build`, `cost.run`, `cost.oversight`, `cost.change` missing on a K1+ opportunity"},{"id":"RF-56","name":"Register entry without model lifecycle","stage":"decide","severity":"advisory","trigger":"AI Register entry without model, vendor, version, or vendor retirement date","action":"complete the entry; set the review date no later than the vendor retirement date","test":"register entry missing model, vendor, version, or retirement date; or `review_date` after `vendor_retirement_date`"},{"id":"RF-57","name":"Unverified AI-sourced evidence","stage":"decide","severity":"critical","trigger":"Grade A/B claim whose source was found or drafted by the co-analyst and not opened and checked by a human","action":"verify the source or downgrade to C; fabricated citations are a known failure mode","test":"hypothesis graded A/B with `source_by` = `co_analyst` and not `human_verified`"},{"id":"RF-58","name":"List-price agent sizing","stage":"decide","severity":"critical","trigger":"`agent` archetype or X2+ opportunity sized on list price × expected calls — no expected and tail token volume per outcome, or no `cost_ceiling` with a tested automatic stop on its Acceptance Card","action":"size cost per outcome as a run-time distribution (expected and tail); set the ceiling per outcome and per period and test the stop before approval","test":"`agent` archetype or X2+ at K1+ without expected and tail tokens per outcome or without a `cost_ceiling`; from K2 also without `stop_tested`"},{"id":"RF-59","name":"Busywork","stage":"decide","severity":"advisory","trigger":"the high end of an opportunity's net Potential is below the materiality threshold agreed with the Sponsor","action":"drop it, or merge it into an opportunity that matters; it consumes an owner slot either way","test":"net high end \u003c `_meta.materiality`"},{"id":"RF-60","name":"Commitment above evidence","stage":"decide","severity":"critical","trigger":"an opportunity is committed to a stage whose entry conditions are not met (D5 Part 3), or has no stage budget or next-gate date","action":"commit to the highest stage whose conditions hold; the missing evidence is the content of that stage","test":"for the proposed stage: no owner, no process or pain anchor, Fit `none`, quality bar not met (K2+), data requirement not met (K2+), pilot or net Potential condition not met (K3), above the tier ceiling (Spec 07 §1), no `stage_budget`, or no `next_gate`. Card, baseline, prerequisites, and agent bounds are reported by RF-34, RF-35, RF-37, RF-43, RF-45"},{"id":"RF-61","name":"Rubber-stamp oversight","stage":"decide","severity":"critical","trigger":"O1/O2 oversight whose review load (items × minutes per item) exceeds the reviewers' available time, or was never estimated for K2+","action":"reduce volume, raise reviewer capacity, or narrow what needs review; approval nobody has time to give is O4 without tripwires","test":"O1/O2 at K2+: `items_per_month` × `minutes_per_item` ÷ 60 > `hours_available_per_month`, or no `oversight_load`"},{"id":"RF-62","name":"Unredeployed capacity","stage":"decide","severity":"advisory","trigger":"benefit takes the form of freed capacity and no redeployment is named","action":"name what the freed time will do and who decides it — until then the benefit counts as zero","test":"`return_form` = `capacity` and `redeployment` empty, K1+"},{"id":"RF-63","name":"Return above its attribution","stage":"recalibrate","severity":"critical","trigger":"a Return Record carries a grade above the ceiling of its attribution method (Spec 09 §3)","action":"lower the grade or strengthen the comparison; a before–after difference is not yet a return","test":"grade better than the method ceiling: `randomized` A · `comparison_group` B · `trend_adjusted` B · `before_after` C · `self_reported` X"},{"id":"RF-64","name":"Avoided verdict","stage":"recalibrate","severity":"critical","trigger":"a review date has passed without a Return Record, or a kill criterion is met and the verdict is not `stop` or `fix`","action":"hold the review and record the verdict; kill criteria that do not bind are decoration","test":"as stated, evaluated on the file date; K2+ opportunities and register entries"}];
+const T = {
+  en: { sub: "one record per process · reference implementation", respondent: "Respondent", advisor: "Advisor", import: "⤓ Import", reset: "Reset", banner: "🔎 Advisor mode — hypotheses, rationale, and red flags are visible. Never project this mode to the room (Principle P5).", results: "Record", resultsLead: "Six dimensions side by side. There is no composite score on purpose.", expJson: "⇩ Export processes (JSON)", expMd: "⇩ Export Markdown", print: "🖨 Print / PDF", add: "+ Process", unnamed: "Process", pain: "Pain, motivation, evidence", context: "Context", maturity: "How the work runs", technology: "Technology and data", flow: "How change lands in this team", na: "Not applicable to this process.", none: "No red flags — answers are consistent.", must: "Before this block ends:", hyp: "Hypothesis", confirmReset: "Delete all processes?", margin: "Margin note", del: "Remove this process", confirmDel: "Remove this process and its answers?" },
+  sk: { sub: "jeden záznam na proces · referenčná implementácia", respondent: "Respondent", advisor: "Poradca", import: "⤓ Import", reset: "Reset", banner: "🔎 Režim poradcu — hypotézy, zdôvodnenia a red flags sú viditeľné. Tento režim nikdy nepremietajte (princíp P5).", results: "Záznam", resultsLead: "Šesť dimenzií vedľa seba. Súhrnné skóre tu zámerne nie je.", expJson: "⇩ Export procesov (JSON)", expMd: "⇩ Export Markdown", print: "🖨 Tlač / PDF", add: "+ Proces", unnamed: "Proces", pain: "Bolesť, motivácia, dôkazy", context: "Kontext", maturity: "Ako práca beží", technology: "Technológia a dáta", flow: "Ako v tíme prebiehajú zmeny", na: "Tohto procesu sa netýka.", none: "Žiadne red flags — odpovede sú konzistentné.", must: "Pred koncom bloku treba:", hyp: "Hypotéza", confirmReset: "Vymazať všetky procesy?", margin: "Poznámka na okraj", del: "Odstrániť proces", confirmDel: "Odstrániť proces aj s odpoveďami?" }
+};
+const ORDER = ["context", "pain", "maturity", "technology", "flow"], KEY = "airoi_process_v1";
+const $ = id => document.getElementById(id), esc = t => String(t ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let lang = localStorage.getItem("airoi_lang") || "en", advisor = false, cur = 0;
+let P = []; try { P = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+if (!P.length) P = [{ id: "P1", fields: {} }];
+let engagement; try { engagement = localStorage.getItem(KEY + "_eng") || undefined; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); if (engagement) localStorage.setItem(KEY + "_eng", engagement); } catch (e) {} };
+const F = code => P[cur].fields[code] || {}, set = (code, patch) => { P[cur].fields[code] = { ...F(code), ...patch }; save(); };
+const title = p => (p.fields.PROCESS_NAME || {}).value || p.name || `${T[lang].unnamed} ${p.id}`;
+
+function question(q) {
+  const f = F(q.code), type = q.levels ? "level" : q.type, multi = type === "multi", chosen = multi ? f.values || [] : f.value === undefined ? [] : [String(f.value)];
+  const opts = q.levels ? [...q.levels.map((l, i) => [String(i), l.en, l.sk]), ["na", T.en.na, T.sk.na]] : q.options;
+  const hyp = f.hypothesis === undefined ? "" : [].concat(f.hypothesis).map(h => { const o = (opts || []).find(x => x[0] === String(h)); return o ? (q.levels ? (o[0] === "na" ? "N/A" : "L" + o[0]) : o[lang === "sk" ? 2 : 1]) : h; }).join(", ");
+  const body = type === "text"
+    ? `<input type="text" data-code="${q.code}" aria-label="${esc(q[lang])}" value="${esc(f.value)}">`
+    : `<div class="${q.levels ? "cap-grid" : "opts"}" role="group" aria-label="${esc(q[lang])}">` + opts.map(o => {
+        const on = chosen.includes(o[0]), txt = esc(o[lang === "sk" ? 2 : 1]);
+        return q.levels
+          ? `<button type="button" class="cap-card ${o[0] === "na" ? "na" : ""} ${on ? "sel" : ""}" aria-pressed="${on}" data-code="${q.code}" data-v="${o[0]}"><span class="cap-badge b${o[0]}">${o[0] === "na" ? "N/A" : "L" + o[0]}</span><span class="cap-text">${txt}</span></button>`
+          : `<button type="button" class="opt ${multi ? "multi" : ""} ${on ? "sel" : ""}" aria-pressed="${on}" data-code="${q.code}" data-v="${o[0]}">${txt}</button>`;
+      }).join("") + "</div>";
+  const adv = advisor && (f.confidence || hyp || f.note) ? `<div class="prefill-note filled"><b>${esc(f.confidence || "")}</b> ${hyp ? `${T[lang].hyp}: ${esc(hyp)}. ` : ""}${esc(f.note)}</div>` : "";
+  return `<div class="q"><span class="head" style="display:block;font-weight:600;font-size:.95rem;margin-bottom:8px"><span class="code-chip">${q.code}</span>${esc(q[lang])}</span>${body}${adv}</div>`;
+}
+function renderForm() {
+  document.documentElement.lang = lang; document.body.classList.toggle("advisor", advisor);
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[lang][el.dataset.t]);
+  $("langBtn").textContent = lang === "en" ? "SK" : "EN"; $("mA").classList.toggle("on", advisor); $("mR").classList.toggle("on", !advisor);
+  $("procs").innerHTML = P.map((p, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-p="${i}">${esc(title(p))}</button>`).join("") + `<button type="button" data-add>${T[lang].add}</button>` + (P.length > 1 ? `<button type="button" data-del>${T[lang].del}</button>` : "");
+  $("form").innerHTML = ORDER.map((s, i) => `<section class="block" id="s-${s}"><h2>${i + 1} · ${T[lang][s]}</h2><p class="lead"></p>${PDM[s].map(question).join("")}${advisor ? `<div class="margin-note"><label>${T[lang].margin}</label><textarea data-margin="${s}">${esc((P[cur].margins || {})[s])}</textarea></div>` : ""}</section>`).join("");
+  $("rail").innerHTML = [...ORDER, "results"].map((s, i) => `<a href="#s-${s}">${i + 1} · ${T[lang][s]}</a>`).join("");
+  renderResults();
+}
+function flags() { return evaluate({ processes: [{ id: P[cur].id, fields: P[cur].fields }] }); }
+function renderResults() {
+  $("bars").innerHTML = PDM.maturity.map(q => {
+    const v = F(q.code).value, n = v === undefined || v === "na" ? null : Number(v);
+    return `<div class="dom-row"><div class="lbl">${esc(q[lang])}</div><div class="track"><div class="fill" style="width:${n === null ? 0 : Math.max(n / 3 * 100, 5)}%;background:var(--l${n || 0});${n ? "" : "color:#44403c"}"></div></div><div class="val">${n === null ? (v === "na" ? "N/A" : "—") : "L" + n}</div></div>`;
+  }).join("");
+  const miss = ["BASELINE_METRIC", "REFERENCE_CASES"].filter(c => !(F(c).value || "").trim());
+  $("must").innerHTML = miss.length ? `<p class="missing">${T[lang].must} ${miss.map(c => esc(PDM.pain.find(q => q.code === c)[lang])).join(" · ")}</p>` : "";
+  const fl = flags(), box = $("flagsBox"), nm = id => CATALOG.find(r => r.id === id);
+  box.className = "flags " + (fl.length ? "some" : "none"); box.hidden = !advisor;
+  box.innerHTML = fl.length ? "<ul>" + fl.map(h => `<li><span class="rf-id">${h.id}</span><b>${esc(nm(h.id).name)}</b> — ${esc(nm(h.id).action)}</li>`).join("") + "</ul>" : `<b>${T[lang].none}</b>`;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.p !== undefined) { cur = Number(b.dataset.p); renderForm(); }
+  else if (b.dataset.add !== undefined) { let n = P.length + 1; while (P.some(p => p.id === "P" + n)) n++; P.push({ id: "P" + n, fields: {} }); cur = P.length - 1; save(); renderForm(); }
+  else if (b.dataset.del !== undefined) { if (confirm(T[lang].confirmDel)) { P.splice(cur, 1); cur = 0; save(); renderForm(); } }
+  else if (b.dataset.code) {
+    const code = b.dataset.code, v = b.dataset.v, multi = b.classList.contains("multi"), grp = b.parentElement;
+    if (multi) { const s = new Set(F(code).values || []); if (s.has(v)) s.delete(v); else if (v === "none") { s.clear(); s.add(v); } else { s.delete("none"); s.add(v); } set(code, { values: [...s] }); }
+    else set(code, { value: v !== "na" && /^\d+$/.test(v) ? Number(v) : v });
+    const now = multi ? F(code).values : [String(F(code).value)];
+    grp.querySelectorAll("button").forEach(x => { const on = now.includes(x.dataset.v); x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on); });
+    renderResults();
+  }
+});
+document.addEventListener("input", ev => {
+  const el = ev.target;
+  if (el.dataset.code) { set(el.dataset.code, { value: el.value }); if (el.dataset.code === "PROCESS_NAME") $("procs").children[cur].textContent = title(P[cur]); renderResults(); }
+  if (el.dataset.margin) { P[cur].margins = { ...P[cur].margins, [el.dataset.margin]: el.value }; save(); }
+});
+$("mA").onclick = () => { advisor = true; renderForm(); }; $("mR").onclick = () => { advisor = false; renderForm(); };
+$("langBtn").onclick = () => { lang = lang === "en" ? "sk" : "en"; try { localStorage.setItem("airoi_lang", lang); } catch (e) {} renderForm(); };
+$("reset").onclick = () => { if (confirm(T[lang].confirmReset)) { P = [{ id: "P1", fields: {} }]; cur = 0; save(); renderForm(); } };
+$("print").onclick = () => window.print();
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async ev => {
+  try {
+    const env = JSON.parse(await ev.target.files[0].text()), m = env._meta || {};
+    if (m.schema_version > 1) throw new Error("schema version " + m.schema_version + " is newer than this instrument");
+    if (!Array.isArray(env.processes) || !env.processes.length) throw new Error("no processes in this file");
+    const pre = m.kind === "prefill" || (!m.kind && env.processes.some(p => Object.values(p.fields || {}).some(f => f.confidence)));
+    P = env.processes.map((p, i) => ({ ...p, id: p.id || "P" + (i + 1), fields: Object.fromEntries(Object.entries(p.fields || {}).map(([k, f]) => {
+      if (!pre || k === "PROCESS_NAME" || k === "TAXONOMY_ID") return [k, f];
+      const { value, values, ...rest } = f; return [k, { ...rest, hypothesis: values !== undefined ? values : value }];
+    })) }));
+    P.forEach(p => { if (p.name && !p.fields.PROCESS_NAME) p.fields.PROCESS_NAME = { value: p.name }; });
+    engagement = m.engagement; cur = 0; save(); renderForm();
+  } catch (e) { alert("Invalid file: " + e.message); }
+  ev.target.value = "";
+};
+function dl(name, text, mime) { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: mime })); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u); }
+function envelope() {
+  const clean = f => { const { hypothesis, confidence, note, ...rest } = f; return rest; };
+  return { _meta: { schema_version: 1, kind: "answers", engagement: engagement || "engagement", instrument: "process-deep-dive", stage: "field-sessions", model: "PDM-" + PDM.version, generated: new Date().toISOString() }, fields: {},
+    processes: P.map(p => ({ ...p, margins: advisor ? p.margins : undefined, name: title(p), taxonomy: (p.fields.TAXONOMY_ID || {}).value ?? p.taxonomy, fields: advisor ? p.fields : Object.fromEntries(Object.entries(p.fields).map(([k, f]) => [k, clean(f)])) })) };
+}
+function markdown() {
+  const keep = cur, lab = (q, v) => { if (q.levels) return v === "na" ? "N/A" : `L${v} — ${q.levels[v][lang]}`; const o = (q.options || []).find(x => x[0] === String(v)); return o ? o[lang === "sk" ? 2 : 1] : v; };
+  let md = `# Process Deep-Dive\n`;
+  P.forEach((p, i) => {
+    cur = i; md += `\n## ${title(p)}\n`;
+    ORDER.forEach(s => { const rows = PDM[s].filter(q => F(q.code).value !== undefined || (F(q.code).values || []).length); if (rows.length) md += `\n### ${T[lang][s]}\n\n` + rows.map(q => `- **${q[lang]}** ${[].concat(F(q.code).values || F(q.code).value).map(v => lab(q, v)).join(", ")}`).join("\n") + "\n"; });
+    if (advisor) { const fl = flags(); if (fl.length) md += `\n### Red flags\n\n` + fl.map(h => `- **${h.id}** ${CATALOG.find(r => r.id === h.id).name}`).join("\n") + "\n"; }
+  });
+  cur = keep; return md + "\n---\n*AIROI Framework · CC-BY-SA 4.0*\n";
+}
+$("expJson").onclick = () => dl("processes.json", JSON.stringify(envelope(), null, 2), "application/json");
+$("expMd").onclick = () => dl("processes.md", markdown(), "text/markdown");
+renderForm();
+</script>
+</body>
+</html>

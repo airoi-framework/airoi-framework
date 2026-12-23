@@ -44,6 +44,8 @@ The L0 / N/A / skip distinction is load-bearing: a missing capacity, an out-of-s
 
 ### Lens 2 — Process deep-dive
 
+Level statements, field codes, and answer keys: [PDM-process-model.md](PDM-process-model.md).
+
 For each scoped process (anchored on the process taxonomy — optimal granularity is the mid-level "process" tier; category-level is too broad and task-level too narrow to assess meaningfully):
 
 **Context:** business criticality · frequency/volume · taxonomy anchor.
@@ -88,7 +90,7 @@ Capacity is not only practice (the ACM) — it is also **flow**. The teams that 
 - what happens on failure (how fast recovery is, whether learning follows),
 - the ratio of planned to forced work.
 
-Signals are collected in D1 (public traces: release activity, firefighter hiring) and in the Field Sessions (directly from Process Experts). Flow states feed the **Absorption Rules** applied to the roadmap in D5 (WIP limit; F1 teams get flow recovery before any new opportunity; S2+ stakes require F3 or better).
+Signals are collected in D1 (public traces: release activity, firefighter hiring) and in the Field Sessions (directly from Process Experts). Flow states feed the **Absorption Rules** applied to the roadmap in D5 (one opportunity per owner and horizon; F2 owners take quick wins only; F1 teams get flow recovery before any new opportunity; S2+ stakes require F3 or better from pilot onward).
 
 **Culture texture (mini-probe).** A P6 companion: three Field Session questions about information flow — *what happens when someone brings bad news; how do you learn what other teams are doing; who is "to blame" after an incident.* The answers are not scored — they are a qualitative realization-risk signal for the Decision Report (a culture that punishes bad news will also kill Acceptance Card measurement).
 
@@ -100,6 +102,7 @@ Signals are collected in D1 (public traces: release activity, firefighter hiring
 - Culture-texture notes (qualitative, for the Decision Report's realization-risk section)
 - Red flags raised for D5
 - Potential locations: processes whose pain × criticality × data-readiness suggest concentrated opportunity
+- **Baselines, started here.** For each ranked pain, measure the current value of the metric that would prove it solved, and collect 40–60 real cases with known outcomes from the Process Expert. Both are needed before a pilot (D5 Part 3) and cost far less while the expert is in the room.
 
 ## Rules
 

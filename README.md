@@ -2,7 +2,7 @@
 
 **An open methodology for evidence-based AI advisory engagements** — structured discovery, ambition calibration, capability assessment, and decision reports with a defensible return.
 
-> Status: **draft specification**. The framework is being extracted and generalized from the authors' consulting practice. See [BLUEPRINT.md](BLUEPRINT.md) for the founding document (Slovak; the English core specification follows per the authoring roadmap).
+> Status: **draft specification**. The framework is being extracted and generalized from the authors' consulting practice. **Start here:** the [two-page guide](GUIDE.md) and the [worked example](examples/halden-valves/README.md). See [BLUEPRINT.md](BLUEPRINT.md) for the founding document (Slovak; the English core specification follows per the authoring roadmap).
 
 ## Why AIROI?
 
@@ -31,9 +31,9 @@ Five disciplines:
 
 - **D1 · Evidence & Hypotheses** — pre-engagement research from public sources; every claim carries an evidence grade (`A/B/C/X`) and must be falsifiable
 - **D2 · Ambition Calibration** — the Ambition Vector (**Sustain / Scale / Shift**, 100 points) with sector baselines, evidence-tier weighting (capital allocation > strategic behavior > language), and realism rules
-- **D3 · Capability Assessment** — organizational AI capacity via the original **AIROI Capacity Model** (7 domains, 22 sub-capacities — including Agency & Control for AI that acts — grounded in the public-domain [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)) plus process-level deep-dives grounded in the [APQC Process Classification Framework](https://www.apqc.org/process-frameworks) (referenced as the external original, not repackaged)
+- **D3 · Capability Assessment** — organizational AI capacity via the original **AIROI Capacity Model** (7 domains, 22 sub-capacities — including Agency & Control for AI that acts — grounded in the public-domain [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)) plus a process-level deep-dive (**PDM**) grounded in the [APQC Process Classification Framework](https://www.apqc.org/process-frameworks) (referenced as the external original, not repackaged)
 - **D4 · Opportunity Discovery** — AI opportunities traced to specific pain in specific process steps with specific owners, each classified by stakes, **action level** (inform → draft → act with approval → act within bounds), and oversight
-- **D5 · Decision Enablement** — red-flag consistency verification, advisor ∥ AI co-analyst parallel drafting, gradient-structured decision reports
+- **D5 · Decision Enablement** — red-flag consistency verification, **commitment in stages** (prove → pilot → operate, each with a budget and a gate), advisor ∥ AI co-analyst parallel drafting, gradient-structured decision reports
 
 ## Where value leaks — and how the system seals it
 
@@ -59,17 +59,23 @@ Between an organization's AI ambition and a realized return, value leaks at four
 | [spec/02-lifecycle.md](spec/02-lifecycle.md) | **Spec 02 — Lifecycle** — stages, actors, quality gates, feedback loops, refusal conditions |
 | [spec/03-disciplines/](spec/03-disciplines/) | **Spec 03 — Disciplines D1–D5** — Evidence & Hypotheses · Ambition Calibration · Capability Assessment · Opportunity Discovery · Decision Enablement |
 | [spec/04-data-standard.md](spec/04-data-standard.md) | **Spec 04 — Data Standard** — JSON envelope, field types, Evidence Grades, rationale contract, margin notes, un-bias enforcement |
-| [spec/05-red-flag-catalog.md](spec/05-red-flag-catalog.md) | **Spec 05 — Red-Flag Catalog** — 58 declarative cross-check rules (RF-01…RF-58) |
+| [spec/05-red-flag-catalog.md](spec/05-red-flag-catalog.md) | **Spec 05 — Red-Flag Catalog** — 64 declarative cross-check rules (RF-01…RF-64) with operational thresholds, generated from [`catalog/`](catalog/) |
 | [spec/06-artifacts.md](spec/06-artifacts.md) | **Spec 06 — Artifacts** — artifact register, definitions, quality criteria, minimum sets per tier |
 | [spec/07-adoption.md](spec/07-adoption.md) | **Spec 07 — Adoption** — tiers as return-confidence, client commitments, conformance rules |
 | [spec/08-glossary.md](spec/08-glossary.md) | **Spec 08 — Glossary** — canonical definitions |
+| [spec/09-realize-and-recalibrate.md](spec/09-realize-and-recalibrate.md) | **Spec 09 — Realize & Recalibrate** — gates after the decision, the Return Record, attribution, verdicts, recalibration arithmetic |
+| [GUIDE.md](GUIDE.md) | **Guide** — running an engagement, stage by stage |
+| [examples/halden-valves/](examples/halden-valves/README.md) | **Worked example** (fictional) — the same engagement as a refused draft, an approved decision, and a review six months later |
 | [ATTRIBUTIONS.md](ATTRIBUTIONS.md) | Licensing map for adapted and referenced external works |
 | [LICENSE.md](LICENSE.md) | CC-BY-SA 4.0 |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [spec/03-disciplines/ACM-capacity-model.md](spec/03-disciplines/ACM-capacity-model.md) | **The AIROI Capacity Model (ACM)** — original 7-domain organizational AI capacity model with 66 level statements and a NIST AI RMF crosswalk |
 | [reference-implementations/ambition-calibration.html](reference-implementations/ambition-calibration.html) | **Ambition Calibration instrument** (D2) — linked-slider Ambition Vector, advisor/respondent modes, envelope import/export, red flags with RF-IDs |
-| [reference-implementations/capacity-assessment.html](reference-implementations/capacity-assessment.html) | **Capacity Assessment instrument** (D3/ACM) — statement-pick capacity cards across 7 domains, honest L0/N-A/skip scoring, red flags RF-10…RF-20, RF-43, RF-53 |
-| `reference-implementations/` | *(coming)* Process deep-dive instrument |
+| [reference-implementations/capacity-assessment.html](reference-implementations/capacity-assessment.html) | **Capacity Assessment instrument** (D3/ACM) — statement-pick capacity cards across 7 domains, honest L0/N-A/skip scoring, respondent and advisor modes, live red flags |
+| [spec/03-disciplines/PDM-process-model.md](spec/03-disciplines/PDM-process-model.md) | **The Process Deep-Dive Model (PDM)** — answer cards for one process and its expert |
+| [reference-implementations/process-deep-dive.html](reference-implementations/process-deep-dive.html) | **Process Deep-Dive instrument** (D3/PDM) — one record per process, respondent and advisor modes |
+| [reference-implementations/decision-workbench.html](reference-implementations/decision-workbench.html) | **Decision Workbench** (D4/D5, Spec 09) — merges the three exports; live flags, ranking, highest justified stage, roadmap, decision page, Return Records |
+| [catalog/](catalog/) · [schema/](schema/) · [tools/](tools/) | Machine-readable rules and process model · engagement file schema · command line, generator, tests (`node tools/test.mjs`; no dependencies) |
 | `translations/` | *(coming)* Slovak and other language derivatives |
 
 ## License

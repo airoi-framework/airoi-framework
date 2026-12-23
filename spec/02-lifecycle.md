@@ -80,7 +80,7 @@ Half a day with leadership; up to the tier's stakeholder cap. Recommended block 
 
 **Why one shared deep-dive:** running a single process discussion with everyone present prevents Stage 2 sessions from diverging into incompatible vocabularies.
 
-**Exit criteria:** Ambition Vector validated with leadership sign-off; heat map with priorities; named experts; Stage 2 scope agreed (2–4 processes).
+**Exit criteria:** Ambition Vector validated with leadership sign-off; materiality threshold agreed (the smallest net return worth an owner's attention); heat map with priorities; named experts; Stage 2 scope agreed (2–4 processes).
 
 ### Interim Analysis
 
@@ -92,7 +92,7 @@ Structured per-process interviews, not a round-table: typically several back-to-
 
 Candidate opportunities are matched against the opportunity pool (Spec 03/D4) — concretely: each candidate ties to a specific pain in a specific process step owned by a specific person.
 
-**Exit criteria:** process records complete per scoped process; pain ranked by the expert (not the advisor); opportunity candidates each carry an owner and a process anchor.
+**Exit criteria:** process records complete per scoped process; pain ranked by the expert (not the advisor); opportunity candidates each carry an owner and a process anchor; baseline measurement started and reference cases collected for the leading candidates.
 
 ### Synthesis
 
@@ -113,14 +113,14 @@ In session: findings (maturity, ambition, gaps) → opportunity portfolio → ro
 
 **Sign-off** by the Sponsor closes the engagement's controllable phase. A decision to wait is valid; an undecided report is not (Spec 00 §3.2 — Decide).
 
-**Exit criteria:** signed-off report; every approved opportunity has a named owner, a horizon, classified stakes, action level, and a proportionate oversight mode (plus `ai_act_class` / `ai_act_role` where the EU AI Act applies), and an Acceptance Card with a measured baseline; the AI Register is handed to the Sponsor; the Recalibrate schedule reads from the cards.
+**Exit criteria:** signed-off report; every approved opportunity has a named owner, a horizon, classified stakes, action level, and a proportionate oversight mode (plus `ai_act_class` / `ai_act_role` where the EU AI Act applies), a commitment stage with budget and next-gate date, and an Acceptance Card (baseline measured wherever the stage is K2 or higher); the AI Register is handed to the Sponsor; the Recalibrate schedule reads from the cards.
 
 ### Retrospective
 
 Two loops close here:
 
 1. **Engagement loop:** anonymous feedback from each session is reviewed; lessons extracted.
-2. **System loop (Recalibrate):** at the interval(s) defined in each opportunity's Acceptance Card, realized values are compared against the card's baseline and target; kill criteria are checked; the client's AI Register is audited (review dates, retirement conditions). Deviations update the three calibration assets: sector baselines, Red-Flag Catalog, opportunity pool (Spec 00 §7).
+2. **System loop (Recalibrate):** at the interval(s) defined in each opportunity's Acceptance Card, realized values are compared against the card's baseline and target, attributed, and closed with a verdict in a Return Record; kill criteria are checked (Spec 09); the client's AI Register is audited (review dates, retirement conditions). Deviations update the three calibration assets: sector baselines, Red-Flag Catalog, opportunity pool (Spec 00 §7).
 
 ---
 
@@ -140,7 +140,9 @@ Before an engagement is declared complete:
 - [ ] Process heat map produced at Stage 1, refined at Stage 2
 - [ ] Every priority opportunity traces to a specific pain named by a specific expert
 - [ ] Every shortlisted opportunity carries stakes, action level, and a proportionate oversight mode (RF-31/32); X2+ opportunities meet their ACM prerequisites (RF-43/44)
-- [ ] Every approved opportunity has an Acceptance Card with a measured baseline (RF-34/35)
+- [ ] Every approved opportunity has a commitment stage it qualifies for, a stage budget, and a next-gate date (RF-60)
+- [ ] Every approved opportunity has an Acceptance Card; from K2 on, with a measured baseline (RF-34/35)
+- [ ] Net Potential covers all four cost components and is totalled per return form (RF-55/62)
 - [ ] Roadmap validated against the Absorption Rules (RF-40/41/42)
 - [ ] Executive Pre-Read distributed before Stage 3
 - [ ] Decision Report uses gradient structure (pre-read → findings → support → appendix)

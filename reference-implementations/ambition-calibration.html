@@ -93,6 +93,8 @@
   .grade-chip.g-C { background: var(--grade-c); } .grade-chip.g-X { background: var(--grade-x); }
   body.advisor .prefill-note.filled { display: block; }
   body.advisor .grade-chip.filled { display: inline-block; }
+  body:not(.advisor) #flagsBox { display: none; }  /* flags are for the advisor, not the room (P6) */
+  .adv-only { display: none; } body.advisor .adv-only { display: block; }
   .margin-note { display: none; margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 12px; }
   .margin-note label { font-size: 0.78rem; font-weight: 700; color: var(--warn); display: block; margin-bottom: 5px; }
   body.advisor .margin-note { display: block; }
@@ -328,21 +330,21 @@
     <div class="vec">
       <div class="vec-row sustain">
         <label><b>Sustain</b><small data-en="operate the current business well" data-sk="dobre prevádzkovať súčasný biznis">…</small></label>
-        <input type="range" min="0" max="100" value="33" data-axis="sustain">
+        <input type="range" min="1" max="98" value="33" data-axis="sustain">
         <output>33</output>
       </div>
       <div class="vec-row scale">
         <label><b>Scale</b><small data-en="grow and improve the existing" data-sk="rásť a zlepšovať existujúce">…</small></label>
-        <input type="range" min="0" max="100" value="34" data-axis="scale">
+        <input type="range" min="1" max="98" value="34" data-axis="scale">
         <output>34</output>
       </div>
       <div class="vec-row shift">
         <label><b>Shift</b><small data-en="change the model" data-sk="zmeniť model">…</small></label>
-        <input type="range" min="0" max="100" value="33" data-axis="shift">
+        <input type="range" min="1" max="98" value="33" data-axis="shift">
         <output>33</output>
       </div>
       <div class="vec-bar"><div class="b-sustain" style="width:33%">33</div><div class="b-scale" style="width:34%">34</div><div class="b-shift" style="width:33%">33</div></div>
-      <div class="vec-note" data-en="Linked sliders — moving one redistributes the remainder equally. Sum = 100, no axis may rest at 0." data-sk="Prepojené slidery — pohyb jedného rozdelí zvyšok rovnomerne. Súčet = 100, žiadna os nemá byť 0.">…</div>
+      <div class="vec-note" data-en="Linked sliders — moving one redistributes the remainder in proportion. Sum = 100, no axis goes below 1." data-sk="Prepojené slidery — pohyb jedného rozdelí zvyšok pomerne. Súčet = 100, žiadna os neklesne pod 1.">…</div>
       <div class="prefill-note" contenteditable="true"></div>
     </div>
     <p class="hint" data-en="Facilitation: let each participant commit a vector individually first (paper), then negotiate the shared one. Divergence is a finding — record it." data-sk="Facilitácia: nechajte každého účastníka najprv individuálne zapísať vektor (papier), potom vyjednajte spoločný. Divergencia je nález — zaznamenajte ju.">…</p>
@@ -595,7 +597,7 @@
 <!-- ═══ 10 · RESULTS ═══ -->
 <section class="block" id="s-results">
   <h2 data-en="10 · Results" data-sk="10 · Výsledky">…</h2>
-  <p class="lead" data-en="Computed vector, red flags with catalog IDs (Spec 05), and exports." data-sk="Vypočítaný vektor, red flags s katalógovými ID (Spec 05) a exporty.">…</p>
+  <p class="lead" data-en="The vector as agreed, red flags with catalog IDs (Spec 05), and exports." data-sk="Vektor, na ktorom sa vedenie dohodlo, red flags s katalógovými ID (Spec 05) a exporty.">…</p>
 
   <div class="verdict">
     <div class="headline" id="verdictText">—</div>
@@ -604,7 +606,7 @@
       <div class="b-scale" id="rb-scale" style="width:34%">Scale 34</div>
       <div class="b-shift" id="rb-shift" style="width:33%">Shift 33</div>
     </div>
-    <p class="hint" id="verdictExplain" style="max-width:640px;margin:10px auto 0;"></p>
+    <p class="hint adv-only" id="verdictExplain" style="max-width:640px;margin:10px auto 0;"></p>
   </div>
 
   <div id="flagsBox" class="flags none"><b data-en="No red flags detected." data-sk="Žiadne red flags.">…</b></div>
@@ -635,13 +637,59 @@ let META = { grades: {}, notes: {}, margins: {} };
 try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); S = o.S || {}; META = o.META || META; } } catch (e) {}
 const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ S, META })); } catch (e) {} };
 
+
+/* Hypothesis and answer never share a slot (Spec 04 §2.7): a prefill goes to
+   META.hyp and is shown in advisor mode only; S holds what the room answered. */
+const esc = t => String(t ?? "").replace(/[&<>"']/g, ch => "&#" + ch.charCodeAt(0) + ";");
+META.hyp = META.hyp || {}; META.extra = META.extra || {}; META.meta = META.meta || {};
+const GRADES = ["A", "B", "C", "X"];
+function hypText(code) {
+  const h = META.hyp[code]; if (h === undefined) return "";
+  if (h && typeof h === "object" && !Array.isArray(h)) return ` · ${h.sustain}/${h.scale}/${h.shift}`;
+  const q = document.querySelector(`.q[data-field="${code}"]`);
+  return " · " + [].concat(h).map(v => {
+    const o = q && q.dataset.type !== "capacity" && Array.from(q.querySelectorAll(".opt")).find(x => x.dataset.v === String(v));
+    return o ? (o.querySelector("b") || o).textContent.trim() : (q && q.dataset.type === "capacity" && v !== "na" ? "L" + v : v);
+  }).join(", ");
+}
+function paintHypotheses() {
+  document.querySelectorAll(".q[data-field]").forEach(q => {
+    const code = q.dataset.field, chip = q.querySelector(".grade-chip"), g = META.grades[code];
+    if (chip && (g || META.hyp[code] !== undefined)) { chip.textContent = (g || "?") + hypText(code); chip.className = "grade-chip filled g-" + (g || "X"); }
+  });
+}
+function readEnvelope(env) {
+  if (!env.fields) throw new Error("no fields");
+  const m = env._meta || {};
+  if (m.schema_version !== undefined && Math.floor(m.schema_version) > 1) throw new Error("schema version " + m.schema_version + " is newer than this instrument");
+  const graded = Object.values(env.fields).some(f => f && f.confidence);
+  let kind = m.kind;
+  if (!kind) kind = !graded ? "answers" : confirm(lang === "sk"
+    ? "Súbor neuvádza, čo obsahuje. OK = hypotézy poradcu (respondent ich neuvidí). Zrušiť = odpovede zo session."
+    : "The file does not say what it holds. OK = advisor hypotheses (hidden from respondents). Cancel = session answers.") ? "prefill" : "answers";
+  Object.entries(env.fields).forEach(([code, f]) => {
+    const q = document.querySelector(`.q[data-field="${code}"]`);
+    if (!q) { META.extra[code] = f; return; }              /* unknown fields survive re-export */
+    const type = q.dataset.type;
+    let v = f.values !== undefined ? f.values : typeof f.sustain === "number" ? { sustain: f.sustain, scale: f.scale, shift: f.shift } : f.value;
+    if (type === "vector" && v && !([v.sustain, v.scale, v.shift].every(n => Number.isInteger(n) && n > 0) && v.sustain + v.scale + v.shift === 100)) throw new Error("AMBITION_VECTOR must be three integers above 0 that sum to 100");
+    if (type === "capacity" && v !== undefined) v = String(v);
+    if (v !== undefined) { if (kind === "prefill") META.hyp[code] = v; else S[code] = v; }
+    if (f.hypothesis !== undefined) META.hyp[code] = f.hypothesis;
+    if (GRADES.includes(f.confidence)) META.grades[code] = f.confidence;
+    if (f.note) META.notes[code] = f.note;
+  });
+  META.meta = { engagement: m.engagement };
+  if (m.margins) META.margins = { ...META.margins, ...m.margins };
+}
+
 /* ════════ i18n ════════ */
 let lang = localStorage.getItem(LANG_KEY) || "en";
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-en]").forEach(el => { const t = el.dataset[lang]; if (t) el.innerHTML = t; });
   document.getElementById("langBtn").textContent = lang === "en" ? "SK" : "EN";
-  renderResults();
+  renderResults(); paintHypotheses();
 }
 document.getElementById("langBtn").onclick = () => { lang = lang === "en" ? "sk" : "en"; localStorage.setItem(LANG_KEY, lang); applyLang(); };
 
@@ -704,9 +752,9 @@ document.querySelectorAll(".q[data-field]").forEach(q => {
     if (META.notes[code]) { note.textContent = META.notes[code]; note.classList.add("filled"); }
     note.addEventListener("input", () => { META.notes[code] = note.textContent; save(); });
   }
-  const chip = q.querySelector(".grade-chip");
-  if (chip && META.grades[code]) { chip.textContent = META.grades[code]; chip.className = "grade-chip filled g-" + META.grades[code]; }
 });
+
+paintHypotheses();
 
 /* margin notes */
 document.querySelectorAll(".margin-note").forEach(m => {
@@ -724,69 +772,58 @@ const sliders = {}; document.querySelectorAll("[data-axis]").forEach(sl => slide
 function paintVector() {
   AXES.forEach(a => { sliders[a].value = V[a]; sliders[a].closest(".vec-row").querySelector("output").textContent = V[a]; });
   const bar = document.querySelector("#s-vector .vec-bar");
-  bar.querySelector(".b-sustain").style.width = V.sustain + "%"; bar.querySelector(".b-sustain").textContent = V.sustain >= 8 ? V.sustain : "";
-  bar.querySelector(".b-scale").style.width = V.scale + "%";     bar.querySelector(".b-scale").textContent = V.scale >= 8 ? V.scale : "";
-  bar.querySelector(".b-shift").style.width = V.shift + "%";     bar.querySelector(".b-shift").textContent = V.shift >= 8 ? V.shift : "";
-  S.AMBITION_VECTOR = { sustain: V.sustain, scale: V.scale, shift: V.shift };
-  save(); renderResults();
+  AXES.forEach(a => { const el = bar.querySelector(".b-" + a); el.style.width = V[a] + "%"; el.textContent = V[a] >= 8 ? V[a] : ""; });
+  renderResults();
 }
+/* The moved axis gets what was asked for, the other two share the rest in
+   proportion; no axis falls below 1 (Spec 04 §2.5). */
 function rebalance(which, nv) {
-  nv = Math.max(0, Math.min(100, parseInt(nv, 10) || 0));
-  const others = AXES.filter(a => a !== which);
-  const d = nv - V[which];
-  let a1 = V[others[0]] - d / 2, a2 = V[others[1]] - d / 2;
-  if (a1 < 0) { a2 += a1; a1 = 0; } if (a2 < 0) { a1 += a2; a2 = 0; }
-  a1 = Math.round(Math.max(0, Math.min(100, a1))); a2 = Math.round(Math.max(0, Math.min(100, a2)));
-  V[which] = Math.max(0, Math.min(100, 100 - a1 - a2)); V[others[0]] = a1; V[others[1]] = a2;
-  paintVector();
+  nv = Math.max(1, Math.min(98, parseInt(nv, 10) || 1));
+  const [p, q] = AXES.filter(a => a !== which), rest = 100 - nv, was = V[p] + V[q];
+  V[which] = nv;
+  V[p] = Math.max(1, Math.min(rest - 1, Math.round(rest * V[p] / was)));
+  V[q] = rest - V[p];
+  S.AMBITION_VECTOR = { ...V };                            /* recorded only once someone moves it */
+  save(); paintVector();
 }
 AXES.forEach(a => sliders[a].addEventListener("input", () => rebalance(a, sliders[a].value)));
 paintVector();
 
 /* ════════ computation (Spec 03/D2) ════════ */
-function computeVector() {
-  let s = V.sustain, c = V.scale, h = V.shift;
-  const adj = [];
-  if (S.INVESTMENT_POSTURE === "protect")     { s += 4; c -= 2; h -= 2; adj.push("posture: protect → +Sustain"); }
-  if (S.INVESTMENT_POSTURE === "selective")   { s -= 2; c += 4; h -= 2; adj.push("posture: selective → +Scale"); }
-  if (S.INVESTMENT_POSTURE === "fund_change") { s -= 4; h += 4;         adj.push("posture: fund change → +Shift"); }
-  if (S.UNCERTAINTY_TOLERANCE <= 2)           { s += 3; h -= 3; adj.push("low uncertainty tolerance → +Sustain"); }
-  if (S.UNCERTAINTY_TOLERANCE >= 4)           { s -= 3; h += 3; adj.push("high uncertainty tolerance → +Shift"); }
-  if (S.CHANGE_ADAPTABILITY <= 2)             { s += 3; h -= 3; adj.push("careful change handling → +Sustain"); }
-  if (S.CHANGE_ADAPTABILITY >= 4)             { s -= 3; h += 3; adj.push("high adaptability → +Shift"); }
-  if (S.CHANGE_MOMENTUM === "board_level")    { s -= 4; h += 4; adj.push("top-level momentum → +Shift"); }
-  if (S.CHANGE_MOMENTUM === "active")         { s -= 2; h += 2; adj.push("active momentum → +Shift"); }
-  if (S.CHANGE_MOMENTUM === "stable")         { s += 3; h -= 3; adj.push("stable situation → +Sustain"); }
-
-  s = Math.max(0, s); c = Math.max(0, c); h = Math.max(0, h);
-  const t = s + c + h || 1; s = s / t * 100; c = c / t * 100; h = h / t * 100;
-
-  const pen = [];
-  if (h > 30 && S.UNCERTAINTY_TOLERANCE && S.UNCERTAINTY_TOLERANCE <= 2) { h -= 15; c += 15; pen.push("Realism: Shift −15 → Scale (ambition without uncertainty tolerance)"); }
-  if (h > 30 && S.LEADERSHIP_ALIGNMENT === "contested")                  { h -= 10; c += 5; s += 5; pen.push("Realism: Shift −10 (contested leadership)"); }
-  if (c > 60 && S.DATA_MATURITY && S.DATA_MATURITY <= 2)                 { c -= 10; s += 10; pen.push("Realism: Scale −10 → Sustain (foundation first)"); }
-
-  s = Math.round(s / 5) * 5; c = Math.round(c / 5) * 5; h = 100 - s - c;
-  if (h < 0) { c += h; h = 0; }
-
-  let mode2;
-  if (s >= 45) mode2 = "SUSTAIN-dominant";
-  else if (c >= 45) mode2 = "SCALE-dominant";
-  else if (h >= 45) mode2 = "SHIFT-dominant";
-  else { const arr = [["Sustain", s], ["Scale", c], ["Shift", h]].sort((x, y) => y[1] - x[1]); mode2 = arr[0][0].toUpperCase() + "–" + arr[1][0] + " hybrid"; }
-  return { s, c, h, mode: mode2, adj, pen };
+/* The vector on record is the one leadership agreed to. Signals and Realism
+   Rules are shown to the advisor next to it and never change it (D2 §5). */
+function readVector() {
+  const { sustain: s, scale: c, shift: h } = V, sk = lang === "sk", sig = [], prop = [];
+  const push = (axis, en, skk) => sig.push(`${sk ? skk : en} → ${axis}`);
+  if (S.INVESTMENT_POSTURE === "protect") push("Sustain", "protect-the-base posture", "postoj chrániť základ");
+  if (S.INVESTMENT_POSTURE === "selective") push("Scale", "selective investment", "selektívne investície");
+  if (S.INVESTMENT_POSTURE === "fund_change") push("Shift", "funds change", "financuje zmenu");
+  if (S.UNCERTAINTY_TOLERANCE <= 2) push("Sustain", "low uncertainty tolerance", "nízka tolerancia neistoty");
+  if (S.UNCERTAINTY_TOLERANCE >= 4) push("Shift", "high uncertainty tolerance", "vysoká tolerancia neistoty");
+  if (S.CHANGE_ADAPTABILITY <= 2) push("Sustain", "careful with change", "opatrnosť pri zmenách");
+  if (S.CHANGE_ADAPTABILITY >= 4) push("Shift", "adapts easily", "ľahko sa prispôsobuje");
+  if (S.CHANGE_MOMENTUM === "stable") push("Sustain", "stable situation", "stabilná situácia");
+  if (["active", "board_level"].includes(S.CHANGE_MOMENTUM)) push("Shift", "pressure to act", "tlak konať");
+  if (h > 30 && S.UNCERTAINTY_TOLERANCE <= 2) prop.push(sk ? "navrhnúť presun bodov zo Shift do Scale (RF-01)" : "propose moving Shift points to Scale (RF-01)");
+  if (s + c > 0 && c + h > 60 && S.DATA_MATURITY <= 2) prop.push(sk ? "najprv základy; overiť roadmapu (RF-04)" : "foundations first; re-cut the roadmap (RF-04)");
+  const top = [["Sustain", s], ["Scale", c], ["Shift", h]].sort((x, y) => y[1] - x[1]);
+  const mode = top[0][1] >= 45 ? `${top[0][0].toUpperCase()}-dominant` : `${top[0][0].toUpperCase()}–${top[1][0]} hybrid`;
+  return { set: !!S.AMBITION_VECTOR, s, c, h, mode, sig, prop };
 }
 
 /* Red flags — IDs per Spec 05 */
 function redFlags() {
   const f = [], sk = lang === "sk", h = V.shift, c = V.scale;
+  if (!S.AMBITION_VECTOR) return f;
   const add = (id, en, skk) => f.push({ id, txt: sk ? skk : en });
-  if (h > 25 && S.UNCERTAINTY_TOLERANCE && S.UNCERTAINTY_TOLERANCE <= 2)
+  if (h > 30 && S.UNCERTAINTY_TOLERANCE && S.UNCERTAINTY_TOLERANCE <= 2)
     add("RF-01", `Shift ${h} with low uncertainty tolerance — validate readiness to operate under uncertainty.`, `Shift ${h} pri nízkej tolerancii neistoty — validovať pripravenosť na neistotu.`);
   if (h > 30 && S.LEADERSHIP_ALIGNMENT === "contested")
     add("RF-02", "High Shift amid contested leadership — clarify agenda ownership; the polarization is a finding.", "Vysoký Shift pri spornom vedení — vyjasniť vlastníctvo agendy; polarizácia je nález.");
   if (h > 30 && S.CHANGE_MOMENTUM === "stable")
     add("RF-03", "High Shift in a self-declared stable situation — interrogate the rationale.", "Vysoký Shift pri deklarovanej stabilite — preveriť zdôvodnenie.");
+  if (h + c > 60 && S.DATA_MATURITY && S.DATA_MATURITY <= 2)
+    add("RF-04", "High change ambition on weak data foundations — foundations first, re-cut the roadmap.", "Vysoká ambícia zmeny na slabých dátových základoch — najprv základy, prekresliť roadmapu.");
   if (S.RESULT_HORIZON === "1-3m" && h > 30)
     add("RF-05", "Shift ambition expecting results within a quarter — structural change has structural timelines.", "Shift ambícia s výsledkom do kvartálu — štrukturálna zmena má štrukturálne časy.");
   if (S.LAST_INITIATIVE_LESSON === "learning" && h > 30)
@@ -795,7 +832,7 @@ function redFlags() {
     add("RF-07", "High change ambition with minimal investment willingness — one of the two is wrong.", "Vysoká ambícia pri minimálnej investičnej ochote — jedno z toho je nesprávne.");
   if (S.INVESTMENT_POSTURE === "protect" && (h + c) > 60)
     add("RF-08", "Protect-the-base posture conflicts with high Scale/Shift ambition — reconcile with the sponsor.", "Protect-the-base postoj v konflikte s vysokou Scale/Shift ambíciou — zladiť so sponzorom.");
-  if (Array.isArray(S.OPPORTUNITIES_AT_STAKE) && S.OPPORTUNITIES_AT_STAKE.includes("reinvention") && h < 30)
+  if (Array.isArray(S.OPPORTUNITIES_AT_STAKE) && S.OPPORTUNITIES_AT_STAKE.includes("reinvention") && h < 15)
     add("RF-09", "Structural reinvention flagged as at stake while Shift is low — threat unowned, or overstated?", "Štrukturálna obnova označená ako v hre pri nízkom Shift — hrozba bez vlastníka, alebo zveličená?");
   return f;
 }
@@ -807,14 +844,14 @@ function optLabel(code, v) {
   const b = o.querySelector("b"); return b ? b.textContent.trim() : v;
 }
 function renderResults() {
-  const r = computeVector();
-  document.getElementById("verdictText").textContent = r.mode;
-  const rb = (id, w, name) => { const el = document.getElementById(id); el.style.width = w + "%"; el.textContent = w >= 10 ? `${name} ${w}` : ""; };
+  const r = readVector(), sk = lang === "sk";
+  document.getElementById("verdictText").textContent = r.set ? r.mode : (sk ? "Vektor zatiaľ nie je nastavený" : "Vector not set yet");
+  const rb = (id, w, name) => { const el = document.getElementById(id); el.style.width = w + "%"; el.textContent = r.set && w >= 10 ? `${name} ${w}` : ""; };
   rb("rb-sustain", r.s, "Sustain"); rb("rb-scale", r.c, "Scale"); rb("rb-shift", r.h, "Shift");
-  let ex = (lang === "sk" ? "Vstupný vektor: " : "Input vector: ") + `${V.sustain}/${V.scale}/${V.shift}.`;
-  if (r.adj.length) ex += " " + (lang === "sk" ? "Úpravy: " : "Adjustments: ") + r.adj.join("; ") + ".";
-  if (r.pen.length) ex += " " + r.pen.join("; ") + ".";
-  document.getElementById("verdictExplain").textContent = ex;
+  const ex = [];
+  if (r.sig.length) ex.push((sk ? "Signály postoja: " : "Posture signals: ") + r.sig.join("; ") + ".");
+  if (r.prop.length) ex.push((sk ? "Realism Rules: " : "Realism Rules: ") + r.prop.join("; ") + ".");
+  document.getElementById("verdictExplain").textContent = ex.join(" ");
 
   const flags = redFlags(), box = document.getElementById("flagsBox");
   if (flags.length) {
@@ -827,7 +864,7 @@ function renderResults() {
   }
 
   const rows = [];
-  const push = (label, val) => { if (val !== undefined && val !== "" && val !== null && !(Array.isArray(val) && !val.length)) rows.push(`<div><span class="k">${label}:</span> ${val}</div>`); };
+  const push = (label, val) => { if (val !== undefined && val !== "" && val !== null && !(Array.isArray(val) && !val.length)) rows.push(`<div><span class="k">${label}:</span> ${esc(val)}</div>`); };
   push("ORG", S.ORG_NAME); push("Date", S.SESSION_DATE);
   push("Direction", optLabel("STRAT_DIRECTION", S.STRAT_DIRECTION));
   push("Posture", optLabel("INVESTMENT_POSTURE", S.INVESTMENT_POSTURE));
@@ -845,17 +882,7 @@ document.getElementById("importFile").addEventListener("change", ev => {
   const rd = new FileReader();
   rd.onload = () => {
     try {
-      const env = JSON.parse(rd.result);
-      if (!env.fields) throw new Error("no fields");
-      Object.entries(env.fields).forEach(([code, f]) => {
-        const q = document.querySelector(`.q[data-field="${code}"]`); if (!q) return;
-        if (f.values !== undefined) S[code] = f.values;
-        else if (code === "AMBITION_VECTOR" && typeof f.sustain === "number") { V = { sustain: f.sustain, scale: f.scale, shift: f.shift }; S[code] = { ...V }; }
-        else if (f.value !== undefined) S[code] = f.value;
-        if (f.confidence) META.grades[code] = f.confidence;
-        if (f.note) META.notes[code] = f.note;
-      });
-      if (env._meta && env._meta.margins) META.margins = { ...META.margins, ...env._meta.margins };
+      readEnvelope(JSON.parse(rd.result));
       save(); location.reload();
     } catch (e) { alert("Invalid envelope: " + e.message); }
   };
@@ -863,19 +890,21 @@ document.getElementById("importFile").addEventListener("change", ev => {
 });
 
 function buildEnvelope() {
-  const fields = {};
+  const fields = { ...META.extra };
   document.querySelectorAll(".q[data-field]").forEach(q => {
     const code = q.dataset.field, type = q.dataset.type, f = {};
-    if (type === "vector") { Object.assign(f, S.AMBITION_VECTOR || V); }
+    if (type === "vector") { if (S.AMBITION_VECTOR) Object.assign(f, S.AMBITION_VECTOR); }
     else if (type === "multi") { if (Array.isArray(S[code]) && S[code].length) f.values = S[code]; }
     else if (S[code] !== undefined && S[code] !== "") f.value = S[code];
+    if (!document.body.classList.contains("advisor")) { if (Object.keys(f).length) fields[code] = f; return; }  /* respondent export is clean (Spec 04 §6) */
+    if (META.hyp[code] !== undefined) f.hypothesis = META.hyp[code];
     if (META.grades[code]) f.confidence = META.grades[code];
     if (META.notes[code]) f.note = META.notes[code];
     if (Object.keys(f).length) fields[code] = f;
   });
   return {
-    _meta: { schema_version: 1, instrument: "ambition-calibration", stage: "alignment-session",
-             generated: new Date().toISOString(), margins: META.margins },
+    _meta: { schema_version: 1, kind: "answers", engagement: META.meta.engagement || (S.ORG_NAME || "org").toLowerCase().replace(/[^a-z0-9]+/g, "-"), instrument: "ambition-calibration", stage: "alignment-session",
+             generated: new Date().toISOString(), margins: document.body.classList.contains("advisor") ? META.margins : {} },
     fields
   };
 }
@@ -888,14 +917,15 @@ window.exportEnvelope = exportEnvelope;
 
 /* ════════ markdown export ════════ */
 function buildMarkdown() {
-  const r = computeVector(), flags = redFlags(), sk = lang === "sk";
+  const r = readVector(), flags = redFlags(), sk = lang === "sk";
   let md = `# Ambition Calibration — ${S.ORG_NAME || "—"}\n\n`;
   md += `**${sk ? "Dátum" : "Date"}:** ${S.SESSION_DATE || "—"}  \n**${sk ? "Účastníci" : "Participants"}:** ${S.PARTICIPANTS || "—"}  \n**${sk ? "Horizont" : "Horizon"}:** ${S.HORIZON || "—"}\n\n`;
-  md += `## Ambition Vector\n\n**${r.mode}**\n\n| Axis | % |\n|---|---|\n| Sustain | ${r.s} |\n| Scale | ${r.c} |\n| Shift | ${r.h} |\n\n`;
-  md += `${sk ? "Vstupný vektor" : "Input vector"}: ${V.sustain}/${V.scale}/${V.shift}\n`;
-  if (r.adj.length) md += `\n**Adjustments:**\n` + r.adj.map(x => `- ${x}`).join("\n") + "\n";
-  if (r.pen.length) md += `\n**Realism rules applied:**\n` + r.pen.map(x => `- ${x}`).join("\n") + "\n";
-  md += `\n## Red flags\n\n` + (flags.length ? flags.map(x => `- **${x.id}** — ${x.txt}`).join("\n") : (sk ? "_Žiadne._" : "_None._")) + "\n";
+  md += `## Ambition Vector\n\n` + (r.set ? `**${r.mode}**\n\n| Axis | % |\n|---|---|\n| Sustain | ${r.s} |\n| Scale | ${r.c} |\n| Shift | ${r.h} |\n` : `_${sk ? "nenastavený" : "not set"}_\n`);
+  const adv = document.body.classList.contains("advisor");
+  if (adv && META.hyp.AMBITION_VECTOR) md += `\n${sk ? "Hypotéza poradcu" : "Advisor hypothesis"}: ${hypText("AMBITION_VECTOR").slice(3)}\n`;
+  if (adv && r.sig.length) md += `\n**${sk ? "Signály postoja" : "Posture signals"}:**\n` + r.sig.map(x => `- ${x}`).join("\n") + "\n";
+  if (adv && r.prop.length) md += `\n**Realism Rules (${sk ? "návrhy, vektor nemenia" : "proposals, the vector is unchanged"}):**\n` + r.prop.map(x => `- ${x}`).join("\n") + "\n";
+  if (document.body.classList.contains("advisor")) md += `\n## Red flags\n\n` + (flags.length ? flags.map(x => `- **${x.id}** — ${x.txt}`).join("\n") : (sk ? "_Žiadne._" : "_None._")) + "\n";
   md += `\n## ${sk ? "Odpovede" : "Answers"}\n\n| Field | Value |\n|---|---|\n`;
   document.querySelectorAll(".q[data-field]").forEach(q => {
     const code = q.dataset.field; let v = S[code];
@@ -905,7 +935,7 @@ function buildMarkdown() {
     else if (q.dataset.type === "single") v = optLabel(code, v);
     md += `| ${code} | ${String(v).replace(/\|/g, "\\|")} |\n`;
   });
-  const margins = Object.entries(META.margins).filter(([, t]) => t && t.trim());
+  const margins = adv ? Object.entries(META.margins).filter(([, t]) => t && t.trim()) : [];
   if (margins.length) { md += `\n## Margin notes\n\n`; margins.forEach(([id, t]) => md += `**Section ${id}:** ${t.trim()}\n\n`); }
   md += `\n---\n*AIROI Framework reference implementation · CC-BY-SA 4.0*\n`;
   return md;

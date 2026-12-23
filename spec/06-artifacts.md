@@ -25,6 +25,7 @@ Defines every artifact the framework produces: purpose, structure, format, quali
 | AI Register | Decide (handover) | living inventory (client-kept) | carries the sunset discipline into Realize; what Recalibrate audits |
 | Executive Pre-Read | before Stage 3 | short document | enables Decide without in-room first reading |
 | Feedback Records | after each session | anonymous forms | process quality and steering |
+| Return Records | each gate after Decide | structured record (per opportunity and review) | says what came back, how sure we are, and what happens next |
 | Retrospective Notes | close | MD | system calibration = future return |
 
 ---
@@ -70,7 +71,7 @@ The return case. **Gradient structure** (each layer complete at its own depth):
 
 1. **Executive summary** — the decision picture: ambition, top opportunities, recommended path, first steps
 2. **Findings** — as-is, validated Ambition Vector with rationale, capability picture (honest scores), gap analysis
-3. **Opportunity portfolio** — shortlist with owners, stakes, action levels, oversight modes, ambition match and portfolio shape, value-class mix, sizing ranges (unit economics), Adaptation Ladder rungs; parked list with reasons
+3. **Opportunity portfolio** — shortlist with owners, stakes, action levels, oversight modes, ambition match and portfolio shape, value-class mix, net Potential per return form, commitment stage with stage budget, Adaptation Ladder rungs; parked list with reasons
 4. **Roadmap** — 0–3 / 3–6 / 6–12 month horizons; quick wins first; every item has an owner with a known flow state; validated against the Absorption Rules
 5. **Risks and dependencies** — carried red flags (by ID), regulatory exposure, delivery risks, culture-texture notes
 6. **Next actions** — what happens in the first weeks, by whom
@@ -97,9 +98,11 @@ One card per approved opportunity, written at Synthesis and agreed at Decide. **
 | Field | Content |
 |---|---|
 | `success_metric` | what is measured — an **outcome** (time, cost, quality, revenue, risk), never an activity (RF-36) |
-| `baseline` | the value **before** deployment — measured, not estimated (RF-35) |
+| `baseline` | the value **before** live use — measured, not estimated, before K2 (RF-35); at K1 it may be `planned` |
 | `target` | expected value, in ranges (no false precision) |
 | `eval_method` | how it is measured: reference case set / A-B comparison / operational metric |
+| `attribution_method` | how the change will be credited to the opportunity rather than to the season, the market, or a parallel project (Spec 09 §3); chosen now, because a comparison group cannot be created afterwards |
+| `measurement_owner` | who measures — not the person whose success is being measured |
 | `quality_bar` | minimum output quality for the opportunity's stakes level |
 | `kill_criteria` | the condition under which the opportunity is stopped or rolled back |
 | `review_interval` | when Recalibrate measures |
@@ -107,7 +110,9 @@ One card per approved opportunity, written at Synthesis and agreed at Decide. **
 | `cost_of_change` | ranged estimate of redesign of work and roles, enablement, owner time, and transition cost (RF-55); re-estimated with cost per outcome at each review |
 | `cost_ceiling` | `agent` archetypes and X2+ only: the maximum cost per outcome and per period, set from the expected and tail token volume in sizing, with an automatic stop that has been tested (RF-58); falling unit prices do not lower it by themselves |
 
-Rules: the baseline is measured before deployment; kill criteria are agreed at Decide while heads are cool — not after a year of sunk cost. For S1+ stakes, the preferred `eval_method` is a **reference case set** (real cases with expected outputs), built cheaply during the Field Sessions from the Process Experts' own examples. Cards appear in the Decision Report appendix and travel into the AI Register.
+Rules: the baseline is measured before live use (K2); kill criteria are agreed at Decide while heads are cool — not after a year of sunk cost. For S1+ stakes, the preferred `eval_method` is a **reference case set** (real cases with expected outputs), built cheaply during the Field Sessions from the Process Experts' own examples. Cards appear in the Decision Report appendix and travel into the AI Register.
+
+A commitment stage, `stage_budget`, and `next_gate` are recorded with the opportunity (D5 Part 3), not on the card: the card stays the same while the opportunity moves through its gates.
 
 ### 2.11 AI Register
 
@@ -129,6 +134,10 @@ The handover inventory of AI in scope, delivered to the Sponsor at Decide and **
 
 The register carries the **sunset discipline**: no entry without a review date and a retirement condition. It also carries the **model lifecycle**: vendor retirement windows can be a few months — shorter than a typical Recalibrate interval — so the register, not the next engagement, is where a forced model change is caught and the eval re-run (RF-54, RF-56). The AI Register is the client's internal inventory; it is distinct from, and does not replace, registration in the EU database for high-risk systems (EU AI Act Art. 49/71) where that applies. Realize stops being a black box — the register is the object Recalibrate audits, and the client's living record of what AI runs where, under whose oversight, at what stakes.
 
+### 2.12 Return Records
+
+One record per opportunity and review, defined in Spec 09 §3: metric value, attribution method, realized benefit and actual cost, grade, verdict, and the cause of any deviation. Records are added, never overwritten.
+
 ---
 
 ## 3. Minimum artifact sets per tier
@@ -142,6 +151,7 @@ The register carries the **sunset discipline**: no entry without a review date a
 | Decision Report | short form | full gradient | full + business cases, architecture, backlog, 90-day plan |
 | Acceptance Cards | ✓ (short form) | ✓ | ✓ |
 | AI Register | merged into report | ✓ | ✓ |
+| Return Records | one review | per gate | per gate |
 | Executive Pre-Read | merged into report | ✓ | ✓ |
 | Feedback Records | ✓ | ✓ | ✓ |
 | Retrospective Notes | ✓ | ✓ | ✓ |

@@ -21,7 +21,10 @@ How engagements are sized and what each side commits to. Tiers are **return-conf
 | **Groundwork** | 2 research streams | all 4 streams | all 4 + vertical deep-dives |
 | **Field scope** | 1–2 processes, light | 2–4 processes, full deep-dive | 4+ processes, extended |
 | **Decision Report** | short form | full gradient | full + per-opportunity business cases, architecture recommendations, implementation backlog, 90-day plan |
+| **Highest commitment** | K1 — fund a test | K2 — fund a pilot where reference cases were passed | K2, with K3 prepared (rollout plan ready for the pilot result) |
 | **Best for** | first conversation, smaller organizations, budget probe | organizations experimenting with AI that need structure | larger or regulated organizations preparing real change |
+
+**The ceiling is what "confidence" means in practice.** A Pulse has looked at one or two processes lightly; that is enough to decide which test to pay for and not enough to put AI into live work. A client who wants to approve a pilot needs a Case. AI already in operation can be assessed for K3 in any tier, because its evidence exists.
 
 **What tiers never cut:** the Ambition Vector calibration (without Fit there is no return case at any confidence), the un-bias and psychological-safety principles, feedback records, and the Retrospective. The Recalibration Loop runs at every tier.
 
@@ -59,6 +62,7 @@ The full gate list lives in Spec 02 §5. Tier deltas:
 | Ambition Vector leadership sign-off | mandatory | mandatory | mandatory |
 | Per-opportunity owner + pain anchor | shortlist only | mandatory all | mandatory all |
 | Stakes + action level + oversight per shortlisted opportunity | mandatory | mandatory | mandatory |
+| Commitment stage, stage budget, next gate per approved opportunity | mandatory | mandatory | mandatory |
 | Acceptance Card per approved opportunity | short form | mandatory full | mandatory full |
 | Roadmap validated against Absorption Rules | mandatory | mandatory | mandatory |
 | AI Register handover | merged into report | mandatory | mandatory |
@@ -77,7 +81,9 @@ AIROI is CC-BY-SA: practitioners may adapt freely under the same license. Adapta
 1. The seven principles (Spec 01) — including P5 un-bias and P6 safety in any redesigned instruments
 2. The chain closure property — engagements end with Acceptance Cards, an AI Register handover, and a Recalibrate agreement, not a report handoff
 3. The data standard's honesty mechanics — Evidence Grades, the rationale contract, L0/N-A/skip distinctions, measured baselines
-4. The red-flag pass before synthesis, and the three Decide gates (proportionality, acceptance, absorption)
+4. The red-flag pass before synthesis, the staged commitment, and the three Decide gates (proportionality, acceptance, absorption)
+
+An engagement file that passes `tools/airoi.mjs check` satisfies the machine-checkable part of points 3 and 4. It does not prove that the inputs are honest; that remains the advisor's work.
 
 Everything else — instruments, session formats, sector baselines, pool content, tier names — is expected to vary. The calibration assets a practitioner accumulates are their own.
 

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Deep-Dive — AIROI Instrument</title>
+<style>
+  :root {
+    --ink: #1c1917; --muted: #78716c; --line: #e7e5e4; --paper: #fafaf9; --card: #ffffff;
+    --accent: #4f46e5; --accent-soft: #eef2ff; --accent-deep: #3730a3;
+    --l0: #d6d3d1; --l1: #a5b4fc; --l2: #6366f1; --l3: #312e81; --na: #e7e5e4;
+    --ok: #059669; --warn: #d97706;
+    --grade-a: #166534; --grade-b: #1d4ed8; --grade-c: #b45309; --grade-x: #57534e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 22px; display: flex; align-items: center; gap: 14px; }
+  .topbar .brand { font-weight: 700; color: var(--accent-deep); font-size: 1rem; }
+  .topbar .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+  .topbar .spacer { flex: 1; }
+  .mode-pill { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: 0.78rem; }
+  .mode-pill button { border: none; background: transparent; padding: 6px 14px; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .mode-pill button.on { background: var(--accent); color: #fff; }
+  .tb-btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .tb-btn:hover { border-color: var(--accent); }
+  .wrap { display: grid; grid-template-columns: 230px 1fr; max-width: 1180px; margin: 0 auto; gap: 28px; padding: 26px 22px 120px; }
+  nav.rail { position: sticky; top: 66px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  nav.rail a { text-decoration: none; color: var(--muted); font-size: 0.84rem; padding: 7px 12px; border-left: 3px solid transparent; border-radius: 0 8px 8px 0; }
+  nav.rail a:hover { color: var(--ink); background: var(--accent-soft); }
+  nav.rail a.here { color: var(--accent-deep); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  main { min-width: 0; }
+  section.block { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-bottom: 22px; scroll-margin-top: 78px; }
+  section.block > h2 { font-size: 1.15rem; margin-bottom: 4px; color: var(--accent-deep); }
+  .dom-tag { font-family: ui-monospace, monospace; background: var(--accent-soft); color: var(--accent-deep); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; vertical-align: middle; }
+  section.block > p.lead { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+  .q { margin-bottom: 24px; }
+  .q > label.head { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+  .code-chip { font-family: ui-monospace, monospace; font-size: 0.68rem; background: var(--accent-soft); color: var(--accent-deep); border-radius: 4px; padding: 1px 6px; margin-right: 7px; vertical-align: middle; }
+  input[type=text] { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { width: 100%; min-height: 70px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; resize: vertical; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; }
+  .opt { border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 0.86rem; background: var(--card); }
+  .opt:hover { border-color: var(--accent); }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.multi.sel { border-color: var(--ok); background: #ecfdf5; }
+  .opt b { display: block; font-size: 0.87rem; }
+  /* capacity statement cards */
+  .cap-grid { display: grid; gap: 8px; }
+  .cap-card { display: flex; gap: 11px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; cursor: pointer; background: var(--card); }
+  .cap-card:hover { border-color: var(--accent); }
+  .cap-card.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .cap-card.na { border-style: dashed; opacity: 0.85; }
+  .cap-card.na .cap-text { color: var(--muted); font-style: italic; }
+  .cap-badge { flex-shrink: 0; font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.7rem; color: #fff; border-radius: 5px; padding: 3px 7px; margin-top: 2px; }
+  .cap-badge.b0 { background: var(--l0); color: #44403c; }
+  .cap-badge.b1 { background: var(--l1); color: #1e1b4b; }
+  .cap-badge.b2 { background: var(--l2); }
+  .cap-badge.b3 { background: var(--l3); }
+  .cap-badge.bna { background: var(--na); color: #57534e; border: 1px dashed #a8a29e; }
+  .cap-text { font-size: 0.86rem; }
+  /* advisor artifacts */
+  .prefill-note { display: none; margin-top: 7px; background: #fffbeb; border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; padding: 7px 11px; font-size: 0.8rem; color: #713f12; }
+  .prefill-note[contenteditable] { outline: none; }
+  .grade-chip { display: none; font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.68rem; border-radius: 4px; padding: 1px 7px; margin-left: 7px; color: #fff; }
+  .grade-chip.g-A { background: var(--grade-a); } .grade-chip.g-B { background: var(--grade-b); }
+  .grade-chip.g-C { background: var(--grade-c); } .grade-chip.g-X { background: var(--grade-x); }
+  body.advisor .prefill-note.filled { display: block; }
+  body.advisor .grade-chip.filled { display: inline-block; }
+  body:not(.advisor) #flagsBox { display: none; }  /* flags are for the advisor, not the room (P6) */
+  .margin-note { display: none; margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .margin-note label { font-size: 0.78rem; font-weight: 700; color: var(--warn); display: block; margin-bottom: 5px; }
+  body.advisor .margin-note { display: block; }
+  .adv-banner { display: none; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-deep); border-radius: 10px; padding: 9px 14px; font-size: 0.82rem; margin-bottom: 18px; }
+  body.advisor .adv-banner { display: block; }
+  /* results */
+  .verdict { text-align: center; padding: 14px 0 6px; }
+  .verdict .headline { font-size: 2rem; font-weight: 800; color: var(--accent-deep); }
+  .verdict .sub { color: var(--muted); font-size: 0.95rem; }
+  .dom-bars { margin: 18px 0; }
+  .dom-row { display: grid; grid-template-columns: 210px 1fr 64px; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .dom-row .lbl { font-size: 0.87rem; font-weight: 600; }
+  .dom-row .lbl small { color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+  .dom-row .track { background: var(--line); border-radius: 6px; height: 20px; overflow: hidden; }
+  .dom-row .fill { height: 100%; display: flex; align-items: center; padding-left: 9px; color: #fff; font-size: 0.75rem; font-weight: 700; transition: width 0.25s; }
+  .dom-row .val { font-weight: 700; text-align: right; font-size: 0.95rem; }
+  .flags { border-radius: 10px; padding: 14px 18px; margin: 16px 0; font-size: 0.87rem; }
+  .flags.some { background: #fffbeb; border-left: 4px solid var(--warn); }
+  .flags.none { background: #ecfdf5; border-left: 4px solid var(--ok); }
+  .flags ul { margin-left: 18px; }
+  .flags li { margin: 5px 0; }
+  .rf-id { font-family: ui-monospace, monospace; font-size: 0.72rem; background: var(--line); border-radius: 4px; padding: 0 5px; margin-right: 5px; }
+  .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+  .actions button { border: 1px solid var(--line); background: var(--card); border-radius: 9px; padding: 9px 16px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  .actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  footer.colophon { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 30px 0 50px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.rail { display: none; } }
+  @media print { .topbar, nav.rail, .actions { display: none !important; } section.block { break-inside: avoid; border: none; } }
+  .opt, .cap-card { font: inherit; text-align: left; color: inherit; width: 100%; }
+  .opt:focus-visible, .cap-card:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .proc-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .proc-bar button { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 0.85rem; }
+  .proc-bar button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .missing { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AIROI · Process Deep-Dive<small data-t="sub"></small></div>
+  <div class="spacer"></div>
+  <div class="mode-pill"><button id="mR" class="on" data-t="respondent"></button><button id="mA" data-t="advisor"></button></div>
+  <button class="tb-btn" id="imp" data-t="import"></button><input type="file" id="file" accept=".json" hidden>
+  <button class="tb-btn" id="langBtn"></button>
+  <button class="tb-btn" id="reset" data-t="reset"></button>
+</header>
+<div class="wrap">
+<nav class="rail" id="rail"></nav>
+<main>
+  <div class="adv-banner" data-t="banner"></div>
+  <div class="proc-bar" id="procs"></div>
+  <div id="form"></div>
+  <section class="block" id="s-results">
+    <h2 data-t="results"></h2><p class="lead" data-t="resultsLead"></p>
+    <div class="dom-bars" id="bars"></div>
+    <div id="must"></div>
+    <div id="flagsBox" class="flags none"></div>
+    <div class="actions">
+      <button class="primary" id="expJson" data-t="expJson"></button><button id="expMd" data-t="expMd"></button><button id="print" data-t="print"></button>
+    </div>
+  </section>
+  <footer class="colophon">AIROI Framework reference implementation · Spec 03/PDM, Spec 04, Spec 05 · CC-BY-SA 4.0</footer>
+</main>
+</div>
+<script>
+"use strict";
+/*@ENGINE@*/
+const PDM = /*@PDM@*/;
+const CATALOG = /*@CATALOG@*/;
+const T = {
+  en: { sub: "one record per process · reference implementation", respondent: "Respondent", advisor: "Advisor", import: "⤓ Import", reset: "Reset", banner: "🔎 Advisor mode — hypotheses, rationale, and red flags are visible. Never project this mode to the room (Principle P5).", results: "Record", resultsLead: "Six dimensions side by side. There is no composite score on purpose.", expJson: "⇩ Export processes (JSON)", expMd: "⇩ Export Markdown", print: "🖨 Print / PDF", add: "+ Process", unnamed: "Process", pain: "Pain, motivation, evidence", context: "Context", maturity: "How the work runs", technology: "Technology and data", flow: "How change lands in this team", na: "Not applicable to this process.", none: "No red flags — answers are consistent.", must: "Before this block ends:", hyp: "Hypothesis", confirmReset: "Delete all processes?", margin: "Margin note", del: "Remove this process", confirmDel: "Remove this process and its answers?" },
+  sk: { sub: "jeden záznam na proces · referenčná implementácia", respondent: "Respondent", advisor: "Poradca", import: "⤓ Import", reset: "Reset", banner: "🔎 Režim poradcu — hypotézy, zdôvodnenia a red flags sú viditeľné. Tento režim nikdy nepremietajte (princíp P5).", results: "Záznam", resultsLead: "Šesť dimenzií vedľa seba. Súhrnné skóre tu zámerne nie je.", expJson: "⇩ Export procesov (JSON)", expMd: "⇩ Export Markdown", print: "🖨 Tlač / PDF", add: "+ Proces", unnamed: "Proces", pain: "Bolesť, motivácia, dôkazy", context: "Kontext", maturity: "Ako práca beží", technology: "Technológia a dáta", flow: "Ako v tíme prebiehajú zmeny", na: "Tohto procesu sa netýka.", none: "Žiadne red flags — odpovede sú konzistentné.", must: "Pred koncom bloku treba:", hyp: "Hypotéza", confirmReset: "Vymazať všetky procesy?", margin: "Poznámka na okraj", del: "Odstrániť proces", confirmDel: "Odstrániť proces aj s odpoveďami?" }
+};
+const ORDER = ["context", "pain", "maturity", "technology", "flow"], KEY = "airoi_process_v1";
+const $ = id => document.getElementById(id), esc = t => String(t ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let lang = localStorage.getItem("airoi_lang") || "en", advisor = false, cur = 0;
+let P = []; try { P = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+if (!P.length) P = [{ id: "P1", fields: {} }];
+let engagement; try { engagement = localStorage.getItem(KEY + "_eng") || undefined; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); if (engagement) localStorage.setItem(KEY + "_eng", engagement); } catch (e) {} };
+const F = code => P[cur].fields[code] || {}, set = (code, patch) => { P[cur].fields[code] = { ...F(code), ...patch }; save(); };
+const title = p => (p.fields.PROCESS_NAME || {}).value || p.name || `${T[lang].unnamed} ${p.id}`;
+
+function question(q) {
+  const f = F(q.code), type = q.levels ? "level" : q.type, multi = type === "multi", chosen = multi ? f.values || [] : f.value === undefined ? [] : [String(f.value)];
+  const opts = q.levels ? [...q.levels.map((l, i) => [String(i), l.en, l.sk]), ["na", T.en.na, T.sk.na]] : q.options;
+  const hyp = f.hypothesis === undefined ? "" : [].concat(f.hypothesis).map(h => { const o = (opts || []).find(x => x[0] === String(h)); return o ? (q.levels ? (o[0] === "na" ? "N/A" : "L" + o[0]) : o[lang === "sk" ? 2 : 1]) : h; }).join(", ");
+  const body = type === "text"
+    ? `<input type="text" data-code="${q.code}" aria-label="${esc(q[lang])}" value="${esc(f.value)}">`
+    : `<div class="${q.levels ? "cap-grid" : "opts"}" role="group" aria-label="${esc(q[lang])}">` + opts.map(o => {
+        const on = chosen.includes(o[0]), txt = esc(o[lang === "sk" ? 2 : 1]);
+        return q.levels
+          ? `<button type="button" class="cap-card ${o[0] === "na" ? "na" : ""} ${on ? "sel" : ""}" aria-pressed="${on}" data-code="${q.code}" data-v="${o[0]}"><span class="cap-badge b${o[0]}">${o[0] === "na" ? "N/A" : "L" + o[0]}</span><span class="cap-text">${txt}</span></button>`
+          : `<button type="button" class="opt ${multi ? "multi" : ""} ${on ? "sel" : ""}" aria-pressed="${on}" data-code="${q.code}" data-v="${o[0]}">${txt}</button>`;
+      }).join("") + "</div>";
+  const adv = advisor && (f.confidence || hyp || f.note) ? `<div class="prefill-note filled"><b>${esc(f.confidence || "")}</b> ${hyp ? `${T[lang].hyp}: ${esc(hyp)}. ` : ""}${esc(f.note)}</div>` : "";
+  return `<div class="q"><span class="head" style="display:block;font-weight:600;font-size:.95rem;margin-bottom:8px"><span class="code-chip">${q.code}</span>${esc(q[lang])}</span>${body}${adv}</div>`;
+}
+function renderForm() {
+  document.documentElement.lang = lang; document.body.classList.toggle("advisor", advisor);
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[lang][el.dataset.t]);
+  $("langBtn").textContent = lang === "en" ? "SK" : "EN"; $("mA").classList.toggle("on", advisor); $("mR").classList.toggle("on", !advisor);
+  $("procs").innerHTML = P.map((p, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-p="${i}">${esc(title(p))}</button>`).join("") + `<button type="button" data-add>${T[lang].add}</button>` + (P.length > 1 ? `<button type="button" data-del>${T[lang].del}</button>` : "");
+  $("form").innerHTML = ORDER.map((s, i) => `<section class="block" id="s-${s}"><h2>${i + 1} · ${T[lang][s]}</h2><p class="lead"></p>${PDM[s].map(question).join("")}${advisor ? `<div class="margin-note"><label>${T[lang].margin}</label><textarea data-margin="${s}">${esc((P[cur].margins || {})[s])}</textarea></div>` : ""}</section>`).join("");
+  $("rail").innerHTML = [...ORDER, "results"].map((s, i) => `<a href="#s-${s}">${i + 1} · ${T[lang][s]}</a>`).join("");
+  renderResults();
+}
+function flags() { return evaluate({ processes: [{ id: P[cur].id, fields: P[cur].fields }] }); }
+function renderResults() {
+  $("bars").innerHTML = PDM.maturity.map(q => {
+    const v = F(q.code).value, n = v === undefined || v === "na" ? null : Number(v);
+    return `<div class="dom-row"><div class="lbl">${esc(q[lang])}</div><div class="track"><div class="fill" style="width:${n === null ? 0 : Math.max(n / 3 * 100, 5)}%;background:var(--l${n || 0});${n ? "" : "color:#44403c"}"></div></div><div class="val">${n === null ? (v === "na" ? "N/A" : "—") : "L" + n}</div></div>`;
+  }).join("");
+  const miss = ["BASELINE_METRIC", "REFERENCE_CASES"].filter(c => !(F(c).value || "").trim());
+  $("must").innerHTML = miss.length ? `<p class="missing">${T[lang].must} ${miss.map(c => esc(PDM.pain.find(q => q.code === c)[lang])).join(" · ")}</p>` : "";
+  const fl = flags(), box = $("flagsBox"), nm = id => CATALOG.find(r => r.id === id);
+  box.className = "flags " + (fl.length ? "some" : "none"); box.hidden = !advisor;
+  box.innerHTML = fl.length ? "<ul>" + fl.map(h => `<li><span class="rf-id">${h.id}</span><b>${esc(nm(h.id).name)}</b> — ${esc(nm(h.id).action)}</li>`).join("") + "</ul>" : `<b>${T[lang].none}</b>`;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.p !== undefined) { cur = Number(b.dataset.p); renderForm(); }
+  else if (b.dataset.add !== undefined) { let n = P.length + 1; while (P.some(p => p.id === "P" + n)) n++; P.push({ id: "P" + n, fields: {} }); cur = P.length - 1; save(); renderForm(); }
+  else if (b.dataset.del !== undefined) { if (confirm(T[lang].confirmDel)) { P.splice(cur, 1); cur = 0; save(); renderForm(); } }
+  else if (b.dataset.code) {
+    const code = b.dataset.code, v = b.dataset.v, multi = b.classList.contains("multi"), grp = b.parentElement;
+    if (multi) { const s = new Set(F(code).values || []); if (s.has(v)) s.delete(v); else if (v === "none") { s.clear(); s.add(v); } else { s.delete("none"); s.add(v); } set(code, { values: [...s] }); }
+    else set(code, { value: v !== "na" && /^\d+$/.test(v) ? Number(v) : v });
+    const now = multi ? F(code).values : [String(F(code).value)];
+    grp.querySelectorAll("button").forEach(x => { const on = now.includes(x.dataset.v); x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on); });
+    renderResults();
+  }
+});
+document.addEventListener("input", ev => {
+  const el = ev.target;
+  if (el.dataset.code) { set(el.dataset.code, { value: el.value }); if (el.dataset.code === "PROCESS_NAME") $("procs").children[cur].textContent = title(P[cur]); renderResults(); }
+  if (el.dataset.margin) { P[cur].margins = { ...P[cur].margins, [el.dataset.margin]: el.value }; save(); }
+});
+$("mA").onclick = () => { advisor = true; renderForm(); }; $("mR").onclick = () => { advisor = false; renderForm(); };
+$("langBtn").onclick = () => { lang = lang === "en" ? "sk" : "en"; try { localStorage.setItem("airoi_lang", lang); } catch (e) {} renderForm(); };
+$("reset").onclick = () => { if (confirm(T[lang].confirmReset)) { P = [{ id: "P1", fields: {} }]; cur = 0; save(); renderForm(); } };
+$("print").onclick = () => window.print();
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async ev => {
+  try {
+    const env = JSON.parse(await ev.target.files[0].text()), m = env._meta || {};
+    if (m.schema_version > 1) throw new Error("schema version " + m.schema_version + " is newer than this instrument");
+    if (!Array.isArray(env.processes) || !env.processes.length) throw new Error("no processes in this file");
+    const pre = m.kind === "prefill" || (!m.kind && env.processes.some(p => Object.values(p.fields || {}).some(f => f.confidence)));
+    P = env.processes.map((p, i) => ({ ...p, id: p.id || "P" + (i + 1), fields: Object.fromEntries(Object.entries(p.fields || {}).map(([k, f]) => {
+      if (!pre || k === "PROCESS_NAME" || k === "TAXONOMY_ID") return [k, f];
+      const { value, values, ...rest } = f; return [k, { ...rest, hypothesis: values !== undefined ? values : value }];
+    })) }));
+    P.forEach(p => { if (p.name && !p.fields.PROCESS_NAME) p.fields.PROCESS_NAME = { value: p.name }; });
+    engagement = m.engagement; cur = 0; save(); renderForm();
+  } catch (e) { alert("Invalid file: " + e.message); }
+  ev.target.value = "";
+};
+function dl(name, text, mime) { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: mime })); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u); }
+function envelope() {
+  const clean = f => { const { hypothesis, confidence, note, ...rest } = f; return rest; };
+  return { _meta: { schema_version: 1, kind: "answers", engagement: engagement || "engagement", instrument: "process-deep-dive", stage: "field-sessions", model: "PDM-" + PDM.version, generated: new Date().toISOString() }, fields: {},
+    processes: P.map(p => ({ ...p, margins: advisor ? p.margins : undefined, name: title(p), taxonomy: (p.fields.TAXONOMY_ID || {}).value ?? p.taxonomy, fields: advisor ? p.fields : Object.fromEntries(Object.entries(p.fields).map(([k, f]) => [k, clean(f)])) })) };
+}
+function markdown() {
+  const keep = cur, lab = (q, v) => { if (q.levels) return v === "na" ? "N/A" : `L${v} — ${q.levels[v][lang]}`; const o = (q.options || []).find(x => x[0] === String(v)); return o ? o[lang === "sk" ? 2 : 1] : v; };
+  let md = `# Process Deep-Dive\n`;
+  P.forEach((p, i) => {
+    cur = i; md += `\n## ${title(p)}\n`;
+    ORDER.forEach(s => { const rows = PDM[s].filter(q => F(q.code).value !== undefined || (F(q.code).values || []).length); if (rows.length) md += `\n### ${T[lang][s]}\n\n` + rows.map(q => `- **${q[lang]}** ${[].concat(F(q.code).values || F(q.code).value).map(v => lab(q, v)).join(", ")}`).join("\n") + "\n"; });
+    if (advisor) { const fl = flags(); if (fl.length) md += `\n### Red flags\n\n` + fl.map(h => `- **${h.id}** ${CATALOG.find(r => r.id === h.id).name}`).join("\n") + "\n"; }
+  });
+  cur = keep; return md + "\n---\n*AIROI Framework · CC-BY-SA 4.0*\n";
+}
+$("expJson").onclick = () => dl("processes.json", JSON.stringify(envelope(), null, 2), "application/json");
+$("expMd").onclick = () => dl("processes.md", markdown(), "text/markdown");
+renderForm();
+</script>
+</body>
+</html>
