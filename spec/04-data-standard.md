@@ -91,7 +91,25 @@ Rules:
 
 Three integers, **sum exactly 100**, **no component 0** (see D2 discipline rules). Instruments must auto-normalize interactive input and refuse imports that violate the invariants.
 
-### 2.6 Skips
+### 2.6 Capacity level
+
+```json
+"DATA_ACCESS": { "value": 2, "confidence": "C", "note": "…" }
+```
+
+`value` is an integer 0–3 or the string `"na"`. A skipped item is omitted. (Reference instruments before v0.13 exported levels as strings; readers accept both.)
+
+### 2.7 Hypothesis and answer
+
+A prefill and an answer are different facts and never share a slot. `value` / `values` holds what the respondents answered; the advisor's prefill lives in **`hypothesis`** on the same field:
+
+```json
+"CHANGE_TOLERANCE": { "value": 2, "hypothesis": 4, "confidence": "B", "note": "…" }
+```
+
+`_meta.kind` says which file this is: `prefill` (a Hypothesis Pack: values are hypotheses) or `answers` (a session export). A file without `kind` that carries any `confidence` is read as `prefill`. Keeping both sides is what makes the hypothesis hit rate measurable at Recalibrate (Spec 09 §5).
+
+### 2.8 Skips
 
 A field the dossier could not address is either omitted or carried with `"confidence": "X"` and no `value`. Instruments render X-fields as open questions, never as empty answers.
 
@@ -146,7 +164,7 @@ Aggregated facilitation notes carry grade `A` by convention (they are advisor in
 The standard encodes the principle: an envelope containing `confidence`, `note`, or facilitation content is an **advisor-side artifact**. Instruments must implement two rendering modes:
 
 - **Advisor mode** — full render: values, grades, callouts, margin notes.
-- **Respondent mode** — clean render: no prefilled values, no grades, no callouts. Fields start empty.
+- **Respondent mode** — clean render: no prefilled values, no grades, no callouts. Fields start empty, also right after a Hypothesis Pack was imported.
 
 Any export intended for participants must pass through respondent mode. Publishing an advisor-mode render to the room is a P5 violation, not a formatting choice.
 
@@ -181,9 +199,14 @@ Shared enum sets used across instruments and artifacts. Semantics are defined in
 | **Oversight Modes** | `O1` human decides · `O2` human approves · `O3` human monitors · `O4` autonomous with tripwires | D4/D5 (EP-01/E1) |
 | **Action Levels** | `X0` inform · `X1` draft · `X2` act with approval · `X3` act within bounds | D4 §3, D5 Part 2 |
 | **Action reversibility** | `reversible` · `compensable` · `irreversible` | D4 §3 |
-| **Opportunity archetype** | `automation` · `augmentation` · `analytics` · `generation` · `agent` | D4 pool |
+| **Opportunity archetype** | `automation` · `augmentation` · `analytics` · `generation` · `agent` · `none` (rung A0) | D4 pool |
 | **Ambition match** | `strong` · `partial` · `none` | D4 §4 |
 | **Capacity grade** | `sufficient` · `gap_closable` · `insufficient` | D4 §4 |
+| **Commitment stage** | `K0` park · `K1` prove · `K2` pilot · `K3` operate | D5 Part 3 |
+| **Return form** | `cash` · `capacity` · `avoided_loss` | D4 §5 |
+| **Attribution method** | `randomized` · `comparison_group` · `trend_adjusted` · `before_after` · `self_reported` | Spec 09 §3 |
+| **Verdict** | `scale` · `continue` · `fix` · `stop` | Spec 09 §4 |
+| **Deviation cause** | `potential` · `match` · `capacity` · `execution` · `external` · `measurement` | Spec 09 §4 |
 | **AI Act class** | `prohibited` · `high_risk_annex_iii` · `high_risk_annex_i` · `transparency_art50` · `minimal` · `not_applicable` | D4 §3 |
 | **AI Act role** | `provider` · `deployer` · `both` · `not_applicable` | D4 §3 |
 | **Regulatory frames** (`REGULATORY_FRAMES`, multi) | `privacy` · `eu_ai_act_high_risk` · `eu_ai_act_general` · `ai_regulation_other` · `cyber` · `sectoral` · `esg` · `contractual` · `none` | instruments; RF-12, RF-13, RF-53 |
@@ -196,6 +219,32 @@ Validation additions:
 9. `stakes`, `action_level`, `oversight_mode`, `adaptation_rung`, `value_class`, `flow_state`, `ambition_match`, `capacity_grade`, `ai_act_class`, and `ai_act_role` values must come from the enum sets above.
 10. Every shortlisted opportunity in an envelope must carry `stakes`, `action_level`, and `oversight_mode`; instruments must refuse a Decide-stage export where any is missing (RF-32 fires otherwise). X2+ opportunities must also carry `action_reversibility` and `tool_reach`.
 11. Where `REGULATORY_FRAMES` includes an EU AI Act key (`eu_ai_act_high_risk` / `eu_ai_act_general`), every shortlisted opportunity must carry `ai_act_class` and `ai_act_role` (RF-52 fires otherwise).
+
+---
+
+## 10. The engagement file
+
+Session envelopes carry answers. The **engagement file** carries the case: everything from the validated vector to the last Return Record, in one JSON document per engagement. It is a normal envelope with additional top-level lists:
+
+| Key | Holds | Defined in |
+|---|---|---|
+| `_meta` | plus `tier`, `as_of` (the date rules are evaluated on), `currency`, `horizon_months`, `materiality`, `engagement_cost` | — |
+| `fields` | merged answers of the organization-level instruments | §2 |
+| `processes[]` | one entry per deep-dive, with its own `fields` | Spec 03/PDM |
+| `owners[]` | realization owners with flow state and the signals behind it | D3 |
+| `hypotheses[]` | dossier hypotheses with grade, source check, and outcome | D1 |
+| `opportunities[]` | the shortlist and the parked list, each with its Acceptance Card | D4, D5, Spec 06 §2.10 |
+| `register[]` | the AI Register | Spec 06 §2.11 |
+| `returns[]` | Return Records | Spec 09 §3 |
+| `flag_log[]` | how each red flag was resolved or why it is carried; later, whether it mattered | Spec 05 §7 |
+
+Formal definition: [`schema/engagement.schema.json`](../schema/engagement.schema.json). Every rule from RF-01 to RF-64 can be evaluated on this file:
+
+```
+node tools/airoi.mjs check examples/halden-valves/2-decide.json
+```
+
+The command exits with an error while any 🚩 flag is neither resolved nor carried. Net Potential, Fit class, and ranking are computed from the inputs and are not stored. The file is an advisor-side artifact (§6) and holds client data; it is never committed to a public repository.
 
 ---
 

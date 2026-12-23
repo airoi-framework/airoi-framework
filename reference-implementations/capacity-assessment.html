@@ -68,6 +68,7 @@
   .grade-chip.g-C { background: var(--grade-c); } .grade-chip.g-X { background: var(--grade-x); }
   body.advisor .prefill-note.filled { display: block; }
   body.advisor .grade-chip.filled { display: inline-block; }
+  body:not(.advisor) #flagsBox { display: none; }  /* flags are for the advisor, not the room (P6) */
   .margin-note { display: none; margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
   .margin-note label { font-size: 0.78rem; font-weight: 700; color: var(--warn); display: block; margin-bottom: 5px; }
   body.advisor .margin-note { display: block; }
@@ -184,9 +185,9 @@
 </section>
 
 <section class="block" id="s-d1">
-  <h2><span class="dom-tag">D1</span> <span data-en="Direction &amp; Accountability" data-sk="Smerovanie a zodpovednosť">…</span></h2>
+  <h2><span class="dom-tag">C1</span> <span data-en="Direction &amp; Accountability" data-sk="Smerovanie a zodpovednosť">…</span></h2>
   <p class="lead" data-en="NIST grounding: GOVERN 1–2 (policies, accountability) + GOVERN 4 (culture of risk communication)" data-sk="NIST ukotvenie: GOVERN 1–2 (policies, accountability) + GOVERN 4 (kultúra komunikácie rizík)">…</p>
-  <div class="q" data-field="VALUE_OWNERSHIP" data-type="capacity" data-domain="D1">
+  <div class="q" data-field="VALUE_OWNERSHIP" data-type="capacity" data-domain="C1">
     <label class="head"><span class="code-chip">VALUE_OWNERSHIP</span><span data-en="Value ownership" data-sk="Vlastníctvo hodnoty">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -197,7 +198,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="POLICY_GUARDRAILS" data-type="capacity" data-domain="D1">
+  <div class="q" data-field="POLICY_GUARDRAILS" data-type="capacity" data-domain="C1">
     <label class="head"><span class="code-chip">POLICY_GUARDRAILS</span><span data-en="Policy &amp; guardrails" data-sk="Politika a mantinely">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -208,7 +209,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="STRATEGY_LINKAGE" data-type="capacity" data-domain="D1">
+  <div class="q" data-field="STRATEGY_LINKAGE" data-type="capacity" data-domain="C1">
     <label class="head"><span class="code-chip">STRATEGY_LINKAGE</span><span data-en="Strategy linkage" data-sk="Väzba na stratégiu">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -219,7 +220,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="CHANGE_LEADERSHIP" data-type="capacity" data-domain="D1">
+  <div class="q" data-field="CHANGE_LEADERSHIP" data-type="capacity" data-domain="C1">
     <label class="head"><span class="code-chip">CHANGE_LEADERSHIP</span><span data-en="Change leadership &amp; track record" data-sk="Vedenie zmeny a história zmien">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -230,13 +231,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="2"><label data-en="Margin note — D1" data-sk="Margin note — D1">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="2"><label data-en="Margin note — C1" data-sk="Margin note — C1">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d2">
-  <h2><span class="dom-tag">D2</span> <span data-en="People &amp; Adoption" data-sk="Ľudia a adopcia">…</span></h2>
+  <h2><span class="dom-tag">C2</span> <span data-en="People &amp; Adoption" data-sk="Ľudia a adopcia">…</span></h2>
   <p class="lead" data-en="NIST grounding: GOVERN 2–3 (workforce, human–AI roles, GOVERN 3.2) + MAP 3.5 (human oversight)" data-sk="NIST ukotvenie: GOVERN 2–3 (workforce, roly človek–AI, GOVERN 3.2) + MAP 3.5 (ľudský dohľad)">…</p>
-  <div class="q" data-field="LITERACY_SKILLS" data-type="capacity" data-domain="D2">
+  <div class="q" data-field="LITERACY_SKILLS" data-type="capacity" data-domain="C2">
     <label class="head"><span class="code-chip">LITERACY_SKILLS</span><span data-en="Literacy &amp; skills" data-sk="Gramotnosť a zručnosti">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -247,7 +248,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="ADOPTION_INCENTIVES" data-type="capacity" data-domain="D2">
+  <div class="q" data-field="ADOPTION_INCENTIVES" data-type="capacity" data-domain="C2">
     <label class="head"><span class="code-chip">ADOPTION_INCENTIVES</span><span data-en="Adoption &amp; incentives" data-sk="Adopcia a motivácia">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -258,7 +259,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="SAFE_USE_CULTURE" data-type="capacity" data-domain="D2">
+  <div class="q" data-field="SAFE_USE_CULTURE" data-type="capacity" data-domain="C2">
     <label class="head"><span class="code-chip">SAFE_USE_CULTURE</span><span data-en="Safe-use culture" data-sk="Kultúra bezpečného použitia">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -269,13 +270,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="3"><label data-en="Margin note — D2" data-sk="Margin note — D2">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="3"><label data-en="Margin note — C2" data-sk="Margin note — C2">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d3">
-  <h2><span class="dom-tag">D3</span> <span data-en="Data Readiness" data-sk="Dátová pripravenosť">…</span></h2>
+  <h2><span class="dom-tag">C3</span> <span data-en="Data Readiness" data-sk="Dátová pripravenosť">…</span></h2>
   <p class="lead" data-en="NIST grounding: MAP (context, data) + MEASURE (privacy-enhanced)" data-sk="NIST ukotvenie: MAP (context, data) + MEASURE (privacy-enhanced)">…</p>
-  <div class="q" data-field="DATA_ACCESS" data-type="capacity" data-domain="D3">
+  <div class="q" data-field="DATA_ACCESS" data-type="capacity" data-domain="C3">
     <label class="head"><span class="code-chip">DATA_ACCESS</span><span data-en="Availability &amp; access" data-sk="Dostupnosť a prístup">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -286,7 +287,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="DATA_STEWARDSHIP" data-type="capacity" data-domain="D3">
+  <div class="q" data-field="DATA_STEWARDSHIP" data-type="capacity" data-domain="C3">
     <label class="head"><span class="code-chip">DATA_STEWARDSHIP</span><span data-en="Quality &amp; stewardship" data-sk="Kvalita a stewardship">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -297,7 +298,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="DATA_PROTECTION" data-type="capacity" data-domain="D3">
+  <div class="q" data-field="DATA_PROTECTION" data-type="capacity" data-domain="C3">
     <label class="head"><span class="code-chip">DATA_PROTECTION</span><span data-en="Protection &amp; privacy" data-sk="Ochrana a súkromie">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -308,13 +309,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="4"><label data-en="Margin note — D3" data-sk="Margin note — D3">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="4"><label data-en="Margin note — C3" data-sk="Margin note — C3">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d4">
-  <h2><span class="dom-tag">D4</span> <span data-en="Delivery &amp; Integration" data-sk="Doručovanie a integrácia">…</span></h2>
+  <h2><span class="dom-tag">C4</span> <span data-en="Delivery &amp; Integration" data-sk="Doručovanie a integrácia">…</span></h2>
   <p class="lead" data-en="NIST grounding: MAP (system context) + MANAGE (deployment)" data-sk="NIST ukotvenie: MAP (system context) + MANAGE (deployment)">…</p>
-  <div class="q" data-field="DEV_PRACTICE" data-type="capacity" data-domain="D4">
+  <div class="q" data-field="DEV_PRACTICE" data-type="capacity" data-domain="C4">
     <label class="head"><span class="code-chip">DEV_PRACTICE</span><span data-en="Development practice" data-sk="Vývojová prax">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -325,7 +326,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="DEPLOYMENT_RELEASE" data-type="capacity" data-domain="D4">
+  <div class="q" data-field="DEPLOYMENT_RELEASE" data-type="capacity" data-domain="C4">
     <label class="head"><span class="code-chip">DEPLOYMENT_RELEASE</span><span data-en="Deployment &amp; release" data-sk="Nasadzovanie a release">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -336,7 +337,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="PROCESS_INTEGRATION" data-type="capacity" data-domain="D4">
+  <div class="q" data-field="PROCESS_INTEGRATION" data-type="capacity" data-domain="C4">
     <label class="head"><span class="code-chip">PROCESS_INTEGRATION</span><span data-en="Process integration" data-sk="Procesná integrácia">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -347,13 +348,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="5"><label data-en="Margin note — D4" data-sk="Margin note — D4">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="5"><label data-en="Margin note — C4" data-sk="Margin note — C4">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d5">
-  <h2><span class="dom-tag">D5</span> <span data-en="Trust &amp; Control" data-sk="Dôvera a kontrola">…</span></h2>
+  <h2><span class="dom-tag">C5</span> <span data-en="Trust &amp; Control" data-sk="Dôvera a kontrola">…</span></h2>
   <p class="lead" data-en="NIST grounding: MAP (risk identification) + MEASURE (trustworthiness evaluation)" data-sk="NIST ukotvenie: MAP (risk identification) + MEASURE (trustworthiness evaluation)">…</p>
-  <div class="q" data-field="RISK_IDENTIFICATION" data-type="capacity" data-domain="D5">
+  <div class="q" data-field="RISK_IDENTIFICATION" data-type="capacity" data-domain="C5">
     <label class="head"><span class="code-chip">RISK_IDENTIFICATION</span><span data-en="Risk identification" data-sk="Identifikácia rizík">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -364,7 +365,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="VALIDATION_TESTING" data-type="capacity" data-domain="D5">
+  <div class="q" data-field="VALIDATION_TESTING" data-type="capacity" data-domain="C5">
     <label class="head"><span class="code-chip">VALIDATION_TESTING</span><span data-en="Validation &amp; testing" data-sk="Validácia a testovanie">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -375,7 +376,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="TRANSPARENCY_RECOURSE" data-type="capacity" data-domain="D5">
+  <div class="q" data-field="TRANSPARENCY_RECOURSE" data-type="capacity" data-domain="C5">
     <label class="head"><span class="code-chip">TRANSPARENCY_RECOURSE</span><span data-en="Transparency &amp; recourse" data-sk="Transparentnosť a náprava">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -386,13 +387,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="6"><label data-en="Margin note — D5" data-sk="Margin note — D5">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="6"><label data-en="Margin note — C5" data-sk="Margin note — C5">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d6">
-  <h2><span class="dom-tag">D6</span> <span data-en="Operations &amp; Learning" data-sk="Prevádzka a učenie">…</span></h2>
+  <h2><span class="dom-tag">C6</span> <span data-en="Operations &amp; Learning" data-sk="Prevádzka a učenie">…</span></h2>
   <p class="lead" data-en="NIST grounding: MANAGE 4 (monitoring) + MANAGE 3 / GOVERN 6 (third parties) + GOVERN 1.7 (decommissioning)" data-sk="NIST ukotvenie: MANAGE 4 (monitoring) + MANAGE 3 / GOVERN 6 (tretie strany) + GOVERN 1.7 (vyraďovanie)">…</p>
-  <div class="q" data-field="MONITORING_INCIDENTS" data-type="capacity" data-domain="D6">
+  <div class="q" data-field="MONITORING_INCIDENTS" data-type="capacity" data-domain="C6">
     <label class="head"><span class="code-chip">MONITORING_INCIDENTS</span><span data-en="Monitoring &amp; incidents" data-sk="Monitoring a incidenty">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -403,7 +404,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="THIRD_PARTIES" data-type="capacity" data-domain="D6">
+  <div class="q" data-field="THIRD_PARTIES" data-type="capacity" data-domain="C6">
     <label class="head"><span class="code-chip">THIRD_PARTIES</span><span data-en="Third parties" data-sk="Tretie strany">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -414,7 +415,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="CONTINUOUS_LEARNING" data-type="capacity" data-domain="D6">
+  <div class="q" data-field="CONTINUOUS_LEARNING" data-type="capacity" data-domain="C6">
     <label class="head"><span class="code-chip">CONTINUOUS_LEARNING</span><span data-en="Continuous learning" data-sk="Kontinuálne učenie">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -425,13 +426,13 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="7"><label data-en="Margin note — D6" data-sk="Margin note — D6">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="7"><label data-en="Margin note — C6" data-sk="Margin note — C6">…</label><textarea></textarea></div>
 </section>
 
 <section class="block" id="s-d7">
-  <h2><span class="dom-tag">D7</span> <span data-en="Agency &amp; Control" data-sk="Agentnosť a kontrola">…</span></h2>
+  <h2><span class="dom-tag">C7</span> <span data-en="Agency &amp; Control" data-sk="Agentnosť a kontrola">…</span></h2>
   <p class="lead" data-en="Rate wherever AI agents are in scope: in full at action level X2+; only AGENT_IDENTITY and ACTION_TRACEABILITY where agents only read or draft (X0/X1); with no agents in scope, mark the whole domain N/A. NIST grounding: GOVERN 3.2 + MAP 3.5 + MANAGE 2.4; agentic specifics: OWASP Agentic Top 10 (2026)" data-sk="Hodnoťte všade, kde sú v rozsahu AI agenti: celú doménu pri úrovni akcie X2+; len AGENT_IDENTITY a ACTION_TRACEABILITY, ak agenti iba čítajú alebo pripravujú návrhy (X0/X1); bez agentov v rozsahu označte celú doménu N/A. NIST ukotvenie: GOVERN 3.2 + MAP 3.5 + MANAGE 2.4; agentné špecifiká: OWASP Agentic Top 10 (2026)">…</p>
-  <div class="q" data-field="AGENT_IDENTITY" data-type="capacity" data-domain="D7">
+  <div class="q" data-field="AGENT_IDENTITY" data-type="capacity" data-domain="C7">
     <label class="head"><span class="code-chip">AGENT_IDENTITY</span><span data-en="Agent identity &amp; privilege" data-sk="Identita a oprávnenia agentov">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -442,7 +443,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="ACTION_BOUNDS" data-type="capacity" data-domain="D7">
+  <div class="q" data-field="ACTION_BOUNDS" data-type="capacity" data-domain="C7">
     <label class="head"><span class="code-chip">ACTION_BOUNDS</span><span data-en="Action bounds &amp; interruption" data-sk="Ohraničenie akcií a prerušenie">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -453,7 +454,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="q" data-field="ACTION_TRACEABILITY" data-type="capacity" data-domain="D7">
+  <div class="q" data-field="ACTION_TRACEABILITY" data-type="capacity" data-domain="C7">
     <label class="head"><span class="code-chip">ACTION_TRACEABILITY</span><span data-en="Action traceability" data-sk="Sledovateľnosť akcií">…</span><span class="grade-chip"></span></label>
     <div class="cap-grid">
       <div class="cap-card" data-v="0"><span class="cap-badge b0">L0</span><span class="cap-text" data-en="Not in place — no practice or awareness in this area." data-sk="Nie je zavedené — žiadna prax ani povedomie v tejto oblasti.">…</span></div>
@@ -464,7 +465,7 @@
     </div>
     <div class="prefill-note" contenteditable="true"></div>
   </div>
-  <div class="margin-note" data-note="8"><label data-en="Margin note — D7" data-sk="Margin note — D7">…</label><textarea></textarea></div>
+  <div class="margin-note" data-note="8"><label data-en="Margin note — C7" data-sk="Margin note — C7">…</label><textarea></textarea></div>
 </section>
 
 <!-- ═══ 9 · RESULTS ═══ -->
@@ -495,7 +496,7 @@
 
 <script>
 "use strict";
-const ACM = [{"id": "D1", "en": "Direction & Accountability", "sk": "Smerovanie a zodpovednosť", "subs": ["VALUE_OWNERSHIP", "POLICY_GUARDRAILS", "STRATEGY_LINKAGE", "CHANGE_LEADERSHIP"]}, {"id": "D2", "en": "People & Adoption", "sk": "Ľudia a adopcia", "subs": ["LITERACY_SKILLS", "ADOPTION_INCENTIVES", "SAFE_USE_CULTURE"]}, {"id": "D3", "en": "Data Readiness", "sk": "Dátová pripravenosť", "subs": ["DATA_ACCESS", "DATA_STEWARDSHIP", "DATA_PROTECTION"]}, {"id": "D4", "en": "Delivery & Integration", "sk": "Doručovanie a integrácia", "subs": ["DEV_PRACTICE", "DEPLOYMENT_RELEASE", "PROCESS_INTEGRATION"]}, {"id": "D5", "en": "Trust & Control", "sk": "Dôvera a kontrola", "subs": ["RISK_IDENTIFICATION", "VALIDATION_TESTING", "TRANSPARENCY_RECOURSE"]}, {"id": "D6", "en": "Operations & Learning", "sk": "Prevádzka a učenie", "subs": ["MONITORING_INCIDENTS", "THIRD_PARTIES", "CONTINUOUS_LEARNING"]}, {"id": "D7", "en": "Agency & Control", "sk": "Agentnosť a kontrola", "subs": ["AGENT_IDENTITY", "ACTION_BOUNDS", "ACTION_TRACEABILITY"]}];
+const ACM = [{"id": "C1", "en": "Direction & Accountability", "sk": "Smerovanie a zodpovednosť", "subs": ["VALUE_OWNERSHIP", "POLICY_GUARDRAILS", "STRATEGY_LINKAGE", "CHANGE_LEADERSHIP"]}, {"id": "C2", "en": "People & Adoption", "sk": "Ľudia a adopcia", "subs": ["LITERACY_SKILLS", "ADOPTION_INCENTIVES", "SAFE_USE_CULTURE"]}, {"id": "C3", "en": "Data Readiness", "sk": "Dátová pripravenosť", "subs": ["DATA_ACCESS", "DATA_STEWARDSHIP", "DATA_PROTECTION"]}, {"id": "C4", "en": "Delivery & Integration", "sk": "Doručovanie a integrácia", "subs": ["DEV_PRACTICE", "DEPLOYMENT_RELEASE", "PROCESS_INTEGRATION"]}, {"id": "C5", "en": "Trust & Control", "sk": "Dôvera a kontrola", "subs": ["RISK_IDENTIFICATION", "VALIDATION_TESTING", "TRANSPARENCY_RECOURSE"]}, {"id": "C6", "en": "Operations & Learning", "sk": "Prevádzka a učenie", "subs": ["MONITORING_INCIDENTS", "THIRD_PARTIES", "CONTINUOUS_LEARNING"]}, {"id": "C7", "en": "Agency & Control", "sk": "Agentnosť a kontrola", "subs": ["AGENT_IDENTITY", "ACTION_BOUNDS", "ACTION_TRACEABILITY"]}];
 const LS_KEY = "airoi_capacity_v1";
 const LANG_KEY = "airoi_lang";
 let S = {};
@@ -503,13 +504,59 @@ let META = { grades: {}, notes: {}, margins: {} };
 try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); S = o.S || {}; META = o.META || META; } } catch (e) {}
 const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify({ S, META })); } catch (e) {} };
 
+
+/* Hypothesis and answer never share a slot (Spec 04 §2.7): a prefill goes to
+   META.hyp and is shown in advisor mode only; S holds what the room answered. */
+const esc = t => String(t ?? "").replace(/[&<>"']/g, ch => "&#" + ch.charCodeAt(0) + ";");
+META.hyp = META.hyp || {}; META.extra = META.extra || {}; META.meta = META.meta || {};
+const GRADES = ["A", "B", "C", "X"];
+function hypText(code) {
+  const h = META.hyp[code]; if (h === undefined) return "";
+  if (h && typeof h === "object" && !Array.isArray(h)) return ` · ${h.sustain}/${h.scale}/${h.shift}`;
+  const q = document.querySelector(`.q[data-field="${code}"]`);
+  return " · " + [].concat(h).map(v => {
+    const o = q && q.dataset.type !== "capacity" && Array.from(q.querySelectorAll(".opt")).find(x => x.dataset.v === String(v));
+    return o ? (o.querySelector("b") || o).textContent.trim() : (q && q.dataset.type === "capacity" && v !== "na" ? "L" + v : v);
+  }).join(", ");
+}
+function paintHypotheses() {
+  document.querySelectorAll(".q[data-field]").forEach(q => {
+    const code = q.dataset.field, chip = q.querySelector(".grade-chip"), g = META.grades[code];
+    if (chip && (g || META.hyp[code] !== undefined)) { chip.textContent = (g || "?") + hypText(code); chip.className = "grade-chip filled g-" + (g || "X"); }
+  });
+}
+function readEnvelope(env) {
+  if (!env.fields) throw new Error("no fields");
+  const m = env._meta || {};
+  if (m.schema_version !== undefined && Math.floor(m.schema_version) > 1) throw new Error("schema version " + m.schema_version + " is newer than this instrument");
+  const graded = Object.values(env.fields).some(f => f && f.confidence);
+  let kind = m.kind;
+  if (!kind) kind = !graded ? "answers" : confirm(lang === "sk"
+    ? "Súbor neuvádza, čo obsahuje. OK = hypotézy poradcu (respondent ich neuvidí). Zrušiť = odpovede zo session."
+    : "The file does not say what it holds. OK = advisor hypotheses (hidden from respondents). Cancel = session answers.") ? "prefill" : "answers";
+  Object.entries(env.fields).forEach(([code, f]) => {
+    const q = document.querySelector(`.q[data-field="${code}"]`);
+    if (!q) { META.extra[code] = f; return; }              /* unknown fields survive re-export */
+    const type = q.dataset.type;
+    let v = f.values !== undefined ? f.values : typeof f.sustain === "number" ? { sustain: f.sustain, scale: f.scale, shift: f.shift } : f.value;
+    if (type === "vector" && v && !([v.sustain, v.scale, v.shift].every(n => Number.isInteger(n) && n > 0) && v.sustain + v.scale + v.shift === 100)) throw new Error("AMBITION_VECTOR must be three integers above 0 that sum to 100");
+    if (type === "capacity" && v !== undefined) v = String(v);
+    if (v !== undefined) { if (kind === "prefill") META.hyp[code] = v; else S[code] = v; }
+    if (f.hypothesis !== undefined) META.hyp[code] = f.hypothesis;
+    if (GRADES.includes(f.confidence)) META.grades[code] = f.confidence;
+    if (f.note) META.notes[code] = f.note;
+  });
+  META.meta = { engagement: m.engagement };
+  if (m.margins) META.margins = { ...META.margins, ...m.margins };
+}
+
 /* i18n */
 let lang = localStorage.getItem(LANG_KEY) || "en";
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-en]").forEach(el => { const t = el.dataset[lang]; if (t) el.innerHTML = t; });
   document.getElementById("langBtn").textContent = lang === "en" ? "SK" : "EN";
-  renderResults();
+  renderResults(); paintHypotheses();
 }
 document.getElementById("langBtn").onclick = () => { lang = lang === "en" ? "sk" : "en"; localStorage.setItem(LANG_KEY, lang); applyLang(); };
 
@@ -557,9 +604,8 @@ document.querySelectorAll(".q[data-field]").forEach(q => {
     if (META.notes[code]) { note.textContent = META.notes[code]; note.classList.add("filled"); }
     note.addEventListener("input", () => { META.notes[code] = note.textContent; save(); });
   }
-  const chip = q.querySelector(".grade-chip");
-  if (chip && META.grades[code]) { chip.textContent = META.grades[code]; chip.className = "grade-chip filled g-" + META.grades[code]; }
 });
+paintHypotheses();
 document.querySelectorAll(".margin-note").forEach(m => {
   const id = m.dataset.note, ta = m.querySelector("textarea");
   if (META.margins[id]) ta.value = META.margins[id];
@@ -612,10 +658,10 @@ function redFlags() {
   const sub = code => classify(S[code]);
   const D = (id) => byId[id] && byId[id].avg;
 
-  if (D("D4") !== null && D("D1") !== null && D("D4") >= 2 && (D("D4") - D("D1")) >= 1)
+  if (D("C4") !== null && D("C1") !== null && D("C4") >= 2 && (D("C4") - D("C1")) >= 1)
     add("RF-10", "Delivery & Integration is well ahead of Direction & Accountability — shipping without policy.", "Delivery & Integration výrazne predbieha Direction & Accountability — nasadzuje sa bez politiky.");
   const vt = sub("VALIDATION_TESTING");
-  if (D("D4") !== null && D("D4") >= 2 && vt.kind === "level" && vt.n <= 1)
+  if (D("C4") !== null && D("C4") >= 2 && vt.kind === "level" && vt.n <= 1)
     add("RF-11", "Delivery maturity high while validation & testing is low — untested production AI.", "Delivery zrelosť vysoká pri nízkej validácii a testovaní — netestovaná produkčná AI.");
   const dp = sub("DATA_PROTECTION");
   if (dp.kind === "level" && dp.n <= 1 && (S.REGULATORY_FRAMES || []).includes("privacy"))
@@ -627,9 +673,11 @@ function redFlags() {
   const lit = sub("LITERACY_SKILLS");
   if ((RFR.includes("eu_ai_act_high_risk") || RFR.includes("eu_ai_act_general")) && lit.kind === "level" && lit.n <= 1)
     add("RF-53", "AI literacy weak while the EU AI Act applies — Art. 4 literacy measures belong in the first horizon.", "Slabá AI gramotnosť pri platnom EU AI Act — opatrenia podľa čl. 4 patria do prvého horizontu.");
-  if ((S.AI_ARCHETYPES || []).includes("agent") && (D("D7") === null || D("D7") < 2 || (D("D5") !== null && D("D5") < 2) || (D("D6") !== null && D("D6") < 2)))
-    add("RF-43", "Agents in use while Agency & Control (D7), Trust & Control (D5) or Operations (D6) is below Established — or D7 not rated.", "Používajú sa agenti, no Agentnosť a kontrola (D7), Dôvera a kontrola (D5) alebo Prevádzka (D6) je pod úrovňou Established — alebo D7 nie je hodnotená.");
-  if (D("D6") !== null && D("D6") < 1.5 && S.AI_FOOTPRINT === "organization_wide")
+  /* Prerequisite at 2: average, everything assessed, nothing below the floor (Spec 03/ACM §5). */
+  const holds2 = (id, floor) => { const d = ACM.find(q => q.id === id), l = d.subs.map(code => classify(S[code])); return D(id) !== null && D(id) >= 2 && l.every(q => q.kind === "level" ? q.n >= floor : q.kind === "na" && floor < 2); };
+  if ((S.AI_ARCHETYPES || []).includes("agent") && !(holds2("C5", 1) && holds2("C6", 1) && holds2("C7", 2)))
+    add("RF-43", "Agents in use while Agency & Control (C7), Trust & Control (C5) or Operations (C6) is below Established — or a floor is not met.", "Používajú sa agenti, no Agentnosť a kontrola (C7), Dôvera a kontrola (C5) alebo Prevádzka (C6) je pod úrovňou Established — alebo nie je splnené minimum.");
+  if (D("C6") !== null && D("C6") < 1.5 && S.AI_FOOTPRINT === "organization_wide")
     add("RF-14", "Operations & Learning low with an organization-wide AI footprint — incident exposure.", "Nízka Operations & Learning pri celoorganizačnom AI footprinte — incidentná expozícia.");
   const avgs = per.filter(x => x.avg !== null).map(x => x.avg);
   if (avgs.length >= 4) {
@@ -685,31 +733,25 @@ document.getElementById("importFile").addEventListener("change", ev => {
   const rd = new FileReader();
   rd.onload = () => {
     try {
-      const env = JSON.parse(rd.result);
-      if (!env.fields) throw new Error("no fields");
-      Object.entries(env.fields).forEach(([code, f]) => {
-        if (f.values !== undefined) S[code] = f.values;
-        else if (f.value !== undefined) S[code] = String(f.value);
-        if (f.confidence) META.grades[code] = f.confidence;
-        if (f.note) META.notes[code] = f.note;
-      });
-      if (env._meta && env._meta.margins) META.margins = { ...META.margins, ...env._meta.margins };
+      readEnvelope(JSON.parse(rd.result));
       save(); location.reload();
     } catch (e) { alert("Invalid envelope: " + e.message); }
   };
   rd.readAsText(file);
 });
 function buildEnvelope() {
-  const fields = {};
+  const fields = { ...META.extra };
   document.querySelectorAll(".q[data-field]").forEach(q => {
     const code = q.dataset.field, type = q.dataset.type, f = {};
     if (type === "multi") { if (Array.isArray(S[code]) && S[code].length) f.values = S[code]; }
-    else if (S[code] !== undefined && S[code] !== "") f.value = S[code];
+    else if (S[code] !== undefined && S[code] !== "") f.value = type === "capacity" && S[code] !== "na" ? Number(S[code]) : S[code];
+    if (!document.body.classList.contains("advisor")) { if (Object.keys(f).length) fields[code] = f; return; }  /* respondent export is clean (Spec 04 §6) */
+    if (META.hyp[code] !== undefined) f.hypothesis = META.hyp[code];
     if (META.grades[code]) f.confidence = META.grades[code];
     if (META.notes[code]) f.note = META.notes[code];
     if (Object.keys(f).length) fields[code] = f;
   });
-  return { _meta: { schema_version: 1, instrument: "capacity-assessment", model: "ACM-0.2", generated: new Date().toISOString(), margins: META.margins }, fields };
+  return { _meta: { schema_version: 1, kind: "answers", engagement: META.meta.engagement || (S.ORG_NAME || "org").toLowerCase().replace(/[^a-z0-9]+/g, "-"), stage: "field-sessions", instrument: "capacity-assessment", model: "ACM-0.3", generated: new Date().toISOString(), margins: document.body.classList.contains("advisor") ? META.margins : {} }, fields };
 }
 function dl(name, text, mime) {
   const b = new Blob([text], { type: mime }), u = URL.createObjectURL(b), a = document.createElement("a");
@@ -738,16 +780,16 @@ function buildMarkdown() {
     if (x.l0) meta.push(`${x.l0}× L0`); if (x.na) meta.push(`${x.na}× N/A`); if (x.skip) meta.push(`${x.skip}× skip`);
     md += `| ${x.id} ${sk ? x.sk : x.en} | ${x.avg !== null ? x.avg.toFixed(2) : "—"} | ${x.avg !== null ? levelName(x.avg, sk) : "—"} | ${meta.join(", ")} |\n`;
   });
-  md += `\n## Red flags\n\n` + (flags.length ? flags.map(x => `- **${x.id}** — ${x.txt}`).join("\n") : (sk ? "_Žiadne._" : "_None._")) + "\n";
+  if (document.body.classList.contains("advisor")) md += `\n## Red flags\n\n` + (flags.length ? flags.map(x => `- **${x.id}** — ${x.txt}`).join("\n") : (sk ? "_Žiadne._" : "_None._")) + "\n";
   md += `\n## ${sk ? "Odpovede per sub-kapacita" : "Per-sub-capacity answers"}\n\n| Sub-capacity | Level |\n|---|---|\n`;
   ACM.forEach(d => d.subs.forEach(code => {
     const c = classify(S[code]);
     let v = c.kind === "level" ? `L${c.n}` : c.kind === "na" ? "N/A" : "—";
     md += `| ${code} · ${subLabel(code)} | ${v} |\n`;
   }));
-  const margins = Object.entries(META.margins).filter(([, t]) => t && t.trim());
+  const margins = document.body.classList.contains("advisor") ? Object.entries(META.margins).filter(([, t]) => t && t.trim()) : [];
   if (margins.length) { md += `\n## Margin notes\n\n`; margins.forEach(([id, t]) => md += `**Section ${id}:** ${t.trim()}\n\n`); }
-  md += `\n---\n*AIROI Framework reference implementation · AIROI Capacity Model (ACM) v0.1 · CC-BY-SA 4.0*\n`;
+  md += `\n---\n*AIROI Framework reference implementation · AIROI Capacity Model (ACM) v0.3 · CC-BY-SA 4.0*\n`;
   return md;
 }
 function exportMarkdown() { dl(`capacity_${(S.ORG_NAME || "org").replace(/\s+/g, "_")}.md`, buildMarkdown(), "text/markdown"); }

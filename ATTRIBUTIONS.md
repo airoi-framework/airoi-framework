@@ -8,6 +8,7 @@ AIROI Framework builds on external works in two distinct ways. This document is 
 
 - **How we use it:** The **AIROI Capacity Model (ACM)** — the framework's organizational AI capacity model — is original AIROI work *grounded in* the AI RMF: its coverage is cross-walked to the AI RMF functions (GOVERN / MAP / MEASURE / MANAGE) and trustworthiness characteristics so that an ACM assessment supports AI RMF-aligned conversations. No AI RMF text is reproduced; NIST publications are U.S. public domain in any case.
 - **Source:** <https://www.nist.gov/itl/ai-risk-management-framework>
+- **Successor in draft:** NIST SI RMF 2.0, initial public draft SP 2400-101 (9 December 2026; comments until 8 February 2027), <https://www.nist.gov/itl/si-risk-management-framework>. Tracked; AI RMF 1.0 remains the grounding until the final version.
 - **Note:** Mention of NIST is grounding, not endorsement.
 
 ### NIST AI 600-1 — Generative AI Profile
@@ -15,7 +16,7 @@ AIROI Framework builds on external works in two distinct ways. This document is 
 - **How we use it:** As the AI RMF companion profile for generative AI; opportunities of the `generation` and `agent` archetypes are cross-checked against its risk list. No text reproduced (U.S. public domain).
 - **Source:** <https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence>
 
-### Agentic AI references (grounding for ACM D7 and the action axis)
+### Agentic AI references (grounding for ACM C7 and the action axis)
 
 - **OWASP Top 10 for Agentic Applications (2026)** and **OWASP Top 10 for LLM Applications (2026)** — external risk catalogs referenced for security assessment of AI that acts (RF-45, RF-46). Not reproduced. <https://genai.owasp.org/>
 - **MITRE ATLAS** — adversarial threat landscape for AI systems, incl. agentic techniques; referenced, not reproduced. <https://atlas.mitre.org/>
@@ -57,6 +58,9 @@ Everything not listed above is original work by the AIROI Framework contributors
 - The Red-Flag Catalog (cross-check rules across ambition, capability, investment, and maturity signals)
 - The advisor ∥ AI co-analyst parallel report-drafting pattern and its operating rules
 - The Return Equation with per-opportunity Fit (ambition match × capacity), the Adaptation Ladder (A0–A5), the action axis (X0–X3), the Stakes Ladder and Oversight Modes with the proportionality rule, Acceptance Cards, and the AI Register
-- The AIROI Capacity Model (ACM), including domain D7 Agency & Control
+- The AIROI Capacity Model (ACM), including domain C7 Agency & Control
 - The process deep-dive instrument (maturity dimensions + technology deep-dive, pain points, motivations)
+- Commitment stages (K0–K3), net Potential with separate return forms, and the sub-capacity floors
+- The Realize & Recalibrate protocol (Spec 09): Return Record, attribution ceilings, verdicts and causes, recalibration arithmetic
+- The engagement file schema, the rule engine, and the Decision Workbench
 - Adoption tiers and quality gates

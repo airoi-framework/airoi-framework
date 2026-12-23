@@ -1,0 +1,586 @@
+{
+ "catalog_version": 5,
+ "license": "CC-BY-SA-4.0",
+ "note": "Source of truth for Spec 05. Run `node tools/build.mjs` after editing.",
+ "rules": [
+  {
+   "id": "RF-01",
+   "name": "Ambition × uncertainty mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "Shift > 30 while tolerance for uncertainty is low",
+   "action": "validate readiness to operate under uncertainty; apply Realism Rule (move Shift → Scale) if unresolved",
+   "test": "Shift > 30 and `UNCERTAINTY_TOLERANCE` ≤ 2"
+  },
+  {
+   "id": "RF-02",
+   "name": "Ambition × leadership split",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "high Shift while leadership direction is actively contested",
+   "action": "clarify agenda ownership; polarization itself is a finding — do not average it away",
+   "test": "Shift > 30 and `LEADERSHIP_ALIGNMENT` = `contested`"
+  },
+  {
+   "id": "RF-03",
+   "name": "Ambition × momentum mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "high Shift in a self-declared stable, no-pressure situation",
+   "action": "interrogate the rationale; ambition without pressure rarely gets funded",
+   "test": "Shift > 30 and `CHANGE_MOMENTUM` = `stable`"
+  },
+  {
+   "id": "RF-04",
+   "name": "Ambition × capacity mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "Scale + Shift high while foundational capability (data readiness, governance) is low",
+   "action": "foundation-first sequencing; re-cut the roadmap",
+   "test": "Scale + Shift > 60 and (C1 < 1.0 or C3 < 1.0; without ACM data, `DATA_MATURITY` ≤ 2)"
+  },
+  {
+   "id": "RF-05",
+   "name": "Horizon mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "high Shift with expectation of measurable results within a quarter",
+   "action": "reset expectations or reduce Shift; structural change has structural timelines",
+   "test": "Shift > 30 and `RESULT_HORIZON` = `1-3m`"
+  },
+  {
+   "id": "RF-06",
+   "name": "Track-record mismatch",
+   "stage": "align",
+   "severity": "advisory",
+   "trigger": "high Shift while the last major change initiative visibly under-delivered",
+   "action": "strengthen delivery capability before structural ambition",
+   "test": "Shift > 30 and `LAST_INITIATIVE_LESSON` = `learning`"
+  },
+  {
+   "id": "RF-07",
+   "name": "Investment × ambition mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "combined change ambition high while investment willingness is minimal",
+   "action": "one of the two is wrong — resolve before Decide",
+   "test": "Scale + Shift > 60 and `INVESTMENT_RANGE` = `minimal`"
+  },
+  {
+   "id": "RF-08",
+   "name": "Posture × ambition mismatch",
+   "stage": "align",
+   "severity": "critical",
+   "trigger": "protect-the-base budget posture with high Scale/Shift ambition",
+   "action": "reconcile posture and ambition with the Sponsor",
+   "test": "Scale + Shift > 60 and `INVESTMENT_POSTURE` = `protect`"
+  },
+  {
+   "id": "RF-09",
+   "name": "Existential signal without Shift",
+   "stage": "align",
+   "severity": "advisory",
+   "trigger": "leadership flags existential/strategic threat while Shift is low",
+   "action": "probe: threat unowned, or threat overstated?",
+   "test": "`OPPORTUNITIES_AT_STAKE` includes `reinvention` and Shift < 15"
+  },
+  {
+   "id": "RF-10",
+   "name": "Governance gap",
+   "stage": "assess",
+   "severity": "critical",
+   "trigger": "implementation/deployment maturity substantially ahead of governance maturity",
+   "action": "shipping without policy — governance catch-up enters the roadmap's first horizon",
+   "test": "C4 ≥ 2.0 and C4 − C1 ≥ 1.0"
+  },
+  {
+   "id": "RF-11",
+   "name": "Deploy without verification",
+   "stage": "assess",
+   "severity": "critical",
+   "trigger": "implementation maturity substantially ahead of verification/testing maturity",
+   "action": "untested production AI — verification enters the first horizon",
+   "test": "C4 ≥ 2.0 and `VALIDATION_TESTING` ≤ L1"
+  },
+  {
+   "id": "RF-12",
+   "name": "Privacy gap under privacy regime",
+   "stage": "assess",
+   "severity": "critical",
+   "trigger": "privacy maturity low while privacy regulation applies",
+   "action": "compliance risk — legal exposure precedes any new AI initiative",
+   "test": "`DATA_PROTECTION` ≤ L1 and `REGULATORY_FRAMES` includes `privacy`"
+  },
+  {
+   "id": "RF-13",
+   "name": "Responsibility gap under high-risk AI regulation",
+   "stage": "assess",
+   "severity": "critical",
+   "trigger": "Trust & Control (ACM C5) low while high-risk AI obligations apply (`REGULATORY_FRAMES` includes `eu_ai_act_high_risk` or equivalent AI-specific regulation)",
+   "action": "same treatment as RF-12. Obligations that reach almost every EU organization (Art. 4 literacy, Art. 50 transparency) do not trigger RF-13 — see RF-53",
+   "test": "`TRANSPARENCY_RECOURSE` or `RISK_IDENTIFICATION` ≤ L1 and `REGULATORY_FRAMES` includes `eu_ai_act_high_risk` or `ai_regulation_other`"
+  },
+  {
+   "id": "RF-14",
+   "name": "Operations gap at scale",
+   "stage": "assess",
+   "severity": "critical",
+   "trigger": "operations maturity low while AI is already deployed organization-wide",
+   "action": "incident exposure — operational controls before expansion",
+   "test": "C6 < 1.5 and `AI_FOOTPRINT` = `organization_wide`"
+  },
+  {
+   "id": "RF-15",
+   "name": "Lopsided maturity",
+   "stage": "assess",
+   "severity": "advisory",
+   "trigger": "high variance across maturity domains",
+   "action": "roadmap must coordinate progression, not only fix the weakest domain",
+   "test": "variance of domain averages > 0.6, at least 4 domains rated"
+  },
+  {
+   "id": "RF-16",
+   "name": "Foundational maturity",
+   "stage": "assess",
+   "severity": "advisory",
+   "trigger": "overall maturity very low across most domains",
+   "action": "a strategic program is needed, not point fixes — reflect in tier/scope conversation",
+   "test": "overall average < 0.8, at least 4 domains rated"
+  },
+  {
+   "id": "RF-17",
+   "name": "Inconsistent self-image",
+   "stage": "assess",
+   "severity": "advisory",
+   "trigger": "high self-assessed maturity while no *sanctioned* AI is in production use",
+   "action": "validate answers; instrument may have measured aspiration. Do not read \"no sanctioned AI\" as \"no AI\": personal (shadow) AI use is near-universal — probe it as a separate signal (ADOPTION_INCENTIVES L1)",
+   "test": "overall average ≥ 2.0 and `AI_FOOTPRINT` = `none`"
+  },
+  {
+   "id": "RF-18",
+   "name": "Cherry-picked maturity",
+   "stage": "assess",
+   "severity": "advisory",
+   "trigger": "top-level maturity coexisting with \"not in place\" within one domain",
+   "action": "interrelated sub-practices rarely span L3 and L0 — validate both ends",
+   "test": "L3 and L0 within one domain"
+  },
+  {
+   "id": "RF-19",
+   "name": "Incomplete assessment",
+   "stage": "assess",
+   "severity": "advisory",
+   "trigger": "large share of sub-practices left unassessed",
+   "action": "complete or explicitly scope-limit before the results carry weight",
+   "test": "more than 30 % of sub-capacities skipped"
+  },
+  {
+   "id": "RF-20",
+   "name": "Scope misfit",
+   "stage": "assess",
+   "severity": "scope",
+   "trigger": "large share of sub-practices marked not-applicable",
+   "action": "verify the instrument fits the organization; consider a scoped subset",
+   "test": "more than 25 % of sub-capacities N/A"
+  },
+  {
+   "id": "RF-21",
+   "name": "Distress signal",
+   "stage": "field",
+   "severity": "advisory",
+   "trigger": "very many pain points selected at once",
+   "action": "prioritize top 3 before proceeding — \"solve everything\" paralyzes shaping",
+   "test": "`PAIN_AREAS` has 7 or more entries"
+  },
+  {
+   "id": "RF-22",
+   "name": "Pain without vision",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "pains recorded, no motivations",
+   "action": "articulate the to-be picture before opportunities — pain alone doesn't fund change",
+   "test": "`PAIN_AREAS` not empty and `MOTIVATIONS` empty"
+  },
+  {
+   "id": "RF-23",
+   "name": "Vision without pain",
+   "stage": "field",
+   "severity": "advisory",
+   "trigger": "motivations recorded, no concrete pains",
+   "action": "generic motivation won't survive prioritization — anchor in stories",
+   "test": "`MOTIVATIONS` not empty and `PAIN_AREAS` empty"
+  },
+  {
+   "id": "RF-24",
+   "name": "AI motivation × data reality",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "\"add AI\" motivation while assessed data quality is poor",
+   "action": "data foundation precedes AI — sequence accordingly",
+   "test": "`MOTIVATIONS` includes `add_ai` and `DATA_QUALITY` ≤ L1"
+  },
+  {
+   "id": "RF-25",
+   "name": "Automation × standardization",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "\"automate\" motivation while process standardization is low",
+   "action": "automating chaos yields faster chaos — standardize first",
+   "test": "`MOTIVATIONS` includes `automate` and `PROC_STANDARDIZATION` ≤ L1"
+  },
+  {
+   "id": "RF-26",
+   "name": "Compliance blind spot",
+   "stage": "field",
+   "severity": "advisory",
+   "trigger": "compliance named as pain while no compliance metric is tracked",
+   "action": "measurement gap — cheap fix, high signal",
+   "test": "`PAIN_AREAS` includes `compliance` and `METRICS_TRACKED` lacks `compliance`"
+  },
+  {
+   "id": "RF-27",
+   "name": "Single-point dependency",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "business-critical process executable by one person",
+   "action": "key-person risk enters the risk register regardless of AI plans",
+   "test": "`CRITICALITY` = `critical` and `KEY_PERSON` = `one`"
+  },
+  {
+   "id": "RF-28",
+   "name": "End-of-life foundation",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "critical process runs on an unsupported/end-of-life system",
+   "action": "continuity risk precedes enhancement investment",
+   "test": "`CRITICALITY` = `critical` and `SYSTEM_LIFECYCLE` = `end_of_life`"
+  },
+  {
+   "id": "RF-29",
+   "name": "Automated but unmeasured",
+   "stage": "field",
+   "severity": "advisory",
+   "trigger": "high automation with no performance metrics",
+   "action": "invisible degradation — instrument the process",
+   "test": "`AUTOMATION_LEVEL` ≥ 3 and `PROC_METRICS` ≤ L1"
+  },
+  {
+   "id": "RF-30",
+   "name": "Fragmented integration",
+   "stage": "field",
+   "severity": "critical",
+   "trigger": "many systems in one process integrated by manual re-keying",
+   "action": "highest-leverage improvement area; often beats any AI candidate",
+   "test": "`SYSTEM_COUNT` ≥ 3 and `INTEGRATION` = `rekeying`"
+  },
+  {
+   "id": "RF-31",
+   "name": "Stakes–oversight mismatch",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "oversight mode below the proportionality rule for the stakes, or an action level and oversight mode that do not cohere (D4 §3)",
+   "action": "tighten oversight or record a formal Sponsor exception in the report",
+   "test": "S1 at O4; S2 at O4, or at O3 unless C6 holds at 2; S3 at O3/O4; X2 at any mode but O2; X3 at O1/O2; S3 at X3. A recorded Sponsor exception clears the stakes part, never the coherence part"
+  },
+  {
+   "id": "RF-32",
+   "name": "Unclassified stakes",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "shortlisted opportunity without `stakes`, `action_level`, or `oversight_mode`",
+   "action": "classify before the opportunity may enter the approval list",
+   "test": "any of the three attributes missing on an opportunity with `decision` = `proceed`"
+  },
+  {
+   "id": "RF-33",
+   "name": "Autonomy without monitoring",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "S1+ opportunity at O3/O4 while operations capacity (ACM C6) does not hold at 2",
+   "action": "either build monitoring capacity first or tighten the mode; S0 opportunities are exempt — their failures are, by definition, instantly correctable nuisances",
+   "test": "stakes ≥ S1, mode O3/O4, K2+, and C6 does not hold at 2"
+  },
+  {
+   "id": "RF-34",
+   "name": "Approval without acceptance card",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "opportunity committed to K1 or beyond without an Acceptance Card",
+   "action": "no measurement, no approval — write the card or park the opportunity",
+   "test": "K1+ and no `card`, or a card without metric, eval method, quality bar, or kill criteria"
+  },
+  {
+   "id": "RF-35",
+   "name": "Deployment without baseline",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "opportunity committed to K2 or beyond whose baseline is not measured",
+   "action": "hold at K1 until the baseline is measured; an unproven baseline makes the return unprovable",
+   "test": "K2+ and `card.baseline.status` ≠ `measured`"
+  },
+  {
+   "id": "RF-36",
+   "name": "Activity metric as success",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "Acceptance Card success metric measures usage, not outcome",
+   "action": "rewrite the metric as an outcome (time, cost, quality, revenue, risk)",
+   "test": "`card.metric_type` = `activity`"
+  },
+  {
+   "id": "RF-37",
+   "name": "Rung above capacity",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "Adaptation Ladder rung above the organization's ACM prerequisites",
+   "action": "at K2+ drop to the highest supported rung or close the capability gap first; at K1 the gap is recorded as a condition of the next gate",
+   "test": "a rung prerequisite does not hold; critical at K2+, a next-gate condition at K1"
+  },
+  {
+   "id": "RF-38",
+   "name": "Rung above evidence",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "rung A3 or higher committed to K2+ without eval evidence that a lower rung fails the bar",
+   "action": "use K1 to run the lower rung on the same reference case set; climb on evidence, not appeal",
+   "test": "rung ≥ A3, K2+, and `lower_rung_eval` ≠ `fails_bar`"
+  },
+  {
+   "id": "RF-39",
+   "name": "Single-class portfolio",
+   "stage": "decide",
+   "severity": "scope",
+   "trigger": "all shortlisted opportunities share one value class",
+   "action": "surface the mix to the Sponsor — a one-sided portfolio is a strategic signal, not necessarily an error",
+   "test": "3 or more proceeding opportunities, all of one `value_class`"
+  },
+  {
+   "id": "RF-40",
+   "name": "Roadmap overcommitment",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "an owner carries more than one opportunity in the same horizon, or an F2 owner carries anything other than a quick win (S0/S1, X0/X1, rung ≤ A2)",
+   "action": "sequence, don't shrink — respect the WIP limit",
+   "test": "counted per owner and horizon over K1+ opportunities"
+  },
+  {
+   "id": "RF-41",
+   "name": "Underwater assignment",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "new opportunity assigned to a team in flow state F1",
+   "action": "first roadmap item for that team is flow recovery itself",
+   "test": "owner `flow_state` = `F1` on a K1+ opportunity other than flow recovery"
+  },
+  {
+   "id": "RF-42",
+   "name": "Stakes–flow mismatch",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "S2+ opportunity at K2+ carried by a team below F3",
+   "action": "reassign, delay, or reduce stakes exposure",
+   "test": "stakes ≥ S2, K2+, owner `flow_state` F1/F2"
+  },
+  {
+   "id": "RF-43",
+   "name": "Agent above control capacity",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "opportunity at action level X2+ while the ACM C5, C6, or C7 prerequisite does not hold (level, floor, or assessment; Spec 03/ACM §5) — including C7 rated N/A",
+   "action": "drop to X1 (AI drafts, human executes) or put the missing control capacity into the first horizon; at K1 the gap is recorded as a condition of the next gate",
+   "test": "X2+ and C5, C6 or C7 does not hold at 2; critical at K2+, a next-gate condition at K1"
+  },
+  {
+   "id": "RF-44",
+   "name": "Autonomy above evidence",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "X3 committed to K2+ without eval evidence from operation at X2 meeting the Acceptance Card quality bar",
+   "action": "start at X2; widen autonomy when controls and evidence earn it",
+   "test": "X3, K2+, and no eval result `meets_bar` obtained in operation at X2"
+  },
+  {
+   "id": "RF-45",
+   "name": "Unbounded agent",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "X2+ opportunity or register entry without own agent identity, least-privilege `tool_reach`, named log owner, or tested stop mechanism — or an X0/X1 agent without an owner, scoped data access, or usage logging",
+   "action": "define all four (X2+) or all three (X0/X1) before approval or rollout; an agent nobody can identify, scope, or stop is not approvable",
+   "test": "K2+: X2+ without all of `agent.identity`, `tool_reach`, `agent.log_owner`, `agent.stop_tested`; X0/X1 of archetype `agent` without owner, `agent.data_access_scoped`, `agent.usage_logged`"
+  },
+  {
+   "id": "RF-46",
+   "name": "Untrusted input steers actions",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "X2+ agent processes external or untrusted content (mail, web, uploaded documents, other agents) and can take consequential actions without per-action approval",
+   "action": "isolate untrusted input from action authority, or require approval for consequential actions (goal hijack / prompt injection — see OWASP Agentic Top 10)",
+   "test": "X3 with `untrusted_input` and not `input_isolated`"
+  },
+  {
+   "id": "RF-47",
+   "name": "Under-classified action",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "`irreversible` action reaching customers, money, or persons classified below S2 — or X2+ stakes classified on intended output rather than worst plausible action",
+   "action": "reclassify stakes on the worst plausible action; re-run the proportionality gate",
+   "test": "`irreversible` and `action_reaches` not empty and stakes below S2; or X2+ with `stakes_basis` ≠ `worst_plausible_action`"
+  },
+  {
+   "id": "RF-48",
+   "name": "Portfolio–vector mismatch",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "shortlist mix across Sustain / Scale / Shift classes departs strongly from the validated Ambition Vector (e.g. majority Shift-class in a Sustain-dominant organization)",
+   "action": "surface to the Sponsor: either the vector or the portfolio is wrong",
+   "test": "3 or more proceeding opportunities, and more than half in a class holding under 25 points — or none in a class holding 50 or more"
+  },
+  {
+   "id": "RF-49",
+   "name": "Self-reported savings as Potential",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "productivity Potential sized on self-reported time savings, or graded above C without a measured process baseline — or an `efficiency` case resting on headcount reduction without the measured outcome metric of its Acceptance Card",
+   "action": "downgrade to Grade C; plan baseline measurement; name where freed time is redeployed; headcount reduction is a budget effect, not evidence of Potential",
+   "test": "`benefit.grade` A/B with `benefit.basis` = `self_reported`, or `value_class` = `efficiency` graded A/B without a measured baseline; or `headcount_based` without a measured outcome metric"
+  },
+  {
+   "id": "RF-50",
+   "name": "Prohibited practice",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "`ai_act_class` = `prohibited`",
+   "action": "reject; no Sponsor exception exists",
+   "test": "as stated, unless `decision` = `reject`",
+   "carry": false
+  },
+  {
+   "id": "RF-51",
+   "name": "High-risk under loose oversight",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "`ai_act_class` = `high_risk_*` with oversight O3/O4, without named competent oversight persons, or without deployer obligations (Art. 26) and, where required, a fundamental-rights impact assessment (Art. 27) on the roadmap",
+   "action": "tighten to O1/O2, name the oversight persons, plan Art. 26/27 work; refer to legal review",
+   "test": "high-risk class with O3/O4, or without `high_risk_plan` naming oversight persons, Art. 26 work, and the Art. 27 status",
+   "carry": false
+  },
+  {
+   "id": "RF-52",
+   "name": "Unclassified under AI Act",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "EU AI Act applies and a shortlisted opportunity lacks `ai_act_class` or `ai_act_role`",
+   "action": "classify before approval; stakes do not substitute for regulatory class",
+   "test": "`REGULATORY_FRAMES` includes an EU AI Act key and `ai_act_class` or `ai_act_role` is missing on a proceeding opportunity",
+   "carry": false
+  },
+  {
+   "id": "RF-53",
+   "name": "AI literacy gap",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "`REGULATORY_FRAMES` includes an EU AI Act key while LITERACY_SKILLS ≤ L1",
+   "action": "AI literacy measures (Art. 4, in force since 2 Feb 2025) enter the first horizon",
+   "test": "`LITERACY_SKILLS` ≤ L1 and `REGULATORY_FRAMES` includes an EU AI Act key"
+  },
+  {
+   "id": "RF-54",
+   "name": "Model change without re-eval",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "model or model version of a register entry changed (or vendor retirement date passed) without re-running the reference case set",
+   "action": "re-run the eval before the change reaches production; record the result in the register",
+   "test": "register `model_version` ≠ `last_eval_version`, or `vendor_retirement_date` before the file date"
+  },
+  {
+   "id": "RF-55",
+   "name": "Incomplete cost",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "net Potential computed without one of its four cost components: build, run, oversight, change",
+   "action": "complete the estimate; a missing component is not a zero. Cost of change usually dominates and decides realization",
+   "test": "any of `cost.build`, `cost.run`, `cost.oversight`, `cost.change` missing on a K1+ opportunity"
+  },
+  {
+   "id": "RF-56",
+   "name": "Register entry without model lifecycle",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "AI Register entry without model, vendor, version, or vendor retirement date",
+   "action": "complete the entry; set the review date no later than the vendor retirement date",
+   "test": "register entry missing model, vendor, version, or retirement date; or `review_date` after `vendor_retirement_date`"
+  },
+  {
+   "id": "RF-57",
+   "name": "Unverified AI-sourced evidence",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "Grade A/B claim whose source was found or drafted by the co-analyst and not opened and checked by a human",
+   "action": "verify the source or downgrade to C; fabricated citations are a known failure mode",
+   "test": "hypothesis graded A/B with `source_by` = `co_analyst` and not `human_verified`"
+  },
+  {
+   "id": "RF-58",
+   "name": "List-price agent sizing",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "`agent` archetype or X2+ opportunity sized on list price × expected calls — no expected and tail token volume per outcome, or no `cost_ceiling` with a tested automatic stop on its Acceptance Card",
+   "action": "size cost per outcome as a run-time distribution (expected and tail); set the ceiling per outcome and per period and test the stop before approval",
+   "test": "`agent` archetype or X2+ at K1+ without expected and tail tokens per outcome or without a `cost_ceiling`; from K2 also without `stop_tested`"
+  },
+  {
+   "id": "RF-59",
+   "name": "Busywork",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "the high end of an opportunity's net Potential is below the materiality threshold agreed with the Sponsor",
+   "action": "drop it, or merge it into an opportunity that matters; it consumes an owner slot either way",
+   "test": "net high end < `_meta.materiality`"
+  },
+  {
+   "id": "RF-60",
+   "name": "Commitment above evidence",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "an opportunity is committed to a stage whose entry conditions are not met (D5 Part 3), or has no stage budget or next-gate date",
+   "action": "commit to the highest stage whose conditions hold; the missing evidence is the content of that stage",
+   "test": "for the proposed stage: no owner, no process or pain anchor, Fit `none`, quality bar not met (K2+), data requirement not met (K2+), pilot or net Potential condition not met (K3), above the tier ceiling (Spec 07 §1), no `stage_budget`, or no `next_gate`. Card, baseline, prerequisites, and agent bounds are reported by RF-34, RF-35, RF-37, RF-43, RF-45"
+  },
+  {
+   "id": "RF-61",
+   "name": "Rubber-stamp oversight",
+   "stage": "decide",
+   "severity": "critical",
+   "trigger": "O1/O2 oversight whose review load (items × minutes per item) exceeds the reviewers' available time, or was never estimated for K2+",
+   "action": "reduce volume, raise reviewer capacity, or narrow what needs review; approval nobody has time to give is O4 without tripwires",
+   "test": "O1/O2 at K2+: `items_per_month` × `minutes_per_item` ÷ 60 > `hours_available_per_month`, or no `oversight_load`"
+  },
+  {
+   "id": "RF-62",
+   "name": "Unredeployed capacity",
+   "stage": "decide",
+   "severity": "advisory",
+   "trigger": "benefit takes the form of freed capacity and no redeployment is named",
+   "action": "name what the freed time will do and who decides it — until then the benefit counts as zero",
+   "test": "`return_form` = `capacity` and `redeployment` empty, K1+"
+  },
+  {
+   "id": "RF-63",
+   "name": "Return above its attribution",
+   "stage": "recalibrate",
+   "severity": "critical",
+   "trigger": "a Return Record carries a grade above the ceiling of its attribution method (Spec 09 §3)",
+   "action": "lower the grade or strengthen the comparison; a before–after difference is not yet a return",
+   "test": "grade better than the method ceiling: `randomized` A · `comparison_group` B · `trend_adjusted` B · `before_after` C · `self_reported` X"
+  },
+  {
+   "id": "RF-64",
+   "name": "Avoided verdict",
+   "stage": "recalibrate",
+   "severity": "critical",
+   "trigger": "a review date has passed without a Return Record, or a kill criterion is met and the verdict is not `stop` or `fix`",
+   "action": "hold the review and record the verdict; kill criteria that do not bind are decoration",
+   "test": "as stated, evaluated on the file date; K2+ opportunities and register entries"
+  }
+ ]
+}

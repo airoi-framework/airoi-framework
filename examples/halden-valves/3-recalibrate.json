@@ -1,0 +1,937 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "engagement": "halden-valves",
+    "instrument": "engagement",
+    "kind": "answers",
+    "stage": "recalibrate",
+    "tier": "case",
+    "as_of": "2027-09-20",
+    "currency": "EUR",
+    "horizon_months": 12,
+    "materiality": 15000,
+    "engagement_cost": 38000,
+    "note_to_authors": "Fictional organization. All numbers invented for teaching."
+  },
+  "fields": {
+    "VALUE_OWNERSHIP": {
+      "value": 2
+    },
+    "POLICY_GUARDRAILS": {
+      "value": 1
+    },
+    "STRATEGY_LINKAGE": {
+      "value": 1
+    },
+    "CHANGE_LEADERSHIP": {
+      "value": 2
+    },
+    "LITERACY_SKILLS": {
+      "value": 2
+    },
+    "ADOPTION_INCENTIVES": {
+      "value": 1
+    },
+    "SAFE_USE_CULTURE": {
+      "value": 1
+    },
+    "DATA_ACCESS": {
+      "value": 2
+    },
+    "DATA_STEWARDSHIP": {
+      "value": 2
+    },
+    "DATA_PROTECTION": {
+      "value": 2
+    },
+    "DEV_PRACTICE": {
+      "value": 2
+    },
+    "DEPLOYMENT_RELEASE": {
+      "value": 2
+    },
+    "PROCESS_INTEGRATION": {
+      "value": 2
+    },
+    "RISK_IDENTIFICATION": {
+      "value": 2
+    },
+    "VALIDATION_TESTING": {
+      "value": 2
+    },
+    "TRANSPARENCY_RECOURSE": {
+      "value": 2
+    },
+    "MONITORING_INCIDENTS": {
+      "value": 2
+    },
+    "THIRD_PARTIES": {
+      "value": 2
+    },
+    "CONTINUOUS_LEARNING": {
+      "value": 2
+    },
+    "AGENT_IDENTITY": {
+      "value": 2
+    },
+    "ACTION_BOUNDS": {
+      "value": 1
+    },
+    "ACTION_TRACEABILITY": {
+      "value": 3
+    },
+    "ORG_NAME": {
+      "value": "Halden Valves (fictional)"
+    },
+    "AI_FOOTPRINT": {
+      "value": "pilots"
+    },
+    "REGULATORY_FRAMES": {
+      "values": [
+        "privacy",
+        "eu_ai_act_general"
+      ]
+    },
+    "AMBITION_VECTOR": {
+      "sustain": 60,
+      "scale": 32,
+      "shift": 8,
+      "hypothesis": {
+        "sustain": 65,
+        "scale": 30,
+        "shift": 5
+      },
+      "confidence": "B",
+      "note": "Flat CapEx for three years, one new sales region; transformation language only in the CEO interview."
+    },
+    "UNCERTAINTY_TOLERANCE": {
+      "value": 3
+    },
+    "LEADERSHIP_ALIGNMENT": {
+      "value": "strong"
+    },
+    "CHANGE_MOMENTUM": {
+      "value": "gradual"
+    },
+    "RESULT_HORIZON": {
+      "value": "6-12m"
+    },
+    "LAST_INITIATIVE_LESSON": {
+      "value": "learning"
+    },
+    "INVESTMENT_RANGE": {
+      "value": "selective"
+    },
+    "INVESTMENT_POSTURE": {
+      "value": "selective"
+    },
+    "DATA_MATURITY": {
+      "value": 3
+    },
+    "OPPORTUNITIES_AT_STAKE": {
+      "values": [
+        "margins",
+        "key_customers"
+      ]
+    }
+  },
+  "processes": [
+    {
+      "id": "P1",
+      "name": "Quote custom valve requests",
+      "taxonomy": "3.0",
+      "fields": {
+        "CRITICALITY": {
+          "value": "critical"
+        },
+        "KEY_PERSON": {
+          "value": "few"
+        },
+        "PROC_DESIGN": {
+          "value": 2
+        },
+        "PROC_OWNERSHIP": {
+          "value": 2
+        },
+        "PROC_STANDARDIZATION": {
+          "value": 2
+        },
+        "PROC_PEOPLE": {
+          "value": 1
+        },
+        "PROC_METRICS": {
+          "value": 2
+        },
+        "PROC_IMPROVEMENT": {
+          "value": 1
+        },
+        "AUTOMATION_LEVEL": {
+          "value": 1
+        },
+        "SYSTEM_COUNT": {
+          "value": 2
+        },
+        "SYSTEM_LIFECYCLE": {
+          "value": "supported"
+        },
+        "INTEGRATION": {
+          "value": "file"
+        },
+        "DATA_QUALITY": {
+          "value": 2
+        },
+        "METRICS_TRACKED": {
+          "values": [
+            "time",
+            "cost"
+          ]
+        },
+        "PAIN_AREAS": {
+          "values": [
+            "slow",
+            "expert_dependency",
+            "rework"
+          ]
+        },
+        "MOTIVATIONS": {
+          "values": [
+            "speed",
+            "free_experts"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Process supplier invoices",
+      "taxonomy": "9.0",
+      "fields": {
+        "CRITICALITY": {
+          "value": "important"
+        },
+        "KEY_PERSON": {
+          "value": "team"
+        },
+        "PROC_DESIGN": {
+          "value": 2
+        },
+        "PROC_OWNERSHIP": {
+          "value": 2
+        },
+        "PROC_STANDARDIZATION": {
+          "value": 2
+        },
+        "PROC_PEOPLE": {
+          "value": 2
+        },
+        "PROC_METRICS": {
+          "value": 2
+        },
+        "PROC_IMPROVEMENT": {
+          "value": 2
+        },
+        "AUTOMATION_LEVEL": {
+          "value": 2
+        },
+        "SYSTEM_COUNT": {
+          "value": 2
+        },
+        "SYSTEM_LIFECYCLE": {
+          "value": "supported"
+        },
+        "INTEGRATION": {
+          "value": "api"
+        },
+        "DATA_QUALITY": {
+          "value": 2
+        },
+        "METRICS_TRACKED": {
+          "values": [
+            "time",
+            "cost",
+            "compliance"
+          ]
+        },
+        "PAIN_AREAS": {
+          "values": [
+            "manual_work",
+            "errors"
+          ]
+        },
+        "MOTIVATIONS": {
+          "values": [
+            "automate",
+            "cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "name": "Handle customer complaints",
+      "taxonomy": "6.0",
+      "fields": {
+        "CRITICALITY": {
+          "value": "important"
+        },
+        "KEY_PERSON": {
+          "value": "few"
+        },
+        "PROC_DESIGN": {
+          "value": 1
+        },
+        "PROC_OWNERSHIP": {
+          "value": 2
+        },
+        "PROC_STANDARDIZATION": {
+          "value": 1
+        },
+        "PROC_PEOPLE": {
+          "value": 2
+        },
+        "PROC_METRICS": {
+          "value": 2
+        },
+        "PROC_IMPROVEMENT": {
+          "value": 1
+        },
+        "AUTOMATION_LEVEL": {
+          "value": 1
+        },
+        "SYSTEM_COUNT": {
+          "value": 3
+        },
+        "SYSTEM_LIFECYCLE": {
+          "value": "supported"
+        },
+        "INTEGRATION": {
+          "value": "rekeying"
+        },
+        "DATA_QUALITY": {
+          "value": 1
+        },
+        "METRICS_TRACKED": {
+          "values": [
+            "time",
+            "quality"
+          ]
+        },
+        "PAIN_AREAS": {
+          "values": [
+            "slow",
+            "errors",
+            "handoffs"
+          ]
+        },
+        "MOTIVATIONS": {
+          "values": [
+            "quality",
+            "add_ai"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P4",
+      "name": "Maintain machining lines",
+      "taxonomy": "10.0",
+      "fields": {
+        "CRITICALITY": {
+          "value": "critical"
+        },
+        "KEY_PERSON": {
+          "value": "few"
+        },
+        "PROC_DESIGN": {
+          "value": 1
+        },
+        "PROC_OWNERSHIP": {
+          "value": 2
+        },
+        "PROC_STANDARDIZATION": {
+          "value": 1
+        },
+        "PROC_PEOPLE": {
+          "value": 1
+        },
+        "PROC_METRICS": {
+          "value": 1
+        },
+        "PROC_IMPROVEMENT": {
+          "value": 0
+        },
+        "AUTOMATION_LEVEL": {
+          "value": 1
+        },
+        "SYSTEM_COUNT": {
+          "value": 2
+        },
+        "SYSTEM_LIFECYCLE": {
+          "value": "aging"
+        },
+        "INTEGRATION": {
+          "value": "rekeying"
+        },
+        "DATA_QUALITY": {
+          "value": 0
+        },
+        "METRICS_TRACKED": {
+          "values": [
+            "cost"
+          ]
+        },
+        "PAIN_AREAS": {
+          "values": [
+            "downtime",
+            "expert_dependency"
+          ]
+        },
+        "MOTIVATIONS": {
+          "values": [
+            "reliability"
+          ]
+        }
+      }
+    }
+  ],
+  "owners": [
+    {
+      "id": "W1",
+      "name": "Head of Quoting",
+      "flow_state": "F3",
+      "flow_evidence": "Two process changes shipped in the last quarter; about a fifth of the week is unplanned work."
+    },
+    {
+      "id": "W2",
+      "name": "Finance Operations Lead",
+      "flow_state": "F3",
+      "flow_evidence": "Month-end close shortened by two days last year; incidents reviewed."
+    },
+    {
+      "id": "W3",
+      "name": "Customer Service Lead",
+      "flow_state": "F2",
+      "flow_evidence": "Keeps up with volume, no slack; last change took five months."
+    },
+    {
+      "id": "W4",
+      "name": "Maintenance Manager",
+      "flow_state": "F1",
+      "flow_evidence": "Most of the week is unplanned repair work."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Quoting speed, not price, loses custom orders",
+      "grade": "B",
+      "source_by": "advisor",
+      "human_verified": true,
+      "outcome": "confirmed"
+    },
+    {
+      "id": "H2",
+      "statement": "Leadership wants stability with one growth pocket",
+      "grade": "B",
+      "source_by": "advisor",
+      "human_verified": true,
+      "outcome": "confirmed"
+    },
+    {
+      "id": "H3",
+      "statement": "Maintenance is short of skilled staff",
+      "grade": "B",
+      "source_by": "co_analyst",
+      "human_verified": true,
+      "outcome": "confirmed"
+    },
+    {
+      "id": "H4",
+      "statement": "Invoice handling is outsourced",
+      "grade": "C",
+      "source_by": "co_analyst",
+      "human_verified": false,
+      "outcome": "killed"
+    },
+    {
+      "id": "H5",
+      "statement": "Customer data sits in one system",
+      "grade": "C",
+      "source_by": "co_analyst",
+      "human_verified": false,
+      "outcome": "killed"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-1",
+      "title": "Draft technical quotes from past quotes and drawings",
+      "process": "P1",
+      "pain": "Custom quotes wait 6 working days for one of three senior engineers",
+      "owner": "W1",
+      "archetype": "generation",
+      "ambition_class": "scale",
+      "adaptation_rung": "A3",
+      "lower_rung_eval": "fails_bar",
+      "action_level": "X1",
+      "stakes": "S1",
+      "stakes_basis": "intended_output",
+      "oversight_mode": "O2",
+      "ai_act_class": "minimal",
+      "ai_act_role": "deployer",
+      "value_class": "revenue",
+      "return_form": "cash",
+      "ambition_match": "strong",
+      "capacity_grade": "sufficient",
+      "data_requirement": {
+        "statement": "Five years of released quotes with drawings, material codes, and margins; agreed meaning of 'standard margin'",
+        "met": true
+      },
+      "benefit": {
+        "low": 130000,
+        "high": 290000,
+        "grade": "B",
+        "basis": "measured_baseline",
+        "logic": "Win rate on quotes answered within 2 days vs later, applied to the share of quotes that would move into that window; contribution margin, not revenue"
+      },
+      "cost": {
+        "build": {
+          "low": 35000,
+          "high": 50000
+        },
+        "run": {
+          "low": 6000,
+          "high": 11000
+        },
+        "oversight": {
+          "low": 9000,
+          "high": 14000
+        },
+        "change": {
+          "low": 18000,
+          "high": 30000
+        }
+      },
+      "oversight_load": {
+        "items_per_month": 180,
+        "minutes_per_item": 12,
+        "hours_available_per_month": 45
+      },
+      "decision": "proceed",
+      "commitment": "K2",
+      "horizon": "0-3",
+      "stage_budget": 75000,
+      "next_gate": "2027-12-15",
+      "card": {
+        "success_metric": "Median working days from request to released quote; win rate as the value metric",
+        "metric_type": "outcome",
+        "baseline": {
+          "value": 6.1,
+          "unit": "working days",
+          "status": "measured",
+          "measured_on": "2027-02-18"
+        },
+        "target": {
+          "low": 2,
+          "high": 3
+        },
+        "eval_method": "Reference case set: 40 released quotes from 2026, blind-scored by two engineers",
+        "quality_bar": "At least 36 of 40 drafts releasable with minor edits; no wrong material code",
+        "eval_result": {
+          "status": "meets_bar",
+          "at_action_level": "X1",
+          "source": "reference_set",
+          "detail": "A2: 21 of 40. A3: 37 of 40."
+        },
+        "kill_criteria": "Two released quotes with a wrong material code, or median above 4.5 days after three months",
+        "review_interval_months": 6,
+        "attribution_method": "comparison_group",
+        "attribution_note": "Two of four product families start; the other two follow six months later",
+        "measurement_owner": "Sales Controlling",
+        "reeval_trigger": "Model or version change"
+      },
+      "pilot": {
+        "result": "below_target",
+        "detail": "3.4 days against a 2–3 day target"
+      }
+    },
+    {
+      "id": "OPP-2",
+      "title": "Agent that resolves supplier-invoice mismatches",
+      "process": "P2",
+      "pain": "Clerks spend about 210 hours a month chasing price and quantity mismatches",
+      "owner": "W2",
+      "archetype": "agent",
+      "ambition_class": "sustain",
+      "adaptation_rung": "A3",
+      "lower_rung_eval": "not_run",
+      "action_level": "X2",
+      "action_reversibility": "compensable",
+      "action_reaches": [
+        "money"
+      ],
+      "tool_reach": [
+        "ERP: read orders and receipts",
+        "ERP: propose and post invoice correction",
+        "Mail: send query to supplier"
+      ],
+      "untrusted_input": true,
+      "input_isolated": false,
+      "stakes": "S2",
+      "stakes_basis": "worst_plausible_action",
+      "oversight_mode": "O2",
+      "ai_act_class": "minimal",
+      "ai_act_role": "deployer",
+      "value_class": "efficiency",
+      "return_form": "capacity",
+      "redeployment": "Supplier terms renegotiation, 1 FTE, decided by the CFO",
+      "ambition_match": "strong",
+      "capacity_grade": "gap_closable",
+      "data_requirement": {
+        "statement": "Orders, receipts, and tolerances with one agreed definition of 'match'",
+        "met": true
+      },
+      "benefit": {
+        "low": 35000,
+        "high": 95000,
+        "grade": "C",
+        "basis": "reference_class",
+        "logic": "30–70 % of mismatch hours at loaded cost"
+      },
+      "cost": {
+        "build": {
+          "low": 20000,
+          "high": 35000
+        },
+        "run": {
+          "low": 8000,
+          "high": 24000
+        },
+        "oversight": {
+          "low": 7000,
+          "high": 12000
+        },
+        "change": {
+          "low": 8000,
+          "high": 15000
+        }
+      },
+      "run_cost": {
+        "expected_tokens_per_outcome": 60000,
+        "tail_tokens_per_outcome": 420000
+      },
+      "decision": "reject",
+      "commitment": "K0",
+      "horizon": "0-3",
+      "stage_budget": 18000,
+      "next_gate": "2027-06-15",
+      "agent": {
+        "identity": "svc-ap-agent",
+        "log_owner": "IT Operations",
+        "stop_tested": false
+      },
+      "card": {
+        "success_metric": "Clerk hours per 100 mismatches resolved correctly",
+        "metric_type": "outcome",
+        "baseline": {
+          "value": 31,
+          "unit": "hours per 100",
+          "status": "measured",
+          "measured_on": "2027-02-20"
+        },
+        "target": {
+          "low": 10,
+          "high": 20
+        },
+        "eval_method": "Reference case set: 60 closed mismatches with known resolution",
+        "quality_bar": "At least 57 of 60 resolved as in the reference; no wrong posting proposed",
+        "eval_result": {
+          "status": "not_run"
+        },
+        "kill_criteria": "Below 48 of 60 on the reference set after two iterations",
+        "review_interval_months": 3,
+        "attribution_method": "before_after",
+        "measurement_owner": "Finance Operations",
+        "reeval_trigger": "Model, version, or tool change",
+        "cost_ceiling": {
+          "per_outcome": 1.8,
+          "per_period": 900,
+          "stop_tested": false
+        }
+      },
+      "reason": "Stopped at the K1 gate: 41 of 60 after two iterations, kill line was 48."
+    },
+    {
+      "id": "OPP-3",
+      "title": "One complaint form with required fields and routing rules",
+      "process": "P3",
+      "pain": "Complaints are re-keyed into three systems and 4 in 10 come back for missing data",
+      "owner": "W3",
+      "archetype": "none",
+      "ambition_class": "sustain",
+      "adaptation_rung": "A0",
+      "action_level": "X0",
+      "stakes": "S0",
+      "stakes_basis": "intended_output",
+      "oversight_mode": "O1",
+      "ai_act_class": "not_applicable",
+      "ai_act_role": "not_applicable",
+      "value_class": "risk",
+      "return_form": "capacity",
+      "redeployment": "Same-day call-back to key accounts, owned by the Customer Service Lead",
+      "ambition_match": "strong",
+      "capacity_grade": "sufficient",
+      "data_requirement": {
+        "statement": "None beyond the form itself",
+        "met": true
+      },
+      "benefit": {
+        "low": 30000,
+        "high": 55000,
+        "grade": "B",
+        "basis": "measured_baseline",
+        "logic": "Hours of re-keying and chasing removed, at loaded cost"
+      },
+      "cost": {
+        "build": {
+          "low": 4000,
+          "high": 8000
+        },
+        "run": {
+          "low": 500,
+          "high": 1000
+        },
+        "oversight": {
+          "low": 0,
+          "high": 0
+        },
+        "change": {
+          "low": 4000,
+          "high": 8000
+        }
+      },
+      "oversight_load": {
+        "items_per_month": 0,
+        "minutes_per_item": 0,
+        "hours_available_per_month": 0
+      },
+      "decision": "proceed",
+      "commitment": "K3",
+      "horizon": "0-3",
+      "stage_budget": 14000,
+      "next_gate": "2028-06-15",
+      "card": {
+        "success_metric": "Share of complaints complete on first contact",
+        "metric_type": "outcome",
+        "baseline": {
+          "value": 0.61,
+          "unit": "share",
+          "status": "measured",
+          "measured_on": "2027-02-22"
+        },
+        "target": {
+          "low": 0.85,
+          "high": 0.95
+        },
+        "eval_method": "Reference case set: 50 past complaints replayed through the form",
+        "quality_bar": "At least 45 of 50 routed correctly",
+        "eval_result": {
+          "status": "meets_bar",
+          "at_action_level": "X0",
+          "source": "reference_set",
+          "detail": "48 of 50"
+        },
+        "kill_criteria": "First-contact completeness below 0.70 after two months",
+        "review_interval_months": 3,
+        "attribution_method": "trend_adjusted",
+        "measurement_owner": "Customer Service Lead",
+        "reeval_trigger": "Form or routing change"
+      },
+      "pilot": {
+        "result": "target_reached",
+        "detail": "0.91 complete on first contact"
+      }
+    },
+    {
+      "id": "OPP-4",
+      "title": "Predict pump and spindle failures",
+      "process": "P4",
+      "pain": "Unplanned stops on two machining lines",
+      "owner": "W4",
+      "archetype": "analytics",
+      "ambition_class": "sustain",
+      "adaptation_rung": "A4",
+      "action_level": "X0",
+      "stakes": "S1",
+      "stakes_basis": "intended_output",
+      "oversight_mode": "O1",
+      "ai_act_class": "minimal",
+      "ai_act_role": "deployer",
+      "value_class": "efficiency",
+      "return_form": "cash",
+      "capacity_grade": "insufficient",
+      "data_requirement": {
+        "statement": "Two years of labelled sensor and failure data",
+        "met": false
+      },
+      "benefit": {
+        "low": 0,
+        "high": 220000,
+        "grade": "C",
+        "basis": "reference_class"
+      },
+      "cost": {
+        "build": {
+          "low": 60000,
+          "high": 120000
+        },
+        "run": {
+          "low": 10000,
+          "high": 20000
+        },
+        "oversight": {
+          "low": 3000,
+          "high": 6000
+        },
+        "change": {
+          "low": 15000,
+          "high": 30000
+        }
+      },
+      "decision": "park",
+      "commitment": "K0",
+      "reason": "No failure labels exist and the owning team is under water. First item for that team is flow recovery. Reopen when 12 months of labelled stops exist."
+    },
+    {
+      "id": "OPP-5",
+      "title": "Autonomous customer chatbot for technical advice",
+      "process": "P3",
+      "pain": "None named by an expert; proposed by a vendor",
+      "owner": "W3",
+      "archetype": "agent",
+      "ambition_class": "shift",
+      "adaptation_rung": "A3",
+      "action_level": "X3",
+      "action_reversibility": "irreversible",
+      "action_reaches": [
+        "customers"
+      ],
+      "stakes": "S2",
+      "stakes_basis": "worst_plausible_action",
+      "oversight_mode": "O3",
+      "ai_act_class": "transparency_art50",
+      "ai_act_role": "deployer",
+      "value_class": "revenue",
+      "return_form": "cash",
+      "capacity_grade": "insufficient",
+      "decision": "reject",
+      "commitment": "K0",
+      "reason": "Shift holds 8 points, no expert named the pain, and wrong technical advice reaches customers directly."
+    }
+  ],
+  "register": [
+    {
+      "id": "REG-1",
+      "opportunity": "OPP-1",
+      "sanction": "approved",
+      "owner": "W1",
+      "stakes": "S1",
+      "action_level": "X1",
+      "oversight_mode": "O2",
+      "adaptation_rung": "A3",
+      "model": "general-purpose language model",
+      "vendor": "(fictional vendor)",
+      "model_version": "v4.2",
+      "last_eval_version": "v4.2",
+      "vendor_retirement_date": "2028-03-31",
+      "review_date": "2027-12-15",
+      "retirement_criterion": "Median above 4.5 days in two consecutive reviews"
+    },
+    {
+      "id": "REG-2",
+      "opportunity": "Personal chat assistants used in Sales",
+      "sanction": "unsanctioned",
+      "owner": "W1",
+      "stakes": "S1",
+      "action_level": "X0",
+      "oversight_mode": "O1",
+      "adaptation_rung": "A1",
+      "model": "various",
+      "vendor": "various",
+      "model_version": "unknown",
+      "last_eval_version": "unknown",
+      "vendor_retirement_date": "none announced (2027-03-10)",
+      "review_date": "2027-12-15",
+      "retirement_criterion": "Replaced by the sanctioned tool",
+      "decision": "contain"
+    }
+  ],
+  "returns": [
+    {
+      "opportunity": "OPP-2",
+      "reviewed_on": "2027-06-14",
+      "months_in_effect": 0,
+      "metric_value": null,
+      "attribution_method": "before_after",
+      "realized_benefit": 0,
+      "actual_cost": 16500,
+      "grade": "C",
+      "kill_criterion_met": true,
+      "verdict": "stop",
+      "cause": "potential",
+      "lesson": "Half of the mismatches were pricing disputes that needed a phone call, not a lookup. The reference class was wrong."
+    },
+    {
+      "opportunity": "OPP-3",
+      "reviewed_on": "2027-06-15",
+      "months_in_effect": 2,
+      "metric_value": 0.88,
+      "attribution_method": "trend_adjusted",
+      "realized_benefit": 6000,
+      "actual_cost": 11500,
+      "grade": "B",
+      "kill_criterion_met": false,
+      "verdict": "scale"
+    },
+    {
+      "opportunity": "OPP-3",
+      "reviewed_on": "2027-09-15",
+      "months_in_effect": 5,
+      "metric_value": 0.91,
+      "attribution_method": "trend_adjusted",
+      "realized_benefit": 17500,
+      "actual_cost": 11800,
+      "grade": "B",
+      "kill_criterion_met": false,
+      "verdict": "scale"
+    },
+    {
+      "opportunity": "OPP-1",
+      "reviewed_on": "2027-09-15",
+      "months_in_effect": 5,
+      "metric_value": 3.4,
+      "attribution_method": "comparison_group",
+      "realized_benefit": 46000,
+      "actual_cost": 71000,
+      "grade": "B",
+      "kill_criterion_met": false,
+      "verdict": "fix",
+      "cause": "capacity",
+      "lesson": "Drafts are ready in a day; they wait for release because one engineer reviews everything. Second reviewer trained, re-measured in December."
+    }
+  ],
+  "flag_log": [
+    {
+      "id": "RF-24",
+      "ref": "P3",
+      "note": "Resolved: the recommendation for this process is A0, no AI. Data quality enters the form redesign.",
+      "mattered": true
+    },
+    {
+      "id": "RF-30",
+      "ref": "P3",
+      "note": "Resolved: removing the re-keying is the opportunity (OPP-3).",
+      "mattered": true
+    }
+  ]
+}

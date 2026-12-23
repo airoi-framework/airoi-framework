@@ -1,0 +1,619 @@
+{
+ "version": "0.1",
+ "note": "Source of truth for spec/03-disciplines/PDM-process-model.md and process-deep-dive.html. Run `node tools/build.mjs` after editing.",
+ "context": [
+  {
+   "code": "PROCESS_NAME",
+   "type": "text",
+   "en": "Process",
+   "sk": "Proces"
+  },
+  {
+   "code": "TAXONOMY_ID",
+   "type": "text",
+   "en": "Taxonomy anchor (e.g. APQC PCF ID)",
+   "sk": "Kotva v taxonómii (napr. APQC PCF ID)"
+  },
+  {
+   "code": "PROCESS_EXPERT",
+   "type": "text",
+   "en": "Process Expert",
+   "sk": "Procesný expert"
+  },
+  {
+   "code": "VOLUME",
+   "type": "text",
+   "en": "Volume per month and hours spent",
+   "sk": "Objem za mesiac a strávené hodiny"
+  },
+  {
+   "code": "CRITICALITY",
+   "type": "single",
+   "en": "What happens when this process stops for a day?",
+   "sk": "Čo sa stane, keď proces deň stojí?",
+   "options": [
+    [
+     "critical",
+     "The business stops or breaks an obligation",
+     "Firma stojí alebo poruší povinnosť"
+    ],
+    [
+     "important",
+     "Customers or colleagues notice",
+     "Všimnú si to zákazníci alebo kolegovia"
+    ],
+    [
+     "supporting",
+     "It can wait",
+     "Počká to"
+    ]
+   ]
+  },
+  {
+   "code": "KEY_PERSON",
+   "type": "single",
+   "en": "How many people could run it tomorrow without help?",
+   "sk": "Koľko ľudí by ho zajtra zvládlo bez pomoci?",
+   "options": [
+    [
+     "one",
+     "One",
+     "Jeden"
+    ],
+    [
+     "few",
+     "Two or three",
+     "Dvaja či traja"
+    ],
+    [
+     "team",
+     "The whole team",
+     "Celý tím"
+    ]
+   ]
+  }
+ ],
+ "maturity": [
+  {
+   "code": "PROC_DESIGN",
+   "en": "Process design",
+   "sk": "Návrh procesu",
+   "asks": "does \"as designed\" match \"as run\"",
+   "levels": [
+    {
+     "en": "Everyone does it their own way; the steps are in people's heads.",
+     "sk": "Každý to robí po svojom; kroky majú ľudia v hlave."
+    },
+    {
+     "en": "A description exists, but daily work differs from it in known places.",
+     "sk": "Opis existuje, no denná práca sa od neho na známych miestach líši."
+    },
+    {
+     "en": "The description matches how the work is done, exceptions included.",
+     "sk": "Opis zodpovedá tomu, ako sa pracuje, vrátane výnimiek."
+    },
+    {
+     "en": "The description is updated with every change and new people work from it.",
+     "sk": "Opis sa aktualizuje pri každej zmene a noví ľudia podľa neho pracujú."
+    }
+   ]
+  },
+  {
+   "code": "PROC_OWNERSHIP",
+   "en": "Ownership",
+   "sk": "Vlastníctvo",
+   "asks": "is there one accountable owner with a mandate",
+   "levels": [
+    {
+     "en": "When something goes wrong between steps, nobody is responsible.",
+     "sk": "Keď sa niečo pokazí medzi krokmi, nikto za to nezodpovedá."
+    },
+    {
+     "en": "People know whom to ask, but that person cannot change the process.",
+     "sk": "Ľudia vedia, koho sa pýtať, no ten človek proces zmeniť nemôže."
+    },
+    {
+     "en": "One named owner may change the process and answers for its results.",
+     "sk": "Jeden menovaný vlastník smie proces meniť a zodpovedá za výsledky."
+    },
+    {
+     "en": "The owner reviews results on a rhythm and changes follow from it.",
+     "sk": "Vlastník výsledky pravidelne vyhodnocuje a vyplývajú z toho zmeny."
+    }
+   ]
+  },
+  {
+   "code": "PROC_STANDARDIZATION",
+   "en": "Standardization",
+   "sk": "Štandardizácia",
+   "asks": "is it done the same way everywhere",
+   "levels": [
+    {
+     "en": "Two people given the same case would handle it differently.",
+     "sk": "Dvaja ľudia by ten istý prípad riešili rôzne."
+    },
+    {
+     "en": "Common cases go one way; teams or sites have their own variants.",
+     "sk": "Bežné prípady idú rovnako; tímy či pobočky majú vlastné varianty."
+    },
+    {
+     "en": "One way of working; variants are listed and have a reason.",
+     "sk": "Jeden spôsob práce; varianty sú vypísané a majú dôvod."
+    },
+    {
+     "en": "Variants are actively reduced and new ones need approval.",
+     "sk": "Varianty sa cielene znižujú a nové treba schváliť."
+    }
+   ]
+  },
+  {
+   "code": "PROC_PEOPLE",
+   "en": "People & capability",
+   "sk": "Ľudia a schopnosti",
+   "asks": "skills, training, key-person risk",
+   "levels": [
+    {
+     "en": "The process depends on what one or two people know.",
+     "sk": "Proces stojí na tom, čo vedia jeden či dvaja ľudia."
+    },
+    {
+     "en": "Newcomers learn by watching; it takes months.",
+     "sk": "Noví sa učia pozeraním; trvá to mesiace."
+    },
+    {
+     "en": "Training exists and at least two people can cover each step.",
+     "sk": "Existuje zaškolenie a každý krok vedia zastať aspoň dvaja."
+    },
+    {
+     "en": "Skills are planned ahead and people rotate through the steps.",
+     "sk": "Zručnosti sa plánujú vopred a ľudia sa v krokoch striedajú."
+    }
+   ]
+  },
+  {
+   "code": "PROC_METRICS",
+   "en": "Metrics",
+   "sk": "Metriky",
+   "asks": "what is measured, and does it drive decisions",
+   "levels": [
+    {
+     "en": "Nobody could say today how long it takes or how often it fails.",
+     "sk": "Nikto dnes nevie povedať, ako dlho trvá ani ako často zlyhá."
+    },
+    {
+     "en": "Some numbers exist and are collected when someone asks.",
+     "sk": "Nejaké čísla sú a zbierajú sa, keď si ich niekto vypýta."
+    },
+    {
+     "en": "Time, volume, and quality are measured regularly and shared with the team.",
+     "sk": "Čas, objem a kvalita sa merajú pravidelne a tím ich vidí."
+    },
+    {
+     "en": "Decisions about the process are made from its numbers.",
+     "sk": "O procese sa rozhoduje podľa jeho čísel."
+    }
+   ]
+  },
+  {
+   "code": "PROC_IMPROVEMENT",
+   "en": "Continuous improvement",
+   "sk": "Priebežné zlepšovanie",
+   "asks": "systematic or crisis-driven",
+   "levels": [
+    {
+     "en": "The process changes only when something breaks.",
+     "sk": "Proces sa mení, len keď sa niečo pokazí."
+    },
+    {
+     "en": "Ideas are raised; some are carried out when there is time.",
+     "sk": "Nápady padajú; niektoré sa urobia, keď je čas."
+    },
+    {
+     "en": "Improvements are collected, chosen, and finished every quarter.",
+     "sk": "Zlepšenia sa zbierajú, vyberajú a dokončujú každý štvrťrok."
+    },
+    {
+     "en": "The effect of each change is measured, and what did not help is undone.",
+     "sk": "Účinok každej zmeny sa meria a čo nepomohlo, sa vráti späť."
+    }
+   ]
+  }
+ ],
+ "technology": [
+  {
+   "code": "AUTOMATION_LEVEL",
+   "type": "single",
+   "en": "How is the work done today?",
+   "sk": "Ako sa práca robí dnes?",
+   "options": [
+    [
+     "0",
+     "By hand or on paper",
+     "Ručne alebo na papieri"
+    ],
+    [
+     "1",
+     "By hand in digital tools (mail, spreadsheets)",
+     "Ručne v digitálnych nástrojoch (mail, tabuľky)"
+    ],
+    [
+     "2",
+     "A system supports the steps",
+     "Kroky podporuje systém"
+    ],
+    [
+     "3",
+     "Systems pass the work on by themselves",
+     "Systémy si prácu odovzdávajú samy"
+    ],
+    [
+     "4",
+     "It runs without people except for exceptions",
+     "Beží bez ľudí okrem výnimiek"
+    ]
+   ]
+  },
+  {
+   "code": "SYSTEM_COUNT",
+   "type": "single",
+   "en": "How many systems does one case touch?",
+   "sk": "Koľkých systémov sa dotkne jeden prípad?",
+   "options": [
+    [
+     "1",
+     "One",
+     "Jeden"
+    ],
+    [
+     "2",
+     "Two",
+     "Dva"
+    ],
+    [
+     "3",
+     "Three or four",
+     "Tri až štyri"
+    ],
+    [
+     "5",
+     "Five or more",
+     "Päť a viac"
+    ]
+   ]
+  },
+  {
+   "code": "INTEGRATION",
+   "type": "single",
+   "en": "How does information get from one system to the next?",
+   "sk": "Ako sa informácia dostane z jedného systému do druhého?",
+   "options": [
+    [
+     "rekeying",
+     "Someone types it again",
+     "Niekto ju prepíše"
+    ],
+    [
+     "file",
+     "Files are exported and imported",
+     "Exportujú a importujú sa súbory"
+    ],
+    [
+     "api",
+     "Systems exchange it directly",
+     "Systémy si ju vymieňajú priamo"
+    ],
+    [
+     "event",
+     "Every change is passed on immediately",
+     "Každá zmena sa odovzdá okamžite"
+    ]
+   ]
+  },
+  {
+   "code": "SYSTEM_LIFECYCLE",
+   "type": "single",
+   "en": "State of the main system",
+   "sk": "Stav hlavného systému",
+   "options": [
+    [
+     "supported",
+     "Supported and maintained",
+     "Podporovaný a udržiavaný"
+    ],
+    [
+     "aging",
+     "Aging, changes are slow",
+     "Starne, zmeny sú pomalé"
+    ],
+    [
+     "end_of_life",
+     "No longer supported",
+     "Už bez podpory"
+    ]
+   ]
+  },
+  {
+   "code": "DATA_QUALITY",
+   "en": "Data quality in this process",
+   "sk": "Kvalita dát v tomto procese",
+   "asks": "can the records be trusted for a decision",
+   "levels": [
+    {
+     "en": "Key information is missing or lives in mail and notes.",
+     "sk": "Kľúčové informácie chýbajú alebo sú v mailoch a poznámkach."
+    },
+    {
+     "en": "Records exist; people check them against another source before using them.",
+     "sk": "Záznamy sú; ľudia ich pred použitím overujú inde."
+    },
+    {
+     "en": "Records are complete enough to decide from, and terms mean the same to everyone.",
+     "sk": "Záznamy stačia na rozhodnutie a pojmy znamenajú pre všetkých to isté."
+    },
+    {
+     "en": "Errors are caught at entry and quality is measured.",
+     "sk": "Chyby sa zachytia pri zadaní a kvalita sa meria."
+    }
+   ]
+  },
+  {
+   "code": "AI_IN_USE",
+   "type": "multi",
+   "en": "AI used in this process today, officially or not",
+   "sk": "AI, ktorá sa v procese dnes používa, oficiálne či nie",
+   "options": [
+    [
+     "automation",
+     "Automation",
+     "Automatizácia"
+    ],
+    [
+     "augmentation",
+     "Assistance",
+     "Asistencia"
+    ],
+    [
+     "analytics",
+     "Analytics",
+     "Analytika"
+    ],
+    [
+     "generation",
+     "Generation",
+     "Generovanie"
+    ],
+    [
+     "agent",
+     "Agents acting in systems",
+     "Agenti konajúci v systémoch"
+    ],
+    [
+     "personal",
+     "Personal tools",
+     "Osobné nástroje"
+    ],
+    [
+     "none",
+     "None",
+     "Žiadna"
+    ]
+   ]
+  }
+ ],
+ "pain": [
+  {
+   "code": "PAIN_AREAS",
+   "type": "multi",
+   "en": "Where is the biggest room for improvement?",
+   "sk": "Kde je najväčší priestor na zlepšenie?",
+   "options": [
+    [
+     "slow",
+     "Waiting and lead time",
+     "Čakanie a dĺžka"
+    ],
+    [
+     "manual_work",
+     "Manual work",
+     "Ručná práca"
+    ],
+    [
+     "errors",
+     "Errors",
+     "Chyby"
+    ],
+    [
+     "rework",
+     "Rework",
+     "Prerábanie"
+    ],
+    [
+     "handoffs",
+     "Handoffs between teams",
+     "Odovzdávanie medzi tímami"
+    ],
+    [
+     "expert_dependency",
+     "Dependence on experts",
+     "Závislosť od expertov"
+    ],
+    [
+     "information",
+     "Finding information",
+     "Hľadanie informácií"
+    ],
+    [
+     "cost",
+     "Cost",
+     "Náklady"
+    ],
+    [
+     "compliance",
+     "Compliance",
+     "Súlad s pravidlami"
+    ],
+    [
+     "customer",
+     "Customer experience",
+     "Zákaznícka skúsenosť"
+    ],
+    [
+     "downtime",
+     "Outages and stops",
+     "Výpadky a prestoje"
+    ],
+    [
+     "tools",
+     "Tools that get in the way",
+     "Nástroje, ktoré prekážajú"
+    ]
+   ]
+  },
+  {
+   "code": "PAIN_RANKED",
+   "type": "text",
+   "en": "Top three, ranked by the expert",
+   "sk": "Prvé tri v poradí podľa experta"
+  },
+  {
+   "code": "PAIN_STORY",
+   "type": "text",
+   "en": "Tell us about the last time it went wrong",
+   "sk": "Porozprávajte o poslednom prípade, keď sa to nepodarilo"
+  },
+  {
+   "code": "MOTIVATIONS",
+   "type": "multi",
+   "en": "What should be better a year from now?",
+   "sk": "Čo má byť o rok lepšie?",
+   "options": [
+    [
+     "speed",
+     "Speed",
+     "Rýchlosť"
+    ],
+    [
+     "cost",
+     "Cost",
+     "Náklady"
+    ],
+    [
+     "quality",
+     "Quality",
+     "Kvalita"
+    ],
+    [
+     "free_experts",
+     "Free the experts' time",
+     "Uvoľniť čas expertov"
+    ],
+    [
+     "reliability",
+     "Reliability",
+     "Spoľahlivosť"
+    ],
+    [
+     "scale",
+     "Handle more volume",
+     "Zvládnuť väčší objem"
+    ],
+    [
+     "automate",
+     "Automate",
+     "Automatizovať"
+    ],
+    [
+     "add_ai",
+     "Use AI",
+     "Použiť AI"
+    ],
+    [
+     "compliance",
+     "Safer compliance",
+     "Istejší súlad"
+    ]
+   ]
+  },
+  {
+   "code": "METRICS_TRACKED",
+   "type": "multi",
+   "en": "What is measured today?",
+   "sk": "Čo sa dnes meria?",
+   "options": [
+    [
+     "time",
+     "Time",
+     "Čas"
+    ],
+    [
+     "cost",
+     "Cost",
+     "Náklady"
+    ],
+    [
+     "quality",
+     "Quality and errors",
+     "Kvalita a chyby"
+    ],
+    [
+     "volume",
+     "Volume",
+     "Objem"
+    ],
+    [
+     "compliance",
+     "Compliance",
+     "Súlad"
+    ],
+    [
+     "satisfaction",
+     "Satisfaction",
+     "Spokojnosť"
+    ],
+    [
+     "none",
+     "Nothing",
+     "Nič"
+    ]
+   ]
+  },
+  {
+   "code": "BASELINE_METRIC",
+   "type": "text",
+   "en": "The one number that would prove it got better, and its value today",
+   "sk": "Jedno číslo, ktoré by dokázalo zlepšenie, a jeho dnešná hodnota"
+  },
+  {
+   "code": "REFERENCE_CASES",
+   "type": "text",
+   "en": "Where can we get 40–60 real cases with known outcomes?",
+   "sk": "Odkiaľ získame 40 – 60 skutočných prípadov so známym výsledkom?"
+  }
+ ],
+ "flow": [
+  {
+   "code": "FLOW_CADENCE",
+   "type": "text",
+   "en": "Last change to how this team works, and when it took effect",
+   "sk": "Posledná zmena v práci tímu a kedy začala platiť"
+  },
+  {
+   "code": "FLOW_LEADTIME",
+   "type": "text",
+   "en": "How long it took from decision to effect",
+   "sk": "Ako dlho trvala od rozhodnutia po účinok"
+  },
+  {
+   "code": "FLOW_FAILURE",
+   "type": "text",
+   "en": "What happened after the last failure",
+   "sk": "Čo sa dialo po poslednom zlyhaní"
+  },
+  {
+   "code": "FLOW_UNPLANNED",
+   "type": "text",
+   "en": "Share of last week that was unplanned work",
+   "sk": "Podiel neplánovanej práce za posledný týždeň"
+  }
+ ]
+}

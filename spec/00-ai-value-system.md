@@ -60,8 +60,10 @@ AIROI's design rests on a small number of empirical claims. They are listed here
 | Stopping rules correlate with realized value (Acceptance Card kill criteria) | 31 % of CIOs have rules for when a pilot does not go to production and 17 % for ending low-value production AI; both groups are 2.3–2.6× more likely to be top performers (Gartner 2026; survey of 2,002 CIOs, correlation) | supported (survey, correlation) |
 | Agentic cost per outcome is set at run time, not by price lists (D4 §5, RF-58) | inference cost per agentic workflow forecast to rise more than fivefold through 2028; reasoning models consume 5–30× the tokens of basic chatbots; AI costs described as "probabilistic and determined at run time" (Gartner 2026) | forecast — Grade C; used for the sizing rule, not as a number |
 | Headcount reduction is not evidence of return (D4 §5, RF-49) | ~80 % of organizations piloting or deploying autonomous capabilities report workforce reductions, at nearly equal rates whether their AI returns are higher or modest to negative (Gartner 2026; survey of 350 executives at organizations with ≥ $1 bn revenue, correlation) | supported (survey, correlation) |
-| Agents need governance below action authority, and inventories must include unsanctioned agents (ACM D7 scoping, AI Register) | baseline controls even for read-only agents — scoped data access, authentication, usage logging (Gartner, May 2026); a central agent inventory covering sanctioned and shadow AI (Gartner, April 2026); 54 % of organizations have no defined approach to limiting agent access or rely on human access rights (Gartner 2026; survey of 297 security leaders) | supported (analyst guidance + survey) |
+| Agents need governance below action authority, and inventories must include unsanctioned agents (ACM C7 scoping, AI Register) | baseline controls even for read-only agents — scoped data access, authentication, usage logging (Gartner, May 2026); a central agent inventory covering sanctioned and shadow AI (Gartner, April 2026); 54 % of organizations have no defined approach to limiting agent access or rely on human access rights (Gartner 2026; survey of 297 security leaders) | supported (analyst guidance + survey) |
 | Agents need data meaning, not only data provenance (D4 `data_requirement`, ACM DATA_STEWARDSHIP) | missing semantics makes agents inaccurate and wastes spending (Gartner, May 2026); an enterprise context layer combining semantics, operational state, and provenance (Gartner, November 2026) | supported as heuristic (analyst position) |
+| Human review is not a control by itself (D4 §3 oversight load, RF-61) | in 106 experiments, human–AI combinations performed worse on average than the better of the two alone (g = −0.23), with the loss concentrated in decision tasks (Vaccaro, Almaatouq & Malone 2024) | supported (meta-analysis); the workload limit itself is an AIROI rule |
+| Technology cases run over, sometimes badly, so commitment is staged (D5 Part 3) | cost overruns of 5,392 IT projects follow a power law with a fat tail of extreme cases (Flyvbjerg et al. 2022) | supported for IT projects in general; staging is the AIROI response |
 | Role redesign for work with agents correlates with value (D5 Part 5) | 4 % of CIOs have a plan to redesign roles for people working with agents; they are 2.4× more likely to be top performers (Gartner 2026; survey of 2,002 CIOs, correlation) | supported (survey, correlation) |
 
 The widely repeated claim that "95 % of generative-AI pilots fail" is **not** used: its method and success definition are too narrow to carry weight.
@@ -72,9 +74,10 @@ The widely repeated claim that "95 % of generative-AI pilots fail" is **not** us
 2. Ambition is cheaper to calibrate than Potential is to estimate (§4.3).
 3. The advisor ∥ co-analyst pattern yields a deeper case without longer elapsed time (Spec 02) — self-perceived speed-up is a known bias, so it must be measured, not felt.
 4. Tiers deliver distinct, increasing return-confidence (Spec 07).
-5. Ambition-match thresholds and the WIP limit (D4 §4, RF-40) — heuristics consistent with practice, not derived rules.
+5. Ambition-match thresholds, the WIP limit, and the numeric thresholds of the Red-Flag Catalog (D4 §4, Spec 05 §8) — heuristics consistent with practice, not derived rules.
+6. Tier ceilings on commitment (Spec 07 §1) and the calibration constants of Spec 09 §5 (prior weight of five engagements, target hit rates per grade).
 
-Sources: McKinsey, *The State of AI* (2025, 2026); BCG, *Are You Generating Value from AI? The Widening Gap* (2025) and *AI at Work* (2026); KPMG AI Quarterly Pulse (Q3 2026); Protiviti finance-leader survey (2026); Stanford HAI, *AI Index 2026*, ch. 4; METR, *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity* (2025); NBER Working Paper 33777; Google Cloud, *DORA State of AI-assisted Software Development* (2025); Gartner public press releases and articles (no paid research): agentic AI project cancellations (June 2025; reaffirmed on the *Gartner Hype Cycle* page, 1 Oct 2026); *Six steps to manage AI agent sprawl* (28 Apr 2026); *Autonomous business and AI layoffs may create budget room but do not deliver returns* (5 May 2026); *Lack of semantics causes inaccurate AI agents and wasted spending* (11 May 2026); *Applying uniform governance across AI agents will lead to enterprise AI agent failure* (26 May 2026); *Top five actions for CISOs to take by end of 2026* (30 Sep 2026); *Survey finds only 13 % of CIOs say their enterprise has realized significant or transformational value from AI* (19 Oct 2026); *Agentic AI's next hurdle is cost* (26 Oct 2026); *AI context platforms and the agentic AI value gap* (23 Nov 2026).
+Sources: McKinsey, *The State of AI* (2025, 2026); BCG, *Are You Generating Value from AI? The Widening Gap* (2025) and *AI at Work* (2026); KPMG AI Quarterly Pulse (Q3 2026); Protiviti finance-leader survey (2026); Stanford HAI, *AI Index 2026*, ch. 4; METR, *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity* (2025); NBER Working Paper 33777; Vaccaro, Almaatouq & Malone, *When combinations of humans and AI are useful*, Nature Human Behaviour 8 (2024), 2293–2303; Flyvbjerg et al., *The Empirical Reality of IT Project Cost Overruns* (2022, arXiv:2210.01573); Google Cloud, *DORA State of AI-assisted Software Development* (2025); Gartner public press releases and articles (no paid research): agentic AI project cancellations (June 2025; reaffirmed on the *Gartner Hype Cycle* page, 1 Oct 2026); *Six steps to manage AI agent sprawl* (28 Apr 2026); *Autonomous business and AI layoffs may create budget room but do not deliver returns* (5 May 2026); *Lack of semantics causes inaccurate AI agents and wasted spending* (11 May 2026); *Applying uniform governance across AI agents will lead to enterprise AI agent failure* (26 May 2026); *Top five actions for CISOs to take by end of 2026* (30 Sep 2026); *Survey finds only 13 % of CIOs say their enterprise has realized significant or transformational value from AI* (19 Oct 2026); *Agentic AI's next hurdle is cost* (26 Oct 2026); *AI context platforms and the agentic AI value gap* (23 Nov 2026).
 
 Analyst forecasts phrased as "up to" or "more than" are not evidence for Potential; where they inform a rule, the rule carries at most Grade C.
 
@@ -167,7 +170,7 @@ The activities are universal verbs. Any engagement format (see adoption tiers, S
 #### Realize
 
 - **Core question:** *Is the value actually being created?*
-- **What happens:** the client executes the roadmap. The framework does not deliver this activity — it prepares it: owners named at Decide, quick wins sequenced first, implementation options resolved (provider app / custom software / own model / no AI).
+- **What happens:** the client executes the roadmap and moves each opportunity through its remaining commitment gates (Spec 09 §2). The framework does not deliver this activity — it prepares it: owners named at Decide, quick wins sequenced first, each opportunity committed only as far as its evidence reaches (stages K1–K3), implementation rung resolved (A0–A5).
 - **Output:** realized changes in the client's processes and economics.
 - **Value contribution:** this *is* the return. Everything before it was cost.
 - **Led by:** Sponsor. The practitioner's role is preparation (before) and measurement (after).
@@ -175,8 +178,8 @@ The activities are universal verbs. Any engagement format (see adoption tiers, S
 #### Recalibrate
 
 - **Core question:** *Did the return materialize — and what does that teach the system?*
-- **What happens:** at agreed intervals after the engagement, realized return is compared against the return case. Deviations feed back: sector baselines shift, Red-Flag Catalog gains rules, the opportunity pool gains evidence.
-- **Output:** measured return delta + updated calibration assets.
+- **What happens:** at agreed intervals after the engagement, realized return is compared against the return case, attributed, and given a verdict: scale, continue, fix, or stop (Spec 09). Deviations feed back: sector baselines shift, Red-Flag Catalog gains rules, the opportunity pool gains evidence.
+- **Output:** Return Records + updated calibration assets.
 - **Value contribution:** converts every engagement into calibration for the next one. A practitioner with N engagements runs a measurably sharper system than at their first.
 - **Led by:** Lead Advisor with the Sponsor.
 
@@ -197,9 +200,9 @@ The activities are universal verbs. Any engagement format (see adoption tiers, S
 Return(o) = Potential(o) × Fit(o)      where Fit(o) = Match(o, Ambition) × Capacity(o)
 ```
 
-Return is judged **per opportunity `o`**; the portfolio's return is the sum of its opportunities' returns.
+Return is judged **per opportunity `o`**; the portfolio's return is the sum of its opportunities' returns **within each return form** — cash, freed capacity, avoided loss (D4 §5). Forms are reported side by side and never added together: an hour freed is not a euro received.
 
-- **Potential** — the value an opportunity creates *if realized*: efficiency gained, revenue enabled, risk reduced, capacity freed. Always anchored to a specific process and owner (leak #2).
+- **Potential** — the **net** value an opportunity creates *if realized* over the engagement's horizon: benefit (efficiency gained, revenue enabled, risk reduced, capacity freed) **minus the full cost of getting it** — build, run, human oversight, and the change of work. A range, not a point; the range may include zero or loss. Always anchored to a specific process and owner (leak #2). A benefit quoted without its cost is not Potential.
 - **Ambition** — how much change the organization *wants*, expressed as the Ambition Vector (Sustain / Scale / Shift, 100 points). The vector is a **distribution, not a magnitude**: it says where the organization wants change, not how much "ambition" it has. A Sustain-dominant organization is not low on ambition — it can have excellent fit for efficiency work.
 - **Match** — how well the opportunity's ambition class matches the vector: `strong` / `partial` / `none` (D4 §4). Match acts as a filter and a discount, never as arithmetic on the vector.
 - **Capacity** — how much of *this* change the organization *can absorb*: the ACM prerequisites for the opportunity's rung and action level, data readiness for its data requirement, the flow state of the owning team, and change leadership behind it (ACM CHANGE_LEADERSHIP — coalition, track record, manager readiness). The organization-wide ACM score is an input, not the answer.
@@ -231,6 +234,8 @@ The cost asymmetry is a working hypothesis (§1.3, Grade C). The opposite risk i
 | **Orphan value** | opportunity lists with no process anchor or owner | #2 |
 | **Precision theater** | Return computed to two decimal places from graded estimates | #3 |
 | **Fit-blind roadmaps** | sequencing by opportunity value alone, ignoring absorption capacity | #1 |
+| **Gross return** | benefits presented without oversight and change cost, or cash and freed hours added into one figure | #3, #4 |
+| **All-or-nothing approval** | funding full rollout at the Decision Session because the case looked good on paper | #3, #4 |
 | **Vector arithmetic** | multiplying or scoring the Ambition Vector as if more Shift meant more Fit | #1, #3 |
 | **Average-capacity Fit** | judging an opportunity's Fit from the organization-wide maturity average instead of what that opportunity needs | #3 |
 
@@ -289,14 +294,16 @@ The loop is what makes the framework a *system* rather than a checklist: the sam
 | 01 | Guiding Principles | the seven decision rules |
 | 02 | Lifecycle | stages, actors, governance, quality gates; mapping stages → chain activities |
 | 03 | Disciplines D1–D5 | execution detail per discipline, incl. Return Equation contribution |
-| 03/ACM | The AIROI Capacity Model | 7-domain organizational AI capacity model used by D3 (NIST AI RMF-grounded; D7 for AI that acts) |
+| 03/ACM | The AIROI Capacity Model | 7-domain organizational AI capacity model used by D3 (NIST AI RMF-grounded; C7 for AI that acts) |
 | 04 | Data Standard | JSON envelope, field schema, Evidence Grades, rationale contract, margin notes |
 | 05 | Red-Flag Catalog | declarative cross-check rules (trigger, severity, session action) |
 | 06 | Artifacts | templates, minimum sets per tier, report gradient |
 | 07 | Adoption | tiers as return-confidence levels, client commitments, quality gates |
 | 08 | Glossary | canonical definitions |
+| **09** | Realize & Recalibrate | commitment gates after Decide, Return Record, attribution, verdicts, calibration arithmetic |
+| 03/PDM | Process Deep-Dive Model | statement-pick model for D3 lens 2 |
 
-Documents 01–08 elaborate this one; this document is the root they attach to.
+Documents 01–09 elaborate this one; this document is the root they attach to.
 
 ---
 

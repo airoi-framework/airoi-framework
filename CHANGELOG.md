@@ -2,6 +2,72 @@
 
 All notable changes to the AIROI Framework blueprint and specification.
 
+## v0.13 — Executable gates, staged commitment, closed loop
+
+The rules can now be run, not only read; Decide approves a stage instead
+of a project; and the Recalibrate promise has a protocol.
+
+**Breaking for existing files:** ACM domains are renamed **D1–D7 → C1–C7**
+(same order), because they collided with disciplines D1–D5. Field codes
+(`VALUE_OWNERSHIP`, …) are unchanged, so exported answers stay readable.
+
+### Logic corrected
+
+- **Commitment stages K0–K3** (D5 Part 3) — Park, Prove, Pilot, Operate,
+  each with entry conditions, `stage_budget`, and `next_gate`. Before, the
+  rules asked at Decide for evidence that only a test can produce.
+  Tiers cap the stage: Pulse K1, Case K2, Launch K2 with K3 prepared.
+- **Potential is net** — benefit minus build, run, oversight, and change,
+  always a range. RF-55 is now "Incomplete cost" and critical (was
+  advisory, change cost only).
+- **Return forms are not added together** — `cash`, `capacity`,
+  `avoided_loss`. Freed capacity without a named use counts as zero.
+- **Prerequisites are not averages** — a missing stop mechanism could be
+  averaged away by good logging. Now every sub-capacity must be assessed
+  and none may sit below a floor (ACM §5).
+- **Deterministic ranking** — Fit class, then the low end of net
+  Potential, above a materiality threshold agreed with leadership (D4 §6).
+- **RF-40** — an F2 owner may carry one quick win per horizon; the old
+  rule allowed "quick wins only" and zero slots at once. Counted per owner
+  and horizon. **RF-33** no longer fires at S0.
+- **RF-50, RF-51, RF-52 cannot be carried** by a note.
+
+### Added
+
+- **Spec 09 Realize & Recalibrate** — who holds gates, Return Record, the
+  highest grade each attribution method allows, verdicts and causes, how
+  far one engagement may move a baseline, when a rule is demoted.
+- **RF-59…RF-64** — immaterial opportunity, commitment above evidence,
+  rubber-stamp oversight, unredeployed capacity, return above its
+  attribution, missed gate. Catalog version 5, 64 rules, with exact
+  default thresholds for every rule (Spec 05 §8).
+- **PDM** — the process deep-dive model and its instrument.
+- **Decision Workbench**, a command line (`tools/airoi.mjs`), a schema for
+  the engagement file (Spec 04 §10), tests, a worked example, a guide.
+- The rule tables and the PDM are generated from `catalog/`.
+
+### Defects fixed in the two published instruments
+
+- **Ambition Calibration changed the agreed vector silently.** The
+  headline and the Markdown export showed adjusted numbers that nobody in
+  the room had agreed to and that differed from the JSON export. The
+  agreed vector is now shown everywhere; corrections are proposals in
+  advisor mode.
+- **An untouched 33/34/33 slider was exported as an answer.**
+- **Imported hypotheses appeared as selected answers in respondent mode**
+  in both instruments, which violates P5. They are now visible to the
+  advisor only and stay out of respondent exports.
+- RF thresholds differed between instruments and catalog (RF-01, RF-09);
+  RF-04 was missing. Imported text is escaped.
+
+### Regulation and sources (checked December 2026)
+
+- AI Act Art. 4 wording after Regulation (EU) 2026/1744; two prohibited
+  practices from 2 December 2026; NIST SI RMF 2.0 initial public draft
+  tracked. The constants of stages, floors, and shrinkage are framework
+  hypotheses, listed as such (Spec 00 §1.3); no delivery cycle has tested
+  them yet.
+
 ## v0.12 — Run-time agent cost, stopping-rule evidence, agent governance
 
 Six additions where AIROI was silent or weaker than public analyst

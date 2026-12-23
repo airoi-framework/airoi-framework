@@ -73,11 +73,11 @@ At the Alignment Session, leadership calibrates the vector on a **100-point inst
 
 ### 5. Realism Rules
 
-Declarative post-calibration checks; violations downgrade or strike recommendations (enforced again in D5):
+Declarative post-calibration checks; violations downgrade or strike recommendations (enforced again in D5). **A rule never rewrites the vector.** It proposes a correction to the advisor, who raises it in the room; the vector on record is always the one leadership agreed to. An instrument that adjusts the numbers silently has replaced the client's answer with its own.
 
 | Rule | Trigger | Action |
 |---|---|---|
-| Uncertainty mismatch | Shift > 30 while tolerance for uncertainty is low | move Shift points to Scale; flag for session |
+| Uncertainty mismatch | Shift > 30 while tolerance for uncertainty is low | propose moving Shift points to Scale; flag for session |
 | Capacity mismatch | Scale + Shift high while capability assessment shows foundational gaps | foundation-first sequencing; flag |
 | Investment mismatch | declared ambition exceeds any plausible budget signal | vector or budget is wrong — resolve before Decide |
 | Leadership split | no shared vector achievable | stop condition (Spec 02 §6) |

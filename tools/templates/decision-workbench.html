@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision Workbench — AIROI Instrument</title>
+<style>
+  :root {
+    --ink: #1c1917; --muted: #78716c; --line: #e7e5e4; --paper: #fafaf9; --card: #ffffff;
+    --accent: #4f46e5; --accent-soft: #eef2ff; --accent-deep: #3730a3;
+    --l0: #d6d3d1; --l1: #a5b4fc; --l2: #6366f1; --l3: #312e81; --na: #e7e5e4;
+    --ok: #059669; --warn: #d97706;
+    --grade-a: #166534; --grade-b: #1d4ed8; --grade-c: #b45309; --grade-x: #57534e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; font-size: 15px; }
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 22px; display: flex; align-items: center; gap: 14px; }
+  .topbar .brand { font-weight: 700; color: var(--accent-deep); font-size: 1rem; }
+  .topbar .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+  .topbar .spacer { flex: 1; }
+  .topbar { flex-wrap: wrap; }
+  .tb-btn, .btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+  .tb-btn:hover, .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 1px; }
+  nav.tabs { display: flex; gap: 4px; padding: 0 22px; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav.tabs button { border: none; background: none; padding: 11px 14px; font: inherit; font-size: 0.9rem; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav.tabs button.on { color: var(--accent-deep); border-color: var(--accent); font-weight: 600; }
+  nav.tabs .n { font-size: 0.75rem; background: var(--line); border-radius: 9px; padding: 0 7px; margin-left: 5px; color: var(--ink); }
+  nav.tabs .n.bad { background: #b91c1c; color: #fff; }
+  main { max-width: 1240px; margin: 0 auto; padding: 22px; }
+  .strip { display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: baseline; margin-bottom: 20px; }
+  .strip div b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .strip div span { color: var(--muted); font-size: 0.8rem; }
+  .strip .state.ok b { color: #047857; } .strip .state.no b { color: #b91c1c; }
+  .split { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+  .panel h2 { font-size: 1.08rem; color: var(--accent-deep); margin-bottom: 4px; }
+  .panel h3 { font-size: 0.92rem; margin: 20px 0 8px; }
+  .lead { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; max-width: 75ch; }
+  .opp { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; cursor: pointer; }
+  .opp:hover { border-color: var(--accent); } .opp.on { border-color: var(--accent); background: var(--accent-soft); }
+  .opp .t { font-weight: 600; font-size: 0.92rem; } .opp .m { font-size: 0.78rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-top: 3px; }
+  .opp .m .crit { color: #b91c1c; font-weight: 600; }
+  .range { position: relative; height: 14px; margin-top: 7px; background: linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat; }
+  .range i { position: absolute; top: 3px; height: 8px; border-radius: 4px; background: var(--l2); min-width: 3px; }
+  .range i.neg { background: #d97706; }
+  .range u { position: absolute; top: 0; height: 14px; width: 1px; background: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px 14px; }
+  .grid .wide { grid-column: 1 / -1; }
+  .f label { display: block; font-size: 0.79rem; font-weight: 600; margin-bottom: 3px; }
+  .f input[type=text], .f input[type=number], .f input[type=date], .f select, .f textarea { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; font: inherit; font-size: 0.86rem; background: #fff; color: var(--ink); }
+  .f textarea { min-height: 54px; resize: vertical; }
+  .f .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .f.chk label { font-weight: 400; font-size: 0.86rem; display: flex; gap: 8px; align-items: flex-start; } .f.chk input { margin-top: 4px; }
+  .ladder { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 14px 0 4px; background: var(--paper); font-size: 0.88rem; }
+  .ladder ul { margin: 5px 0 0 18px; }
+  .flag { border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 8px; padding: 10px 13px; margin-bottom: 8px; background: var(--card); font-size: 0.88rem; }
+  .flag.critical { border-left-color: #b91c1c; } .flag.advisory { border-left-color: var(--warn); } .flag.done { border-left-color: var(--ok); }
+  .flag .id { font-family: ui-monospace, monospace; font-size: 0.75rem; background: var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  .flag .act { color: var(--muted); margin-top: 3px; } .flag input { width: 100%; margin-top: 7px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; font: inherit; font-size: 0.85rem; }
+  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 0.86rem; } th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td input, td select { font: inherit; font-size: 0.84rem; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: #fff; width: 100%; min-width: 90px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .report h2 { margin-top: 22px; } .report p, .report li { max-width: 80ch; } .report ul { margin-left: 20px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 20px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  @media print { .topbar, nav.tabs, .row, .noprint { display: none !important; } body { background: #fff; font-size: 12px; } .panel { border: none; padding: 0; } main { padding: 0; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AIROI · Decision Workbench<small data-t="sub"></small></div><div class="spacer"></div>
+  <button class="tb-btn" id="bImport" data-t="import"></button><input type="file" id="file" accept=".json" multiple hidden>
+  <button class="tb-btn" id="bExport" data-t="export"></button>
+  <button class="tb-btn" id="bExample" data-t="example"></button>
+  <button class="tb-btn" id="bLang"></button><button class="tb-btn" id="bNew" data-t="clear"></button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<footer>AIROI Framework reference implementation · D4, D5, Spec 05, Spec 09 · <span data-t="local"></span> · CC-BY-SA 4.0</footer>
+<script>
+"use strict";
+/*@ENGINE@*/
+const CATALOG = { rules: /*@CATALOG@*/ };
+const EXAMPLE = /*@EXAMPLE@*/;
+const RULE = Object.fromEntries(CATALOG.rules.map(r => [r.id, r]));
+const L = {
+  en: { sub: "advisor side · opportunities, gates, returns", import: "⤓ Import", export: "⇩ Save engagement", example: "Load example", clear: "New", local: "data stays in this browser", t_case: "Case", t_opps: "Opportunities", t_flags: "Red flags", t_road: "Roadmap", t_ret: "Returns & register", t_report: "Decision page",
+    ready: "Decide-ready", notready: "Not Decide-ready", open: "critical flags open", risk: "at risk until the next gates", net: "net Potential", cash: "cash", capacity: "freed capacity", avoided_loss: "avoided loss", unspecified: "no return form", empty: "No opportunities yet. Import an engagement file or instrument exports, load the example, or add the first opportunity.", add: "Add opportunity", del: "Delete", fit: "Fit", gaps: "Gaps", highest: "Highest stage the evidence supports", blocks: "Before the next stage", nothing: "Nothing blocks the next stage.", flagsLead: "Every critical flag needs one line: what resolves it, or what risk is carried and who accepted it.", resolve: "Resolved by, or carried because…", noflags: "No red flags.", mattered: "Mattered", caseLead: "Import the exports of the Ambition, Capacity, and Process instruments here; they merge into one engagement file.", owners: "Realization owners", addOwner: "Add owner", acm: "Capacity (ACM)", roadLead: "One opportunity per owner and horizon. Owners at F2 carry quick wins only, owners at F1 none.", retLead: "One record per opportunity and review. The verdict closes the review.", addRet: "Add Return Record", addReg: "Add register entry", register: "AI Register", returns: "Return Records", position: "Cash position to date, engagement cost included", confirmNew: "Discard the current engagement? Save it first if you need it.", confirmEx: "Replace the current engagement with the example?", copy: "Copy as Markdown", print: "Print / PDF", copied: "Copied.", confirmDel: "Delete this opportunity?", incomplete: "cost incomplete", unnamed: "Untitled opportunity" },
+  sk: { sub: "strana poradcu · príležitosti, brány, návratnosť", import: "⤓ Import", export: "⇩ Uložiť engagement", example: "Načítať príklad", clear: "Nový", local: "dáta zostávajú v tomto prehliadači", t_case: "Prípad", t_opps: "Príležitosti", t_flags: "Red flags", t_road: "Roadmapa", t_ret: "Návratnosť a register", t_report: "Rozhodovacia strana",
+    ready: "Pripravené na rozhodnutie", notready: "Nepripravené na rozhodnutie", open: "otvorených kritických flagov", risk: "v riziku do najbližších brán", net: "čistý Potential", cash: "hotovosť", capacity: "uvoľnená kapacita", avoided_loss: "odvrátená strata", unspecified: "bez formy návratu", empty: "Zatiaľ žiadne príležitosti. Importujte engagement alebo exporty nástrojov, načítajte príklad alebo pridajte prvú príležitosť.", add: "Pridať príležitosť", del: "Odstrániť", fit: "Fit", gaps: "Medzery", highest: "Najvyšší stupeň, ktorý dôkazy unesú", blocks: "Pred ďalším stupňom treba", nothing: "Ďalšiemu stupňu nič nebráni.", flagsLead: "Každý kritický flag potrebuje jeden riadok: čo ho rieši, alebo aké riziko nesiete a kto ho prijal.", resolve: "Vyriešené tým, že… alebo nesieme, lebo…", noflags: "Žiadne red flags.", mattered: "Zavážil", caseLead: "Sem importujte exporty nástrojov Ambition, Capacity a Process; spoja sa do jedného súboru.", owners: "Vlastníci realizácie", addOwner: "Pridať vlastníka", acm: "Kapacita (ACM)", roadLead: "Jedna príležitosť na vlastníka a horizont. Vlastník v F2 nesie len quick win, v F1 nič.", retLead: "Jeden záznam na príležitosť a hodnotenie. Hodnotenie uzatvára verdikt.", addRet: "Pridať Return Record", addReg: "Pridať záznam registra", register: "AI Register", returns: "Return Records", position: "Hotovostná pozícia k dnešku vrátane ceny engagementu", confirmNew: "Zahodiť aktuálny engagement? Ak ho potrebujete, najprv ho uložte.", confirmEx: "Nahradiť aktuálny engagement príkladom?", copy: "Kopírovať ako Markdown", print: "Tlač / PDF", copied: "Skopírované.", confirmDel: "Odstrániť túto príležitosť?", incomplete: "náklady neúplné", unnamed: "Príležitosť bez názvu" }
+};
+const O = {
+  arch: ["automation", "augmentation", "analytics", "generation", "agent", "none"], axis: ["sustain", "scale", "shift"],
+  rung: [["A0", "A0 No AI"], ["A1", "A1 Use"], ["A2", "A2 Instruct"], ["A3", "A3 Ground"], ["A4", "A4 Specialize"], ["A5", "A5 Own"]],
+  act: [["X0", "X0 Inform"], ["X1", "X1 Draft"], ["X2", "X2 Act with approval"], ["X3", "X3 Act within bounds"]],
+  stakes: [["S0", "S0 Negligible"], ["S1", "S1 Recoverable"], ["S2", "S2 Serious"], ["S3", "S3 Critical"]],
+  over: [["O1", "O1 Human decides"], ["O2", "O2 Human approves"], ["O3", "O3 Human monitors"], ["O4", "O4 Autonomous, tripwires"]],
+  basis: ["intended_output", "worst_plausible_action"], rev: ["reversible", "compensable", "irreversible"], cap: ["sufficient", "gap_closable", "insufficient"],
+  aic: ["prohibited", "high_risk_annex_iii", "high_risk_annex_i", "transparency_art50", "minimal", "not_applicable"], air: ["provider", "deployer", "both", "not_applicable"],
+  vc: ["efficiency", "revenue", "risk"], form: ["cash", "capacity", "avoided_loss"], grade: ["A", "B", "C", "X"], src: ["measured_baseline", "reference_class", "expert_estimate", "self_reported", "vendor_claim"],
+  dec: ["proceed", "park", "reject"], k: [["K0", "K0 Park"], ["K1", "K1 Prove"], ["K2", "K2 Pilot"], ["K3", "K3 Operate"]], hz: ["0-3", "3-6", "6-12"], lower: ["not_run", "fails_bar", "meets_bar"],
+  mt: ["outcome", "activity"], bs: ["measured", "planned", "estimated"], ev: ["not_run", "meets_bar", "fails_bar"], es: ["reference_set", "operation"], att: ["randomized", "comparison_group", "trend_adjusted", "before_after", "self_reported"],
+  pilot: ["target_reached", "below_target"], flow: [["F1", "F1 Underwater"], ["F2", "F2 Steady"], ["F3", "F3 Investing"], ["F4", "F4 Compounding"]], ver: ["scale", "continue", "fix", "stop"], cause: ["potential", "match", "capacity", "execution", "external", "measurement"], fria: ["planned", "done", "not_required"], sanc: ["approved", "sanctioned", "unsanctioned"], tier: ["pulse", "case", "launch"]
+};
+const agent = o => o.archetype === "agent" || ["X2", "X3"].includes(o.action_level), hr = o => String(o.ai_act_class || "").startsWith("high_risk");
+/* [path, type, en, sk, options, visible-when] */
+const FORM = [
+  ["Address", "Adresa", [["title", "text", "Title", "Názov", 0, 0, 1], ["process", "proc", "Process", "Proces"], ["owner", "owner", "Realization owner", "Vlastník realizácie"], ["pain", "area", "Pain, in the expert's words", "Bolesť slovami experta", 0, 0, 1]]],
+  ["Classification", "Klasifikácia", [["archetype", "sel", "Archetype", "Archetyp", O.arch], ["ambition_class", "sel", "Ambition class", "Trieda ambície", O.axis], ["adaptation_rung", "sel", "Adaptation rung", "Stupeň Adaptation Ladder", O.rung], ["lower_rung_eval", "sel", "Lower rung on the same cases", "Nižší stupeň na tých istých prípadoch", O.lower, o => ["A3", "A4", "A5"].includes(o.adaptation_rung)], ["action_level", "sel", "Action level", "Úroveň akcie", O.act], ["stakes", "sel", "Stakes", "Stakes", O.stakes], ["stakes_basis", "sel", "Stakes judged on", "Stakes posúdené podľa", O.basis], ["oversight_mode", "sel", "Oversight", "Dohľad", O.over], ["ai_act_class", "sel", "AI Act class", "Trieda AI Act", O.aic], ["ai_act_role", "sel", "AI Act role", "Rola AI Act", O.air], ["high_risk_plan.oversight_persons", "csv", "Named oversight persons", "Menované osoby dohľadu", 0, hr], ["high_risk_plan.art26_planned", "chk", "Art. 26 duties are on the roadmap", "Povinnosti podľa čl. 26 sú v roadmape", 0, hr], ["high_risk_plan.fria", "sel", "Impact assessment (Art. 27)", "Posúdenie vplyvu (čl. 27)", O.fria, hr], ["sponsor_exception.reason", "text", "Sponsor exception: reason", "Výnimka sponzora: dôvod", 0, o => ["S2", "S3"].includes(o.stakes)], ["sponsor_exception.by", "text", "Sponsor exception: by", "Výnimka sponzora: kto", 0, o => ["S2", "S3"].includes(o.stakes)]]],
+  ["Agent", "Agent", [["tool_reach", "csv", "Tools and systems it can touch", "Nástroje a systémy, ktorých sa dotkne", 0, agent, 1], ["action_reversibility", "sel", "Worst action is", "Najhoršia akcia je", O.rev, agent], ["action_reaches", "csv", "Reaches: customers, money, persons", "Zasahuje: customers, money, persons", 0, agent], ["agent.identity", "text", "Own identity", "Vlastná identita", 0, agent], ["agent.log_owner", "text", "Log owner", "Vlastník logov", 0, agent], ["agent.stop_tested", "chk", "Stop mechanism tested", "Zastavenie je otestované", 0, agent], ["agent.data_access_scoped", "chk", "Data access is scoped", "Prístup k dátam je obmedzený", 0, agent], ["agent.usage_logged", "chk", "Usage is logged", "Použitie sa zaznamenáva", 0, agent], ["untrusted_input", "chk", "Reads mail, web, or uploaded files", "Číta maily, web alebo nahraté súbory", 0, agent], ["input_isolated", "chk", "That input cannot trigger actions", "Tento vstup nemôže spustiť akcie", 0, agent], ["run_cost.expected_tokens_per_outcome", "num", "Tokens per outcome, expected", "Tokeny na výsledok, očakávané", 0, agent], ["run_cost.tail_tokens_per_outcome", "num", "Tokens per outcome, tail", "Tokeny na výsledok, chvost", 0, agent], ["card.cost_ceiling.per_outcome", "num", "Cost ceiling per outcome", "Strop nákladov na výsledok", 0, agent], ["card.cost_ceiling.per_period", "num", "Cost ceiling per period", "Strop nákladov na obdobie", 0, agent], ["card.cost_ceiling.stop_tested", "chk", "Automatic cost stop tested", "Automatické zastavenie otestované", 0, agent]], agent],
+  ["Fit", "Fit", [["capacity_grade", "sel", "Capacity for this change", "Kapacita na túto zmenu", O.cap], ["data_requirement.statement", "text", "Data requirement", "Požiadavka na dáta", 0, 0, 1], ["data_requirement.met", "chk", "Data requirement met", "Požiadavka na dáta splnená"]]],
+  ["Potential over the horizon", "Potential za horizont", [["benefit", "rng", "Benefit", "Prínos"], ["cost.build", "rng", "Cost: build", "Náklad: vybudovanie"], ["cost.run", "rng", "Cost: run", "Náklad: prevádzka"], ["cost.oversight", "rng", "Cost: oversight", "Náklad: dohľad"], ["cost.change", "rng", "Cost: change of work", "Náklad: zmena práce"], ["benefit.grade", "sel", "Grade of the benefit", "Grade prínosu", O.grade], ["benefit.basis", "sel", "Benefit based on", "Prínos vychádza z", O.src], ["value_class", "sel", "Value class", "Trieda hodnoty", O.vc], ["return_form", "sel", "Return form", "Forma návratu", O.form], ["redeployment", "text", "Freed time will do", "Uvoľnený čas sa použije na", 0, o => o.return_form === "capacity"], ["headcount_based", "chk", "Rests on fewer people", "Stojí na menšom počte ľudí"], ["benefit.logic", "area", "How the benefit was reasoned", "Ako prínos vznikol", 0, 0, 1]]],
+  ["Acceptance Card", "Acceptance Card", [["card.success_metric", "text", "Success metric", "Metrika úspechu", 0, 0, 1], ["card.metric_type", "sel", "The metric is an", "Metrika je", O.mt], ["card.baseline.value", "num", "Baseline", "Baseline"], ["card.baseline.unit", "text", "Unit", "Jednotka"], ["card.baseline.status", "sel", "Baseline is", "Baseline je", O.bs], ["card.target", "rng", "Target", "Cieľ"], ["card.quality_bar", "area", "Quality bar", "Latka kvality", 0, 0, 1], ["card.eval_method", "area", "Eval method", "Spôsob overenia", 0, 0, 1], ["card.eval_result.status", "sel", "Eval result", "Výsledok overenia", O.ev], ["card.eval_result.source", "sel", "Obtained on", "Získaný na", O.es], ["card.eval_result.at_action_level", "sel", "At action level", "Na úrovni akcie", O.act], ["card.kill_criteria", "area", "Kill criteria", "Kill criteria", 0, 0, 1], ["card.attribution_method", "sel", "Attribution", "Pripísanie účinku", O.att], ["card.measurement_owner", "text", "Who measures", "Kto meria"], ["oversight_load.items_per_month", "num", "Reviews per month", "Kontrol za mesiac", 0, o => ["O1", "O2"].includes(o.oversight_mode)], ["oversight_load.minutes_per_item", "num", "Minutes per review", "Minút na kontrolu", 0, o => ["O1", "O2"].includes(o.oversight_mode)], ["oversight_load.hours_available_per_month", "num", "Reviewer hours available", "Dostupné hodiny kontrolórov", 0, o => ["O1", "O2"].includes(o.oversight_mode)]]],
+  ["Decision", "Rozhodnutie", [["decision", "sel", "Decision", "Rozhodnutie", O.dec], ["commitment", "sel", "Commit to stage", "Záväzok do stupňa", O.k], ["stage_budget", "num", "Stage budget", "Rozpočet stupňa"], ["next_gate", "date", "Next gate", "Najbližšia brána"], ["horizon", "sel", "Horizon (months)", "Horizont (mesiace)", O.hz], ["pilot.result", "sel", "Pilot result", "Výsledok pilotu", O.pilot], ["reason", "area", "Reason (parked or rejected)", "Dôvod (odložené, zamietnuté)", 0, o => o.decision !== "proceed", 1]]]
+];
+const META = [["engagement", "text", "Engagement", "Engagement"], ["tier", "sel", "Tier", "Tier", O.tier], ["as_of", "date", "As of", "K dátumu"], ["currency", "text", "Currency", "Mena"], ["horizon_months", "num", "Horizon, months", "Horizont, mesiace"], ["materiality", "num", "Materiality threshold", "Prah významnosti"], ["engagement_cost", "num", "Cost of this engagement", "Cena tohto engagementu"]];
+const KEY = "airoi_workbench_v1", $ = id => document.getElementById(id), esc = t => String(t ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const today = () => new Date().toISOString().slice(0, 10);
+const blank = () => ({ _meta: { schema_version: 1, engagement: "new-engagement", instrument: "engagement", kind: "answers", stage: "decide", tier: "case", as_of: today(), currency: "EUR", horizon_months: 12 }, fields: {}, processes: [], owners: [], hypotheses: [], opportunities: [], register: [], returns: [], flag_log: [] });
+let E; try { E = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!E || !E._meta) E = blank();
+let tab = E.opportunities.length ? "opps" : "case", sel = null, lang = localStorage.getItem("airoi_lang") || "en";
+const t = k => L[lang][k] || k, sk = () => lang === "sk";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(E)); } catch (e) {} };
+const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? undefined : a[k]), o);
+function put(o, p, v) {
+  const ks = p.split("."), last = ks.pop(), chain = [];
+  let a = o; ks.forEach(k => { chain.push([a, k]); a = a[k] = a[k] && typeof a[k] === "object" ? a[k] : {}; });
+  if (v === "" || v === null || v === undefined || (Array.isArray(v) && !v.length)) delete a[last]; else a[last] = v;
+  chain.reverse().forEach(([par, k]) => { if (par[k] && !Object.keys(par[k]).length) delete par[k]; });
+}
+const n = v => v === null || v === undefined || Number.isNaN(v) ? "—" : Math.round(v).toLocaleString(sk() ? "sk-SK" : "en-US");
+const money = v => `${n(v)} ${esc(E._meta.currency || "")}`, span = r => r.low === null ? "—" : `${n(r.low)} ${sk() ? "až" : "to"} ${n(r.high)}`;
+const opts = (list, v) => `<option value=""></option>` + list.map(o => { const [k, l] = Array.isArray(o) ? o : [o, o.replace(/_/g, " ")]; return `<option value="${esc(k)}" ${k === v ? "selected" : ""}>${esc(l)}</option>`; }).join("");
+function field([p, type, en, skk, options, , wide], obj, scope) {
+  const v = get(obj, p), id = `${scope}-${p}`.replace(/[^a-z0-9]/gi, "-"), a = `id="${id}" data-scope="${scope}" data-path="${p}" data-type="${type}"`, lab = esc(sk() ? skk : en);
+  if (type === "chk") return `<div class="f chk"><label><input type="checkbox" ${a} ${v ? "checked" : ""}> ${lab}</label></div>`;
+  const inner = type === "sel" ? `<select ${a}>${opts(options, v)}</select>`
+    : type === "owner" ? `<select ${a}>${opts(E.owners.map(o => [o.id, `${o.name}${o.flow_state ? ` (${o.flow_state})` : ""}`]), v)}</select>`
+    : type === "proc" ? `<select ${a}>${opts(E.processes.map(o => [o.id, o.name || o.id]), v)}</select>`
+    : type === "opp" ? `<select ${a}>${opts(E.opportunities.map(o => [o.id, `${o.id} ${o.title}`]), v)}</select>`
+    : type === "area" ? `<textarea ${a}>${esc(v)}</textarea>`
+    : type === "rng" ? `<div class="two">${["low", "high"].map(k => `<input type="number" step="any" id="${id}-${k}" aria-label="${lab} ${k}" placeholder="${k}" data-scope="${scope}" data-path="${p}.${k}" data-type="num" value="${esc(get(obj, `${p}.${k}`))}">`).join("")}</div>`
+    : `<input type="${type === "num" ? "number" : type === "date" ? "date" : "text"}" step="any" ${a} value="${esc(Array.isArray(v) ? v.join(", ") : v)}">`;
+  return `<div class="f ${wide ? "wide" : ""}"><label ${type === "rng" ? "" : `for="${id}"`}>${lab}</label>${inner}</div>`;
+}
+const V = () => verdict(E, CATALOG);
+function strip(v) {
+  const { committed, ...forms } = portfolio(E);
+  return `<div class="strip"><div class="state ${v.ready ? "ok" : "no"}"><b>${v.ready ? t("ready") : t("notready")}</b><span>${v.open.length} ${t("open")}</span></div><div><b>${money(committed)}</b><span>${t("risk")}</span></div>` +
+    Object.entries(forms).map(([k, r]) => `<div><b>${span(r)}</b><span>${t("net")}, ${t(k)}</span></div>`).join("") + "</div>";
+}
+function flagCard(h, edit) {
+  const r = RULE[h.id], log = E.flag_log.find(l => l.id === h.id && l.ref === h.ref) || {};
+  return `<div class="flag ${h.severity} ${log.note && r.carry !== false ? "done" : ""}"><span class="id">${h.id}</span><b>${esc(r.name)}</b>${h.ref === "engagement" ? "" : ` · ${esc(h.ref)}`}<div>${esc(h.msg)}</div>${h.severity === "scope" ? "" : `<div class="act">${esc(r.action)}</div>`}${edit && h.severity !== "scope" && r.carry !== false ? `<input type="text" aria-label="${t("resolve")}" placeholder="${t("resolve")}" data-flag="${h.id}|${esc(h.ref)}" value="${esc(log.note)}"><label class="f chk" style="display:flex;gap:7px;margin-top:6px;font-size:.82rem"><input type="checkbox" style="width:auto;margin:0" data-mattered="${h.id}|${esc(h.ref)}" ${log.mattered ? "checked" : ""}> ${t("mattered")}</label>` : ""}</div>`;
+}
+const views = {
+  case() {
+    const v = E.fields.AMBITION_VECTOR, cap = capacity(E.fields);
+    return `<div class="panel"><h2>${t("t_case")}</h2><p class="lead">${t("caseLead")}</p><div class="grid">${META.map(f => field(f, E._meta, "meta")).join("")}</div>
+      <h3>Ambition Vector</h3><div class="grid">${["sustain", "scale", "shift"].map(a => field([a, "num", a, a], v || {}, "vector")).join("")}</div></div>
+      <div class="panel"><h2>${t("owners")}</h2><div class="scroll"><table>${E.owners.map((o, i) => `<tr>${[["name", "text", "Name", "Meno"], ["flow_state", "sel", "Flow state", "Flow state", O.flow], ["flow_evidence", "text", "Observed signals", "Pozorované signály"]].map(f => `<td>${field(f, o, "owners." + i)}</td>`).join("")}</tr>`).join("")}</table></div><div class="row"><button class="btn" data-do="owner">${t("addOwner")}</button></div></div>
+      <div class="panel"><h2>${t("acm")}</h2><div class="scroll"><table><tr>${Object.keys(cap).map(k => `<th class="num">${k}</th>`).join("")}</tr><tr>${Object.values(cap).map(d => `<td class="num">${d.avg === null ? "—" : d.avg.toFixed(2)}${d.min !== null && d.min < 2 && d.avg >= 2 ? `<br><small>min L${d.min}</small>` : ""}${d.skipped.length && d.avg !== null ? `<br><small>${d.skipped.length}× skip</small>` : ""}</td>`).join("")}</tr></table></div></div>`;
+  },
+  opps(v) {
+    const order = rankOpportunities(E); if (!order.some(o => o.id === sel)) sel = order.length ? order[0].id : null;
+    const lo = Math.min(0, ...order.map(o => o.net.low ?? 0)), hi = Math.max(1, ...order.map(o => o.net.high ?? 0)), x = q => (q - lo) / (hi - lo) * 100;
+    const items = order.map(o => { const c = v.open.filter(h => h.ref === o.id).length; return `<button class="opp ${o.id === sel ? "on" : ""}" data-sel="${esc(o.id)}"><span class="t">${esc(o.title || t("unnamed"))}</span><span class="m"><span>${t("fit")} ${o.fit || "—"}</span><span>${o.decision === "proceed" ? "K" + o.stage : esc(o.decision)}</span><span>${span(o.net)}${o.net.missing.length && o.net.low !== null ? ` (${t("incomplete")})` : ""}</span>${c ? `<span class="crit">${c} 🚩</span>` : ""}</span>${o.net.low === null ? "" : `<span class="range" style="display:block"><i class="${o.net.low <= 0 ? "neg" : ""}" style="left:${x(o.net.low)}%;width:${x(o.net.high) - x(o.net.low)}%"></i><u style="left:${x(0)}%"></u></span>`}</button>`; }).join("");
+    const o = E.opportunities.find(q => q.id === sel);
+    return strip(v) + `<div class="split"><div>${items || `<p class="lead">${t("empty")}</p>`}<button class="btn" data-do="opp">${t("add")}</button></div><div>${o ? editor(o, v) : ""}</div></div>`;
+  },
+  flags(v) { const order = { critical: 0, advisory: 1, scope: 2 }; return strip(v) + `<div class="panel"><h2>${t("t_flags")}</h2><p class="lead">${t("flagsLead")}</p>${[...v.hits].sort((a, b) => order[a.severity] - order[b.severity]).map(h => flagCard(h, true)).join("") || t("noflags")}</div>`; },
+  road() {
+    const go = E.opportunities.filter(o => stageOf(o) >= 1), cell = (w, h) => go.filter(o => (o.owner || "") === w && o.horizon === h).map(o => `<div><b>${esc(o.commitment)}</b> ${esc(o.title)}<br><small>${money(o.stage_budget)} · ${esc(o.next_gate || "—")}</small></div>`).join("");
+    const bad = evaluate(E).filter(h => ["RF-40", "RF-41", "RF-42"].includes(h.id));
+    return `<div class="panel"><h2>${t("t_road")}</h2><p class="lead">${t("roadLead")}</p><div class="scroll"><table style="table-layout:fixed;min-width:640px"><tr><th></th>${O.hz.map(h => `<th>${h}</th>`).join("")}</tr>${E.owners.map(w => `<tr><th>${esc(w.name)}<br>${esc(w.flow_state || "")}</th>${O.hz.map(h => `<td>${cell(w.id, h)}</td>`).join("")}</tr>`).join("")}</table></div></div>${bad.map(h => flagCard({ ...h, severity: "critical" })).join("")}`;
+  },
+  ret(v) {
+    const s = returnSummary(E), R = [["opportunity", "opp", "Opportunity", "Príležitosť"], ["reviewed_on", "date", "Reviewed on", "Hodnotené"], ["months_in_effect", "num", "Months live", "Mesiacov v prevádzke"], ["metric_value", "num", "Metric value", "Hodnota metriky"], ["attribution_method", "sel", "Attribution", "Pripísanie", O.att], ["realized_benefit", "num", "Realized benefit", "Dosiahnutý prínos"], ["actual_cost", "num", "Actual cost", "Skutočný náklad"], ["grade", "sel", "Grade", "Grade", O.grade], ["kill_criterion_met", "chk", "Kill criterion met", "Kill kritérium splnené"], ["verdict", "sel", "Verdict", "Verdikt", O.ver], ["cause", "sel", "Cause of deviation", "Príčina odchýlky", O.cause], ["lesson", "text", "Lesson", "Poučenie", 0, 0, 1]];
+    const G = [["opportunity", "text", "What it is", "Čo to je"], ["sanction", "sel", "Status", "Stav", O.sanc], ["owner", "owner", "Owner", "Vlastník"], ["vendor", "text", "Vendor", "Dodávateľ"], ["model", "text", "Model", "Model"], ["model_version", "text", "Version in use", "Verzia v prevádzke"], ["last_eval_version", "text", "Version last evaluated", "Naposledy overená verzia"], ["vendor_retirement_date", "text", "Vendor retirement date", "Koniec podpory dodávateľa"], ["review_date", "date", "Review date", "Dátum revízie"], ["retirement_criterion", "text", "Retire when", "Vyradiť, keď"]];
+    const word = { below: sk() ? "pod rozsahom" : "below range", within: sk() ? "v rozsahu" : "within range", above: sk() ? "nad rozsahom" : "above range", "n/a": "—" };
+    return `<div class="panel"><h2>${t("returns")}</h2><p class="lead">${t("retLead")}</p>${s.rows.length ? `<div class="strip"><div><b>${money(s.cash_position)}</b><span>${t("position")}</span></div></div><div class="scroll"><table><tr><th></th><th class="num">${sk() ? "Prínos" : "Benefit"}</th><th class="num">${sk() ? "Náklad" : "Cost"}</th><th>${sk() ? "Forma" : "Form"}</th><th>${sk() ? "Voči predpovedi" : "Against prediction"}</th><th>Verdict</th></tr>${s.rows.map(r => `<tr><td>${esc((E.opportunities.find(o => o.id === r.opportunity) || {}).title || r.opportunity)}</td><td class="num">${n(r.benefit)}</td><td class="num">${n(r.cost)}</td><td>${t(r.form || "unspecified")}</td><td>${word[r.in_range]}</td><td>${esc(r.verdict)}${r.cause ? ` (${esc(r.cause)})` : ""}</td></tr>`).join("")}</table></div>` : ""}
+      ${E.returns.map((r, i) => `<h3>${esc(r.opportunity || "?")} · ${esc(r.reviewed_on || "")}</h3><div class="grid">${R.map(f => field(f, r, "returns." + i)).join("")}</div>`).join("")}<div class="row"><button class="btn" data-do="ret">${t("addRet")}</button></div></div>
+      <div class="panel"><h2>${t("register")}</h2>${E.register.map((r, i) => `<h3>${esc(r.id)}</h3><div class="grid">${G.map(f => field(f, r, "register." + i)).join("")}</div>`).join("")}<div class="row"><button class="btn" data-do="reg">${t("addReg")}</button></div></div>${v.hits.filter(h => ["RF-54", "RF-56", "RF-63", "RF-64"].includes(h.id)).map(h => flagCard(h)).join("")}`;
+  },
+  report(v) { return `<div class="panel report">${html(report(v))}<div class="row"><button class="btn primary" data-do="copy">${t("copy")}</button><button class="btn" data-do="print">${t("print")}</button></div></div>`; }
+};
+function editor(o, v) {
+  const x = context(E), j = judge(o, x), c = commitment(o, x), hits = v.hits.filter(h => h.ref === o.id);
+  return `<div class="panel"><h2>${esc(o.id)} · ${esc(o.title || t("unnamed"))}</h2>
+    <div class="ladder"><b>${t("fit")}: ${j.fit || "—"}</b> (${j.match || "—"}, ${String(j.capacity_grade).replace("_", " ")})${j.gaps.length ? `<ul>${j.gaps.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+    <p style="margin-top:9px"><b>${t("highest")}: K${c.highest}</b></p>${c.highest < 3 ? `<p>${t("blocks")}:</p><ul>${c.blocks.map(b => `<li>${esc(b)}</li>`).join("") || `<li>${sk() ? "strop tieru" : "tier ceiling"}</li>`}</ul>` : `<p>${t("nothing")}</p>`}</div>
+    ${hits.length ? `<h3>${t("t_flags")}</h3>${hits.map(h => flagCard(h)).join("")}` : ""}
+    ${FORM.filter(g => !g[3] || g[3](o)).map(([en, skk, fs]) => `<h3>${sk() ? skk : en}</h3><div class="grid">${fs.filter(f => !f[5] || f[5](o)).map(f => field(f, o, "opp")).join("")}</div>`).join("")}
+    <div class="row"><button class="btn" data-do="delopp">${t("del")}</button></div></div>`;
+}
+/* Decision page: what the Sponsor reads. Markdown is the source, HTML is derived. */
+function report(v) {
+  const s = sk(), { committed, ...forms } = portfolio(E), cur = E._meta.currency || "", name = id => (E.owners.find(o => o.id === id) || {}).name || "—", vec = E.fields.AMBITION_VECTOR, ord = rankOpportunities(E), by = d => ord.filter(o => o.decision === d).map(o => ({ ...E.opportunities.find(q => q.id === o.id), j: o }));
+  const go = by("proceed"), out = [];
+  out.push(`# ${s ? "Rozhodnutie" : "Decision"}: ${E._meta.engagement}`, `${E._meta.as_of || ""} · ${E._meta.tier || ""}${vec ? ` · Sustain ${vec.sustain} / Scale ${vec.scale} / Shift ${vec.shift}` : ""}`);
+  out.push(`## ${s ? "O čom sa rozhoduje" : "What is being decided"}`, s ? `Počet príležitostí na schválenie: ${go.length}. Každá sa schvaľuje len po najbližšiu bránu. Dovtedy možno stratiť najviac **${n(committed)} ${cur}**.` : `Opportunities to approve: ${go.length}. Each is approved only as far as its next gate. The most that can be lost until then is **${n(committed)} ${cur}**.`);
+  if (go.length) out.push(`| ${s ? "Príležitosť | Vlastník | Stupeň | Rozpočet | Brána | Zastaviť, ak" : "Opportunity | Owner | Stage | Budget | Gate | Stop if"} |\n|---|---|---|---|---|---|\n` + go.map(o => `| ${o.title} | ${name(o.owner)} | ${(O.k.find(k => k[0] === o.commitment) || ["", "—"])[1]} | ${n(o.stage_budget)} ${cur} | ${o.next_gate || "—"} | ${(o.card || {}).kill_criteria || "—"} |`).join("\n"));
+  out.push(`## ${s ? "Čo to môže priniesť" : "What it may return"}`, s ? `Čistý odhad za ${E._meta.horizon_months || 12} mesiacov po odpočítaní vybudovania, prevádzky, dohľadu a zmeny práce. Formy sa nesčítavajú.` : `Net estimate over ${E._meta.horizon_months || 12} months, after build, run, oversight, and change of work. Forms are not added together.`);
+  out.push(Object.entries(forms).map(([k, r]) => `- **${t(k)}**: ${span(r)} ${cur}`).join("\n") || "—");
+  go.forEach(o => out.push(`### ${o.title}`, [`- ${s ? "Bolesť" : "Pain"}: ${o.pain || "—"}`, `- ${s ? "Metrika" : "Metric"}: ${(o.card || {}).success_metric || "—"}; baseline ${get(o, "card.baseline.value") ?? "—"} ${get(o, "card.baseline.unit") || ""}, ${s ? "cieľ" : "target"} ${get(o, "card.target.low") ?? "—"}–${get(o, "card.target.high") ?? "—"}`, `- ${t("net")}: ${span(o.j.net)} ${cur} (Grade ${get(o, "benefit.grade") || "—"}, ${t(o.return_form || "unspecified")})`, `- ${s ? "Klasifikácia" : "Classification"}: ${[[O.rung, o.adaptation_rung], [O.act, o.action_level], [O.stakes, o.stakes], [O.over, o.oversight_mode]].map(([l, k]) => (l.find(q => q[0] === k) || [])[1]).filter(Boolean).join(" · ")}`, ...(o.j.gaps.length ? [`- ${s ? "Pred ďalšou bránou" : "Before the next gate"}: ${o.j.gaps.join("; ")}`] : []), ...(o.redeployment ? [`- ${s ? "Uvoľnený čas" : "Freed time"}: ${o.redeployment}`] : [])].join("\n")));
+  const no = [...by("park"), ...by("reject")];
+  if (no.length) out.push(`## ${s ? "Čo sa robiť nebude" : "What will not be done"}`, no.map(o => `- **${o.title}** (${s ? (o.decision === "park" ? "odložené" : "zamietnuté") : o.decision === "park" ? "parked" : "rejected"}): ${o.reason || "—"}`).join("\n"));
+  const fl = v.hits.filter(h => h.severity === "critical");
+  if (fl.length) out.push(`## ${s ? "Kritické zistenia" : "Critical findings"}`, fl.map(h => `- **${h.id} ${RULE[h.id].name}** (${h.ref}): ${h.carried || (s ? "OTVORENÉ" : "OPEN")}`).join("\n"));
+  return out.join("\n\n") + "\n";
+}
+function html(md) {
+  const inl = q => esc(q).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  return md.split("\n\n").map(b => b.startsWith("### ") ? `<h3>${inl(b.slice(4))}</h3>` : b.startsWith("## ") ? `<h2>${inl(b.slice(3))}</h2>` : b.startsWith("# ") ? `<h1 style="font-size:1.4rem">${inl(b.slice(2))}</h1>`
+    : b.startsWith("| ") ? `<div class="scroll"><table>${b.trim().split("\n").filter((_, i) => i !== 1).map((r, i) => `<tr>${r.slice(2, -2).split(" | ").map(c => i ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`
+    : b.startsWith("- ") ? `<ul>${b.trim().split("\n").map(l => `<li>${inl(l.slice(2))}</li>`).join("")}</ul>` : `<p>${inl(b)}</p>`).join("");
+}
+function render() {
+  const v = V(); document.documentElement.lang = lang; $("bLang").textContent = sk() ? "EN" : "SK";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("tabs").innerHTML = ["case", "opps", "flags", "road", "report", "ret"].map(k => `<button class="${tab === k ? "on" : ""}" data-tab="${k}">${t("t_" + k)}${k === "flags" ? `<span class="n ${v.open.length ? "bad" : ""}">${v.open.length}</span>` : ""}</button>`).join("");
+  $("main").innerHTML = views[tab](v);
+}
+function refresh() {                                   /* keep focus and scroll while values change */
+  const a = document.activeElement, id = a && a.id, y = scrollY; save(); render();
+  if (id && $(id)) $(id).focus({ preventScroll: true }); scrollTo(0, y);
+}
+/* A change event fires before focus or a click has reached its target. Redrawing at once would
+   drop both, so the redraw waits until the pointer is up and the focus has moved. */
+let pointerDown = false, waiting = false;
+const redraw = () => { waiting = false; refresh(); };
+const refreshSoon = () => { save(); waiting = true; if (!pointerDown) setTimeout(redraw, 0); };
+addEventListener("pointerdown", () => { pointerDown = true; }, true);
+["pointerup", "pointercancel"].forEach(e => addEventListener(e, () => { pointerDown = false; if (waiting) setTimeout(redraw, 0); }, true));
+const scopeOf = s => s === "meta" ? E._meta : s === "vector" ? (E.fields.AMBITION_VECTOR ||= {}) : s === "opp" ? E.opportunities.find(o => o.id === sel) : s.split(".").reduce((a, k) => a[k], E);
+document.addEventListener("change", ev => {
+  const el = ev.target, d = el.dataset;
+  if (d.path) {
+    const v = d.type === "chk" ? el.checked : d.type === "num" ? (el.value === "" ? "" : Number(el.value)) : d.type === "csv" ? el.value.split(",").map(q => q.trim()).filter(Boolean) : el.value;
+    put(scopeOf(d.scope), d.path, v); if (d.scope === "vector" && !Object.keys(E.fields.AMBITION_VECTOR).length) delete E.fields.AMBITION_VECTOR;
+    refreshSoon();
+  } else if (d.flag || d.mattered) {
+    const [id, ref] = (d.flag || d.mattered).split("|"); let l = E.flag_log.find(q => q.id === id && q.ref === ref); if (!l) E.flag_log.push(l = { id, ref });
+    if (d.flag) l.note = el.value.trim(); else l.mattered = el.checked;
+    refreshSoon();
+  }
+});
+const nextId = (list, p) => { let i = list.length + 1; while (list.some(q => q.id === p + i)) i++; return p + i; };
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
+  else if (d.sel) { sel = d.sel; render(); }
+  else if (d.do === "opp") { const id = nextId(E.opportunities, "OPP-"); E.opportunities.push({ id, title: "", decision: "park", commitment: "K0" }); sel = id; refresh(); const f = $("opp-title"); if (f) f.focus(); }
+  else if (d.do === "delopp") { if (confirm(t("confirmDel"))) { E.opportunities = E.opportunities.filter(o => o.id !== sel); sel = null; refresh(); } }
+  else if (d.do === "owner") { E.owners.push({ id: nextId(E.owners, "W"), name: "" }); refresh(); }
+  else if (d.do === "ret") { E.returns.push({ opportunity: "", reviewed_on: E._meta.as_of || today(), attribution_method: "before_after", realized_benefit: 0, actual_cost: 0, grade: "C", verdict: "continue" }); refresh(); }
+  else if (d.do === "reg") { E.register.push({ id: nextId(E.register, "REG-"), sanction: "approved" }); refresh(); }
+  else if (d.do === "print") window.print();
+  else if (d.do === "copy") navigator.clipboard.writeText(report(V())).then(() => { b.textContent = t("copied"); });
+});
+$("bLang").onclick = () => { lang = sk() ? "en" : "sk"; try { localStorage.setItem("airoi_lang", lang); } catch (e) {} render(); };
+const load = o => { E = { ...blank(), ...JSON.parse(JSON.stringify(o)) }; sel = null; };
+$("bNew").onclick = () => { if (confirm(t("confirmNew"))) { load(blank()); tab = "case"; refresh(); } };
+$("bExample").onclick = () => { if (!E.opportunities.length || confirm(t("confirmEx"))) { load(EXAMPLE); tab = "opps"; refresh(); } };
+$("bExport").onclick = () => { E._meta.generated = new Date().toISOString(); const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(E, null, 2)], { type: "application/json" })); a.href = u; a.download = `${(E._meta.engagement || "engagement").replace(/[^a-z0-9-]+/gi, "-")}.json`; a.click(); URL.revokeObjectURL(u); };
+$("bImport").onclick = () => $("file").click();
+$("file").onchange = async ev => {
+  for (const f of ev.target.files) try {
+    const x = JSON.parse(await f.text()), m = x._meta || {};
+    if (m.schema_version > 1) throw new Error("schema version " + m.schema_version + " is newer than this instrument");
+    if (m.kind === "prefill") throw new Error(sk() ? "toto je Hypothesis Pack, nie odpovede" : "this is a Hypothesis Pack, not answers");
+    if (Array.isArray(x.opportunities)) { load(x); tab = "opps"; }
+    else if (Array.isArray(x.processes)) x.processes.forEach(p => { const i = E.processes.findIndex(q => q.id === p.id); if (i < 0) E.processes.push(p); else E.processes[i] = p; });
+    else if (x.fields) { E.fields = { ...E.fields, ...x.fields }; if (m.engagement && E._meta.engagement === "new-engagement") E._meta.engagement = m.engagement; }
+    else throw new Error("not an AIROI file");
+  } catch (e) { alert(`${f.name}: ${e.message}`); }
+  ev.target.value = ""; refresh();
+};
+render();
+</script>
+</body>
+</html>

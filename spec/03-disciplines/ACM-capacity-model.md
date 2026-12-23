@@ -11,11 +11,13 @@ The AIROI Capacity Model (ACM) is the framework's original instrument model for 
 
 The ACM is **original AIROI work grounded in the NIST AI Risk Management Framework (AI RMF 1.0)** and its **Generative AI Profile (NIST AI 600-1)** — U.S. public-domain publications. Grounding means: the ACM's coverage is cross-walked to the AI RMF functions and trustworthiness characteristics so that an ACM assessment supports AI RMF-aligned conversations; the domains, sub-capacities, and every level statement are authored for AIROI's value-first purpose.
 
-AI RMF 1.0 predates AI that *acts*. Domain D7 (Agency & Control) is therefore grounded additionally in public agentic-AI references — the OWASP Top 10 for Agentic Applications (2026) and Singapore's Model AI Governance Framework for Agentic AI (2026) — and tracks the NIST CAISI AI Agent Standards Initiative (2026) for future alignment. See [ATTRIBUTIONS.md](../../ATTRIBUTIONS.md).
+AI RMF 1.0 predates AI that *acts*. Domain C7 (Agency & Control) is therefore grounded additionally in public agentic-AI references — the OWASP Top 10 for Agentic Applications (2026) and Singapore's Model AI Governance Framework for Agentic AI (2026) — and tracks the NIST CAISI AI Agent Standards Initiative (2026) for future alignment. The initial public draft of **NIST SI RMF 2.0** (SP 2400-101, 9 December 2026, comments until 8 February 2027) is the announced successor to AI RMF 1.0. It keeps the four functions and states backward compatibility with existing crosswalks; the subcategories cited in this document carry the same numbers in the draft. Version 1.0 stays the grounding until 2.0 is final. See [ATTRIBUTIONS.md](../../ATTRIBUTIONS.md).
 
 ## 1. Model shape
 
-**7 domains, 22 sub-capacities = 22 measurements** (D1 carries four; every other domain three). Each sub-capacity is rated by picking the *statement* that best matches reality (statement-pick beats number-pick — it resists self-scoring flattery):
+Domains are numbered **C1–C7** (C for capacity; before v0.13 they were D1–D7 and collided with the disciplines D1–D5).
+
+**7 domains, 22 sub-capacities = 22 measurements** (C1 carries four; every other domain three). Each sub-capacity is rated by picking the *statement* that best matches reality (statement-pick beats number-pick — it resists self-scoring flattery):
 
 | Level | Name | Meaning | Scoring |
 |---|---|---|---|
@@ -28,19 +30,19 @@ AI RMF 1.0 predates AI that *acts*. Domain D7 (Agency & Control) is therefore gr
 
 The L0 / N/A / skip distinction is load-bearing (see D3): a missing capacity, an out-of-scope capacity, and an unassessed capacity are three different facts.
 
-**D7 scoping.** Domain D7 (Agency & Control) is rated N/A as a whole only when no AI agent is in scope — deployed or candidate, sanctioned or not. Read-only and drafting agents (X0/X1, D4 §3) still need scoped data access, an owner, and usage logging: where agents act only at X0/X1, AGENT_IDENTITY and ACTION_TRACEABILITY are assessed and ACTION_BOUNDS may be N/A. Once any opportunity has an action level of X2 or higher, the whole of D7 must be assessed; an N/A on D7 next to an X2+ opportunity is itself a finding (RF-43).
+**C7 scoping.** Domain C7 (Agency & Control) is rated N/A as a whole only when no AI agent is in scope — deployed or candidate, sanctioned or not. Read-only and drafting agents (X0/X1, D4 §3) still need scoped data access, an owner, and usage logging: where agents act only at X0/X1, AGENT_IDENTITY and ACTION_TRACEABILITY are assessed and ACTION_BOUNDS may be N/A. Once any opportunity has an action level of X2 or higher, the whole of C7 must be assessed; an N/A on C7 next to an X2+ opportunity is itself a finding (RF-43).
 
 ## 2. Domains
 
 | # | Domain | Asks | AIROI dimension | NIST AI RMF grounding |
 |---|---|---|---|---|
-| D1 | **Direction & Accountability** | who owns AI value and risk, does strategy steer it, and can leadership land change? | People & Judgment | GOVERN 1–2 (policies, accountability) + GOVERN 4 (culture of risk communication) |
-| D2 | **People & Adoption** | can the people carry the change — skills, AI literacy, adoption, honesty? | People & Judgment | GOVERN 2–3 (workforce, roles in human–AI configurations, GOVERN 3.2) + MAP 3.5 (human oversight processes) |
-| D3 | **Data Readiness** | will the data feed what the ambition orders? | Evidence & Data | MAP (context, data) + MEASURE (privacy-enhanced) |
-| D4 | **Delivery & Integration** | can ideas reach production and live inside processes? | Processes & Value Streams · Technology & Partners | MAP (system context) + MANAGE (deployment) |
-| D5 | **Trust & Control** | are stakes known, outputs validated, and people protected? | cross-cutting | MAP (risk identification) + MEASURE (trustworthiness evaluation) |
-| D6 | **Operations & Learning** | does production AI stay healthy, and does the organization learn? | Technology & Partners | MANAGE 4 (post-deployment monitoring) + MANAGE 3 and GOVERN 6 (third parties) + GOVERN 1.7 (decommissioning) |
-| D7 | **Agency & Control** | when AI acts in systems, is every agent identified, bounded, traceable, and stoppable? | Technology & Partners · cross-cutting | GOVERN 3.2 + MAP 3.5 (human oversight of autonomy) + MANAGE 2.4 (supersede, disengage, deactivate); agentic specifics beyond AI RMF 1.0 — OWASP Agentic Top 10 (2026), Singapore agentic MGF (2026) |
+| C1 | **Direction & Accountability** | who owns AI value and risk, does strategy steer it, and can leadership land change? | People & Judgment | GOVERN 1–2 (policies, accountability) + GOVERN 4 (culture of risk communication) |
+| C2 | **People & Adoption** | can the people carry the change — skills, AI literacy, adoption, honesty? | People & Judgment | GOVERN 2–3 (workforce, roles in human–AI configurations, GOVERN 3.2) + MAP 3.5 (human oversight processes) |
+| C3 | **Data Readiness** | will the data feed what the ambition orders? | Evidence & Data | MAP (context, data) + MEASURE (privacy-enhanced) |
+| C4 | **Delivery & Integration** | can ideas reach production and live inside processes? | Processes & Value Streams · Technology & Partners | MAP (system context) + MANAGE (deployment) |
+| C5 | **Trust & Control** | are stakes known, outputs validated, and people protected? | cross-cutting | MAP (risk identification) + MEASURE (trustworthiness evaluation) |
+| C6 | **Operations & Learning** | does production AI stay healthy, and does the organization learn? | Technology & Partners | MANAGE 4 (post-deployment monitoring) + MANAGE 3 and GOVERN 6 (third parties) + GOVERN 1.7 (decommissioning) |
+| C7 | **Agency & Control** | when AI acts in systems, is every agent identified, bounded, traceable, and stoppable? | Technology & Partners · cross-cutting | GOVERN 3.2 + MAP 3.5 (human oversight of autonomy) + MANAGE 2.4 (supersede, disengage, deactivate); agentic specifics beyond AI RMF 1.0 — OWASP Agentic Top 10 (2026), Singapore agentic MGF (2026) |
 
 ## 3. Sub-capacities and level statements
 
@@ -50,7 +52,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 > **N/A:** Not applicable to the assessed scope.
 
 
-### D1 — Direction & Accountability
+### C1 — Direction & Accountability
 
 #### VALUE_OWNERSHIP · Value ownership
 
@@ -85,7 +87,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | The organization has a measured record of landing change; teams, not only managers, rate manager-led AI conversations as useful, and the trust gap between leadership and frontline is tracked and closing. |
 
 
-### D2 — People & Adoption
+### C2 — People & Adoption
 
 #### LITERACY_SKILLS · Literacy & skills
 
@@ -112,7 +114,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | Surfacing AI limitations is rewarded and routine; lessons circulate openly and change practice. |
 
 
-### D3 — Data Readiness
+### C3 — Data Readiness
 
 #### DATA_ACCESS · Availability & access
 
@@ -139,7 +141,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | Privacy-enhancing practice is built into AI data flows and verified, not asserted. |
 
 
-### D4 — Delivery & Integration
+### C4 — Delivery & Integration
 
 #### DEV_PRACTICE · Development practice
 
@@ -166,7 +168,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | Processes are redesigned end to end around what AI makes possible — not AI inserted into an unchanged process; process metrics capture AI contribution, and process owners steer further redesign. |
 
 
-### D5 — Trust & Control
+### C5 — Trust & Control
 
 #### RISK_IDENTIFICATION · Risk identification
 
@@ -193,7 +195,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | Transparency is verified in practice: explanations are usable, and recourse paths are exercised and measured. |
 
 
-### D6 — Operations & Learning
+### C6 — Operations & Learning
 
 #### MONITORING_INCIDENTS · Monitoring & incidents
 
@@ -220,7 +222,7 @@ Level statements are the instrument's answer cards. L0 and N/A are uniform acros
 | **L3 Embedded** | The organization learns as a system: operating evidence reshapes the portfolio, practices, and skills on a rhythm; production systems themselves retain feedback and improve from it. |
 
 
-### D7 — Agency & Control
+### C7 — Agency & Control
 
 Rated wherever AI agents are in scope (§1): in full at action level X2+ (D4 §3); AGENT_IDENTITY and ACTION_TRACEABILITY only where agents read or draft (X0/X1); otherwise N/A as a whole.
 
@@ -262,12 +264,15 @@ How the NIST AI RMF trustworthiness characteristics are covered:
 | Privacy-enhanced | DATA_PROTECTION |
 | Fair — harmful bias managed | VALIDATION_TESTING · SAFE_USE_CULTURE |
 
+The SI RMF 2.0 draft lists eight characteristics: *Fair* is redefined and *Accurate, with systematic error managed* is added. Both remain covered by VALIDATION_TESTING; the table is revised when the draft is final.
+
 ## 5. Scoring and red flags
 
 - Per-domain average over answered sub-capacities (L0 included as 0; N/A and skips excluded), overall average across domains with data.
+- **Prerequisites are not averages.** Where the framework requires "C*n* ≥ *k*" (Adaptation Ladder, action levels, oversight), the requirement holds only if all three are true: the domain average is at least *k*; every sub-capacity in the domain is assessed; and none sits below the floor — *k* − 1 in general, *k* itself for C7. Two L3 ratings must not average away an agent that nobody can stop.
 - Scores are **Measurement-system outputs** (Blueprint §4.7): inputs to the Return Equation, never deliverables.
 - Presentation must annotate L0/N-A/skip counts inline — an unannotated score overstates capacity.
-- Cross-checks fire per the Red-Flag Catalog (Spec 05): RF-10…RF-20 map onto ACM domains (e.g. RF-10 Delivery & Integration ahead of Direction & Accountability; RF-11 Delivery ahead of VALIDATION_TESTING; RF-12 DATA_PROTECTION low under a privacy regime). RF-43…RF-46 bind D5–D7 to opportunities that act (action level X2+).
+- Cross-checks fire per the Red-Flag Catalog (Spec 05): RF-10…RF-20 map onto ACM domains (e.g. RF-10 Delivery & Integration ahead of Direction & Accountability; RF-11 Delivery ahead of VALIDATION_TESTING; RF-12 DATA_PROTECTION low under a privacy regime). RF-43…RF-46 bind C5–C7 to opportunities that act (action level X2+).
 - **Organization vs. opportunity.** ACM scores describe the organization. Fit is judged per opportunity (Spec 00 §4): the prerequisites an opportunity's rung and action level require (D5) are checked against the domains *that opportunity depends on*, and data readiness against *its* data requirement (D4) — an organization-wide average never substitutes for that check.
 
 ## 6. Reference implementation

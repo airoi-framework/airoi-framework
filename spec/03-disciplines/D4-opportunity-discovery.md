@@ -34,7 +34,7 @@ A curated catalog of AI opportunity patterns from prior engagements and public e
 | `id` | stable identifier |
 | `pattern` | what the opportunity does (one sentence) |
 | `taxonomy_anchor` | process taxonomy ID(s) where the pattern applies |
-| `archetype` | automation / augmentation / analytics / generation / agent (multi-step action in systems through tools) |
+| `archetype` | automation / augmentation / analytics / generation / agent (multi-step action in systems through tools) / none (rung A0) |
 | `action_level` | typical action level X0–X3 (§3) and the tools/systems the pattern needs to touch (`tool_reach`) |
 | `ambition_class` | which Ambition Vector profile it suits (Sustain-safe / Scale / Shift) |
 | `complexity` | implementation tier (light / moderate / heavy) |
@@ -66,9 +66,10 @@ For X2+ candidates, two further attributes are recorded: **`action_reversibility
 
 - **Stakes follow the worst plausible action, not only the worst output.** For X2+ candidates, stakes are classified on the most damaging action the agent's `tool_reach` permits — including actions triggered by manipulated input — not on the intended use. An `irreversible` action that reaches customers, money, or persons is at least S2 (RF-47).
 - **Action and oversight must cohere:** X0/X1 → any oversight mode · X2 → O2 (the approval *is* the oversight) · X3 → O3 or O4.
+- **Approval costs time, and the time is finite.** For O1/O2 the candidate records its **`oversight_load`**: items per month × minutes per item, against the hours the named reviewers actually have. If the load exceeds the time, the approval will be given without review, and the opportunity in fact runs at O4 without tripwires (RF-61). Reduce volume, add reviewers, or narrow what needs review. At pilot, test the reviewers too: slip known-wrong cases into the queue and count how many are caught.
 - **Climb on evidence applies to action level too:** recommend the lowest action level that meets the quality bar; X3 only when operation at X2 has produced eval evidence that the agent meets the bar on the reference case set (RF-44). Autonomy is never set above demonstrated reliability.
 
-The **proportionality rule** binds stakes to oversight (enforced as a Decide gate in D5): S0 → O4 allowed · S1 → O3 or stricter · S2 → O2 or stricter (O3 only with demonstrated monitoring capacity, ACM D6 ≥ 2) · S3 → O1/O2 (anything looser requires a formal Sponsor exception recorded in the Decision Report). Through the coherence rule it also caps the action level: an S2 opportunity runs at X2 or below unless the O3 exception holds; an S3 opportunity never runs at X3.
+The **proportionality rule** binds stakes to oversight (enforced as a Decide gate in D5): S0 → O4 allowed · S1 → O3 or stricter · S2 → O2 or stricter (O3 only with demonstrated monitoring capacity, C6 ≥ 2) · S3 → O1/O2 (anything looser requires a formal Sponsor exception recorded in the Decision Report). Through the coherence rule it also caps the action level: an S2 opportunity runs at X2 or below unless the O3 exception holds; an S3 opportunity never runs at X3.
 
 The oversight modes are comparable to published levels-of-autonomy scales for AI agents (e.g. operator → collaborator → consultant → approver → observer, Knight First Amendment Institute 2025); AIROI keeps its own four modes because they bind to stakes.
 
@@ -92,12 +93,14 @@ Thresholds are illustrative defaults (Grade C) — practitioners recalibrate the
 
 ### 5. Sizing (advisor ∥ co-analyst)
 
-The co-analyst drafts rough sizing per candidate — value range, complexity, data readiness check against D3 findings, risk notes. Ranges, not point estimates (precision theater is an anti-pattern; Spec 00 §4.4). The advisor reviews and adjusts with client context.
+The co-analyst drafts rough sizing per candidate — benefit range, cost range, complexity, data readiness check against D3 findings, risk notes. **Net Potential is computed, never typed in:** its low end is the low benefit minus the high cost, its high end the high benefit minus the low cost, over the engagement's horizon. Ranges, not point estimates (precision theater is an anti-pattern; Spec 00 §4.4). The advisor reviews and adjusts with client context.
 
 Sizing follows the **unit-economics discipline**:
 
 - **Cost per outcome** — the cost of one unit of result (a resolved case, a produced document), never the technical cost of a call. Ranges.
 - **Run-time cost of agents** — for `agent` archetypes and X2+ opportunities, cost per outcome is a distribution set at run time, not a price list: sizing states an expected and a tail token volume per outcome, and the Acceptance Card carries a `cost_ceiling` per outcome and per period with a tested automatic stop (Spec 06 §2.10). Falling unit prices do not imply falling cost per outcome. An agentic opportunity sized on list price × expected calls is flagged (RF-58).
+- **Four cost components** — every estimate states all four as ranges: `build`, `run`, `oversight` (reviewer time from the oversight load), `change` (below). A component that is really zero is written as zero; a missing one is a defect (RF-55).
+- **`return_form`** — how the benefit shows up: `cash` (income or spending changes), `capacity` (people's time is freed), `avoided_loss` (an expected loss gets smaller). Forms are totalled separately and never added. A `capacity` benefit names its **`redeployment`** — what the freed time does and who decides it; until then it counts as zero (RF-62).
 - **Quality × cost × latency triangle** — each candidate declares which corner is fixed and which two trade off.
 - **Cascade pattern** — where volume × price bites, sizing assumes a cheap path for common cases with escalation to a costlier path for the remainder; designed at sizing time, not discovered in production.
 - **`value_class`** — each candidate is classed `efficiency` (saves) / `revenue` (earns) / `risk` (protects). The Decision Report shows the portfolio mix; a single-class portfolio is a signal for the Sponsor (RF-39).
@@ -106,7 +109,22 @@ Sizing follows the **unit-economics discipline**:
 
 ### 6. Shortlisting
 
-Candidates are ranked by the multiplication logic — Potential × this candidate's Fit — not by novelty or vendor enthusiasm. The shortlist is small by design: a handful of opportunities with owners beats a catalog of forty.
+Candidates are ranked by the multiplication logic — Potential × this candidate's Fit — not by novelty or vendor enthusiasm. The procedure is fixed so that two advisors with the same inputs get the same order:
+
+1. **Fit class** from match and capacity:
+
+   | | `sufficient` | `gap_closable` | `insufficient` |
+   |---|---|---|---|
+   | **strong** | high | medium | none — park |
+   | **partial** | medium | low | none — park |
+   | **none** | none — park | none — park | none — park |
+
+2. **Materiality** — a candidate whose net high end is below the threshold agreed with the Sponsor at Alignment is dropped or merged (RF-59). High Fit does not rescue busywork.
+3. **Order** by Fit class, then by the **low** end of net Potential. Ranking on the low end rewards evidence: narrowing a range moves a candidate up, optimism does not.
+
+A candidate whose range includes zero or a loss can still be worth testing. It enters at commitment stage K1, where the money buys information (D5 Part 3).
+
+The shortlist is small by design: a handful of opportunities with owners beats a catalog of forty.
 
 **Portfolio shape.** The Ambition Vector also shapes the shortlist as a whole: the mix of candidates across Sustain / Scale / Shift classes should roughly mirror the vector. A Sustain-dominant organization with a Shift-heavy shortlist has a portfolio–vector mismatch (RF-48) — surface it to the Sponsor rather than letting single candidates' matches hide it.
 
@@ -122,7 +140,7 @@ Candidates are ranked by the multiplication logic — Potential × this candidat
 2. No process anchor, no opportunity.
 3. No stakes, action-level, and oversight classification, no shortlist entry (RF-32); oversight mode must satisfy the proportionality rule (RF-31); for X2+ candidates, stakes follow the worst plausible action.
 4. Fit judgment is not optional and is made per candidate; parked items are recorded with reasons.
-5. Sizing in ranges with grades — never two-decimal ROI arithmetic; cost per outcome, not cost per call.
+5. Net of all four cost components, in ranges with grades — never two-decimal ROI arithmetic; cost per outcome, not cost per call.
 6. Every shortlisted item names its data requirement (including data meaning for A3+ and X2+), its regulatory sensitivity, and its value class.
 
 ## Anti-patterns
